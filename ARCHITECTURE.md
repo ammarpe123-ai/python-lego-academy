@@ -202,7 +202,7 @@ The Python content suite skips if `python3` is unavailable, so `npm test` still 
 
 ## Trade-offs and future work
 
-- **Content depth over breadth.** Two authored books with 9 real lessons are more useful than 12 empty books. Books 3-12 need lesson authoring and tests.
+- **Content depth over breadth.** Two books with 9 authored lessons are more useful than 12 empty books. Books 3-12 need lesson authoring and tests.
 - **Runtime cost.** Pyodide is roughly 10-15 MB on first load. It is loaded lazily and only when a learner runs code. A future release could self-host the runtime for offline use, at the cost of repository size and cache management.
 - **No package installer UI.** The base runtime includes the standard library. Allowing arbitrary package installation would increase load time, failure modes, and security surface. It is deliberately out of scope.
 - **No accounts or sync.** Progress is per browser. Export/import could be added later without a backend.

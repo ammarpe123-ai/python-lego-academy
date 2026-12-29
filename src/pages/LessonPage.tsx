@@ -29,6 +29,7 @@ export function LessonPage() {
 
   const [activeStage, setActiveStage] = useState<Stage>(initialStage);
   const [resetMessage, setResetMessage] = useState('');
+  const [resetNonce, setResetNonce] = useState(0);
 
   useEffect(() => {
     if (lesson) openLesson(lesson.id);
@@ -37,6 +38,7 @@ export function LessonPage() {
   useEffect(() => {
     // Reset the tab only when the lesson changes, not on every progress update.
     setActiveStage(initialStage);
+    setResetMessage('');
   }, [lesson?.id]);
 
   if (!lesson) return <NotFound />;
@@ -79,6 +81,8 @@ export function LessonPage() {
   function handleReset() {
     if (!window.confirm('Reset all reading and exercise progress for this lesson?')) return;
     resetLesson(lesson!.id);
+    setResetNonce((value) => value + 1);
+    setActiveStage('understand');
     setResetMessage('Lesson progress reset. Mastery and exercise passes were cleared.');
   }
 
@@ -240,7 +244,7 @@ export function LessonPage() {
                     lesson={lesson}
                     exercise={exercise}
                     index={index}
-                    key={exercise.id}
+                    key={`${exercise.id}-${resetNonce}`}
                   />
                 ))}
               </div>
@@ -297,7 +301,11 @@ export function LessonPage() {
             <button type="button" className="button button-ghost button-small" onClick={handleReset}>
               Reset this lesson
             </button>
-            {resetMessage && <span className="muted-small">{resetMessage}</span>}
+            {resetMessage && (
+              <span className="muted-small" role="status">
+                {resetMessage}
+              </span>
+            )}
           </div>
         </section>
 

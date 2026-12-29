@@ -199,8 +199,9 @@ export function ProgressPage() {
           <div>
             <h2>Local data</h2>
             <p>
-              Progress lives in this browser's localStorage. Clearing site data removes it. There is
-              no account and no server copy, so it cannot be recovered.
+              {storageMode === 'persistent'
+                ? "Progress lives in this browser's localStorage. Clearing site data removes it. There is no account and no server copy, so it cannot be recovered."
+                : 'Browser storage is unavailable, so progress is kept only in this tab and disappears when the tab closes. There is no account and no server copy.'}
             </p>
           </div>
           <button type="button" className="button button-danger" onClick={handleResetAll}>

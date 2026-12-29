@@ -62,8 +62,8 @@ export function About() {
             </li>
             <li>
               <strong>Package support is limited.</strong> The standard library is available. Some
-              third-party packages can be installed in Pyodide, but the lab does not preload them,
-              and network access from Python is restricted.
+              third-party packages can be installed in Pyodide, but the lab does not preload them.
+              Network access from Python depends on browser and CORS policy and is not guaranteed.
             </li>
             <li>
               <strong>Resource limits are real.</strong> Long computations can exhaust browser

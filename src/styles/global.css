@@ -260,6 +260,19 @@ button {
   height: 2px;
   background: var(--text);
   border-radius: 2px;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-lines span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-lines span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .primary-nav {
@@ -951,6 +964,10 @@ td code {
   margin: 26px 0 0;
 }
 
+.summary-stats-three {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
 .summary-stats > div {
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -1391,7 +1408,6 @@ td code {
 
 .stage-panel-head h2 {
   margin-bottom: 6px;
-  outline: none;
 }
 
 .stage-panel-head p {
@@ -1821,6 +1837,10 @@ tr:last-child td {
 
 .exercise-card.is-passed {
   border-left-color: var(--success);
+}
+
+.exercise-card.is-error {
+  border-left-color: var(--danger);
 }
 
 .exercise-header {

@@ -136,7 +136,12 @@ export function ExerciseCard({
   const isCode = exercise.type === 'code' || exercise.type === 'debug';
 
   return (
-    <article className={`exercise-card${passed ? ' is-passed' : ''}`} id={`exercise-${exercise.id}`}>
+    <article
+      className={`exercise-card${passed && feedback?.tone !== 'error' ? ' is-passed' : ''}${
+        feedback?.tone === 'error' ? ' is-error' : ''
+      }`}
+      id={`exercise-${exercise.id}`}
+    >
       <header className="exercise-header">
         <div>
           <span className="exercise-kicker">
@@ -144,7 +149,9 @@ export function ExerciseCard({
           </span>
           <h3>{exercise.title}</h3>
         </div>
-        {passed ? (
+        {passed && feedback?.tone === 'error' ? (
+          <span className="badge badge-yellow">Previously passed</span>
+        ) : passed ? (
           <span className="badge badge-green">Passed</span>
         ) : attempts > 0 ? (
           <span className="badge badge-yellow">Attempted</span>
@@ -312,7 +319,7 @@ export function ExerciseCard({
                 setFeedback({
                   tone: 'info',
                   message:
-                    'Try at least two attempts or reveal all hints before opening the solution.',
+                    'Try at least two attempts or pass the exercise before opening the solution.',
                 });
               }
             }}

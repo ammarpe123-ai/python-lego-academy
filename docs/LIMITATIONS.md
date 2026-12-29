@@ -21,7 +21,7 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 - **Exercise checks time out after 12 seconds; Lab runs after 15 seconds.** A timeout terminates the worker. This stops accidental infinite loops, but also discards the Python session. The next run reloads Pyodide.
 - **Memory is bounded by the browser tab.** Large allocations can crash or freeze the tab despite the timeout.
 - **No threads or multiprocessing guarantees.** Some CPython features behave differently under WebAssembly. The curriculum does not rely on them.
-- **No native extensions** can be installed by learners.
+- **No package installer.** The lab does not expose a UI for installing packages. Only modules available in the loaded Pyodide distribution can be imported; native extensions that Pyodide does not ship are unavailable.
 
 ## Security
 

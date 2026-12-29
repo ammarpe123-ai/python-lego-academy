@@ -32,7 +32,7 @@ export function Curriculum() {
             today; together they publish nine lessons. The rest are visible as a roadmap, not sold
             as finished content. You can inspect every outline before you invest time.
           </p>
-          <dl className="summary-stats">
+          <dl className="summary-stats summary-stats-three">
             <div>
               <dt>Books</dt>
               <dd>{books.length}</dd>

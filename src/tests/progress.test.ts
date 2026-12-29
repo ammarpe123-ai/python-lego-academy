@@ -172,7 +172,38 @@ describe('progress engine', () => {
   it('does not award mastery to a lesson with no exercises', () => {
     const lesson = makeLesson(0);
     const state = recordExerciseAttempt(emptyProgress(NOW), lesson, 'missing', true, NOW);
-    expect(state.lessons[lesson.id]?.mastery).toBe(false);
+    expect(state.lessons[lesson.id]?.mastery ?? false).toBe(false);
+  });
+
+  it('ignores stored pass and attempt keys that do not belong to the lesson', () => {
+    const lesson = makeLesson(1);
+    const state = sanitiseProgress(
+      {
+        version: 1,
+        lessons: {
+          [lesson.id]: {
+            stages: [],
+            attempts: { forged: 3 },
+            passed: { forged: true },
+            mastery: false,
+            readingComplete: false,
+          },
+        },
+      },
+      NOW,
+    );
+
+    expect(getExerciseStats(state, lesson).passed).toBe(0);
+    expect(getExerciseStats(state, lesson).attempted).toBe(0);
+    expect(getLessonStatus(state, lesson)).toBe('not-started');
+  });
+
+  it('ignores attempts for exercise ids that are not part of the lesson', () => {
+    const lesson = makeLesson(1);
+    const initial = emptyProgress(NOW);
+    const state = recordExerciseAttempt(initial, lesson, 'missing', true, NOW);
+    expect(state).toBe(initial);
+    expect(state.lessons[lesson.id]).toBeUndefined();
   });
 
   it('keeps a previously passed exercise passed after a later failure', () => {
@@ -223,6 +254,15 @@ describe('progress engine', () => {
     const result = loadProgress(storage, NOW);
     expect(result.recovered).toBe(true);
     expect(result.error).toContain('Could not read saved progress');
+    expect(result.state.lessons).toEqual({});
+  });
+
+  it('recovers from a saved value that is not an object', () => {
+    const storage = createMemoryStorage();
+    storage.setItem(PROGRESS_KEY, '[]');
+    const result = loadProgress(storage, NOW);
+    expect(result.recovered).toBe(true);
+    expect(result.error).toContain('not a valid object');
     expect(result.state.lessons).toEqual({});
   });
 

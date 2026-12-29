@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { books, getBook } from '../data/curriculum';
 import { getLesson, getLessonsForBook } from '../data/lessons';
 import { getBookStats } from '../lib/analytics';
-import { getLessonProgress, getLessonStatus } from '../lib/progress';
+import { getExerciseStats, getLessonStatus } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
 import { BookStatusBadge, LessonStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
@@ -86,8 +86,7 @@ export function BookPage() {
                     <ul className="lesson-list">
                       {chapterLessons.map((lesson) => {
                         const status = getLessonStatus(state, lesson);
-                        const progress = getLessonProgress(state, lesson.id);
-                        const passed = Object.keys(progress.passed).length;
+                        const passed = getExerciseStats(state, lesson).passed;
                         return (
                           <li key={lesson.id}>
                             <Link className="lesson-row" to={`/lessons/${lesson.id}`}>

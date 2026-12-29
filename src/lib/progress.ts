@@ -112,7 +112,14 @@ export function loadProgress(storage: StorageLike, now = new Date().toISOString(
     if (!text) return { state: emptyProgress(now), recovered: false };
 
     const parsed: unknown = JSON.parse(text);
-    if (isRecord(parsed) && parsed.version !== PROGRESS_VERSION) {
+    if (!isRecord(parsed)) {
+      return {
+        state: emptyProgress(now),
+        recovered: true,
+        error: 'Saved progress was not a valid object. Starting fresh.',
+      };
+    }
+    if (parsed.version !== PROGRESS_VERSION) {
       return {
         state: emptyProgress(now),
         recovered: true,
@@ -210,6 +217,8 @@ export function recordExerciseAttempt(
   passed: boolean,
   now = new Date().toISOString(),
 ): ProgressState {
+  if (!lesson.exercises.some((exercise) => exercise.id === exerciseId)) return state;
+
   const current = ensureLesson(state, lesson.id);
   const attempts = {
     ...current.attempts,
