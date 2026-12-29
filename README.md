@@ -1,2 +1,149 @@
-# python-lego-academy
-An interactive, LEGO-inspired Python learning platform taking learners from fundamentals to advanced software and Python engineering, with structured lessons, hands-on exercises, difficulty levels, and deep conceptual explanations.
+# PYTHON BRICKS
+
+**Build Your Mind. Brick by Brick.**
+
+PYTHON BRICKS is a mobile-first, static Python learning platform. It runs entirely in the browser: no account, no backend, no analytics, and no code sent to a server.
+
+The visual language is modular construction: stacked bricks, labelled stages, and a Python-blue/yellow palette on deep navy. It is inspired by construction toys only at the conceptual level. It contains no LEGO marks, assets, or trade dress and is not affiliated with the LEGO Group.
+
+## What is actually built
+
+This release is an honest initial slice, not a claim that twelve books are finished.
+
+| Area | State |
+| --- | --- |
+| 12-book roadmap | Complete map with chapters and skills |
+| Books with authored lessons | Books 1 and 2 (Programming Foundations, Python Core) |
+| Authored lessons | 9 complete lessons |
+| Graded exercises | 36 exercises with hints, solutions, and explanations |
+| Browser Python runtime | Pyodide in a Web Worker, pinned to v0.27.7 |
+| Progress | Local-only, per-browser progress with reading/mastery separation |
+| Books 3-12 | Chapter outlines only; lessons are clearly marked as planned |
+
+Every authored lesson includes objectives, prerequisites, the four-stage learning loop, worked examples, common errors, exercises, a summary, and beginner/intermediate/advanced perspectives.
+
+## Features
+
+- **12-book curriculum map** with authored/outline status shown explicitly.
+- **UNDERSTAND -> ANALYZE -> BUILD -> VERIFY** lesson flow.
+- **Graded exercises**: multiple choice, predict-output, short answer, code writing, and debugging.
+- **Progressive hints** and a solution that unlocks after real attempts or a pass.
+- **Real Python execution** in the browser through Pyodide and a Web Worker.
+- **Meaningful code checks**: output comparison and real `assert` statements, not string matching of source code.
+- **Local progress** with safe handling of unavailable or full `localStorage`.
+- **Reading and mastery are separate**: opening a lesson awards nothing. Mastery requires every exercise in the lesson to pass.
+- **Skill map and achievements** derived from actual progress.
+- **Responsive, keyboard-operable UI** with skip link, ARIA tabs, visible focus states, and reduced-motion support.
+- **Hash-based routing** so GitHub Pages project sites need no server rewrite rules.
+
+## Quick start
+
+Requirements: Node.js 20+ and npm. The Python content tests use `python3` when available and skip cleanly when it is not.
+
+```bash
+npm ci
+npm run dev        # local development server
+npm run typecheck  # TypeScript, no emit
+npm test           # Vitest unit and content tests
+npm run build      # typecheck + production build into dist/
+npm run preview    # preview the production build
+```
+
+`npm run check` runs typecheck, tests, and build in sequence.
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `#/` | Home and learning-loop explanation |
+| `#/curriculum` | 12-book roadmap |
+| `#/books/:bookId` | Book detail and chapter list |
+| `#/lessons/:lessonId` | Lesson with four stages and exercises |
+| `#/lab` | Standalone Python Lab |
+| `#/progress` | Local progress, skills, and achievements |
+| `#/about` | Scope, limitations, and independence notice |
+
+## GitHub Pages deployment
+
+The workflow at `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+
+1. Push the repository to GitHub.
+2. In **Settings -> Pages**, set **Source** to **GitHub Actions**.
+3. Push to `main` or run the workflow manually.
+
+The workflow sets `BASE_PATH=/<repository-name>/` so Vite emits correct asset URLs for a project site. For a user or organisation site served at the domain root, build with `BASE_PATH=/`.
+
+The app uses `HashRouter`, so deep links such as `#/lessons/control-flow` work on GitHub Pages without a 404 fallback.
+
+This README does not claim a verified live deployment. Confirm the workflow result and open the Pages URL before describing the site as deployed.
+
+## Project structure
+
+```text
+.
+├── .github/workflows/deploy.yml   GitHub Pages build and deploy
+├── docs/
+│   ├── CURRICULUM.md              Full roadmap and authoring status
+│   └── LIMITATIONS.md             Runtime, security, storage, and content limits
+├── public/favicon.svg
+├── src/
+│   ├── components/                Layout, lesson blocks, exercises, runtime status
+│   ├── data/
+│   │   ├── curriculum.ts            12-book map
+│   │   └── lessons/               Authored lesson content
+│   ├── lib/
+│   │   ├── analytics.ts           Skills and achievements
+│   │   ├── exercises.ts           Validation and check-program generation
+│   │   ├── progress.ts            Progress state machine and persistence
+│   │   ├── pythonRuntime.ts       Worker-backed runtime client
+│   │   └── storage.ts             Safe localStorage detection and fallback
+│   ├── pages/                     Route-level screens
+│   ├── tests/                     Vitest suites, including Python content checks
+│   ├── workers/pyodide.worker.ts  Pyodide loader and executor
+│   └── styles/global.css          Design system and responsive layout
+├── ARCHITECTURE.md
+├── CONTENT_LICENSES.md
+├── SOURCES.md
+└── vite.config.ts
+```
+
+## Mastery model
+
+A lesson has four reading stages: Understand, Analyze, Build, and Verify.
+
+- **Not started**: no stage and no attempt.
+- **Reading**: at least one stage marked complete, but not all four.
+- **Practiced**: at least one exercise attempted or passed, but not all passed.
+- **Reading complete**: all four stages marked complete.
+- **Mastered**: every exercise in the lesson has passed at least once.
+
+Opening a lesson records only `lastOpenedAt`. It never awards a stage or mastery. A failed attempt is still recorded as practice. Passing is sticky: a later failed retry does not revoke a pass.
+
+## Browser Python runtime
+
+The runtime is Pyodide 0.27.7, loaded from jsDelivr on first use and executed in a dedicated Web Worker. Exercise checks stop after 12 seconds and Lab runs after 15 seconds; the worker is terminated on timeout, and the next run reloads the runtime.
+
+The runtime is **not** a security sandbox. WebAssembly isolates Python from the host system, but code still runs in your browser under the page origin and can use browser APIs exposed by the runtime. Run only code you trust. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+## Testing
+
+- `src/tests/progress.test.ts` covers stage completion, attempt tracking, mastery, reset, corrupt data, and save failures.
+- `src/tests/exercises.test.ts` covers normalisation, every exercise type, validation markers, output matching, timeouts, and runtime errors.
+- `src/tests/curriculum.test.ts` checks the 12-book map, lesson/chapter links, required teaching fields, and exercise structure.
+- `src/tests/analytics.test.ts` checks book/skill statistics and that achievements cannot be earned by opening lessons.
+- `src/tests/storage.test.ts` checks safe fallback behaviour and corrupt progress recovery.
+- `src/tests/pythonContent.test.ts` executes every authored example, predict-output program, and code/debug solution with `python3`, and verifies expected output.
+
+## Documentation
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): decisions, data flow, runtime protocol, and trade-offs.
+- [docs/CURRICULUM.md](docs/CURRICULUM.md): all 12 books, chapter outlines, and authored lesson list.
+- [docs/LIMITATIONS.md](docs/LIMITATIONS.md): runtime, security, storage, accessibility, and content limits.
+- [SOURCES.md](SOURCES.md): official references and attribution status.
+- [CONTENT_LICENSES.md](CONTENT_LICENSES.md): content and code licensing.
+
+## Licensing
+
+Application source code is MIT licensed. Original lesson prose, exercises, and lesson code examples are CC BY 4.0. See [CONTENT_LICENSES.md](CONTENT_LICENSES.md).
+
+Python is a trademark of the Python Software Foundation. This project is independent and is not affiliated with the LEGO Group.

@@ -1,0 +1,33 @@
+{
+  "name": "python-bricks",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PYTHON BRICKS — Build Your Mind. Brick by Brick. A mobile-first, static Python learning platform.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^4.1.12"
+  }
+}

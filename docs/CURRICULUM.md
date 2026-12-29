@@ -1,0 +1,167 @@
+# Curriculum map
+
+The roadmap has twelve books. Two books contain authored lessons in this release; together they publish nine complete lessons. The other ten have real chapter outlines but no lesson content yet.
+
+Status meanings:
+
+- **Authored**: every published lesson is complete and tested.
+- **Outline**: the chapter structure is planned; no lesson is published.
+
+| # | Book | Level | Chapters | Authored lessons | Status |
+| --- | --- | --- | ---: | ---: | --- |
+| 1 | Programming Foundations | Beginner | 3 | 5 | Authored |
+| 2 | Python Core | Beginner | 2 | 4 | Authored |
+| 3 | Object-Oriented Python | Intermediate | 4 | 0 | Outline |
+| 4 | Advanced Python | Advanced | 5 | 0 | Outline |
+| 5 | Algorithms & Data Structures | Intermediate | 5 | 0 | Outline |
+| 6 | Professional Software Engineering | Intermediate | 5 | 0 | Outline |
+| 7 | Backend Engineering | Advanced | 5 | 0 | Outline |
+| 8 | Data Engineering | Advanced | 4 | 0 | Outline |
+| 9 | Machine Learning | Advanced | 4 | 0 | Outline |
+| 10 | Deep Learning | Advanced | 4 | 0 | Outline |
+| 11 | AI Engineering | Advanced | 4 | 0 | Outline |
+| 12 | Senior Engineering Laboratory | Advanced | 4 | 0 | Outline |
+
+## Book 1: Programming Foundations
+
+**Tagline:** Think in precise, testable steps.
+
+**Skills:** Computational thinking, algorithms, control flow, debugging.
+
+| Chapter | Lessons |
+| --- | --- |
+| 1. Thinking in Programs | What a Program Really Is; Algorithms: Precise Steps |
+| 2. Data and Decisions | Values, Types, and Names; Control Flow: Decisions and Loops |
+| 3. Trustworthy Programs | Reading Errors and Debugging |
+
+Every lesson has four graded exercises: a concept check, a predict-output task, a short-answer task, and a code or debugging task.
+
+## Book 2: Python Core
+
+**Tagline:** Use the language with intent, not by accident.
+
+**Skills:** Collections, functions, modules, iteration, data modelling.
+
+| Chapter | Lessons |
+| --- | --- |
+| 1. Core Collections | Lists and Tuples; Dictionaries and Sets |
+| 2. Functions and Modules | Functions as Building Blocks; Modules and the Standard Library |
+
+Every lesson has four graded exercises: a concept check, a predict-output task, a short-answer task, and a code task.
+
+## Books 3-12: chapter outlines
+
+These outlines are commitments about sequence, not claims of finished lessons.
+
+### Book 3: Object-Oriented Python
+
+1. Objects and Classes
+2. Composition and Inheritance
+3. The Python Data Model
+4. Designing with Dataclasses
+
+### Book 4: Advanced Python
+
+1. Iterators and Generators
+2. Decorators and Context Managers
+3. Typing and Protocols
+4. Concurrency and Async I/O
+5. Metaprogramming and Performance
+
+### Book 5: Algorithms & Data Structures
+
+1. Complexity Analysis
+2. Arrays, Lists, Stacks, Queues
+3. Hashing and Trees
+4. Graphs
+5. Sorting, Searching, and DP
+
+### Book 6: Professional Software Engineering
+
+1. Requirements and Design
+2. Testing and TDD
+3. Packaging and CI
+4. Review and Maintainability
+5. Production Debugging
+
+### Book 7: Backend Engineering
+
+1. HTTP and REST
+2. FastAPI Fundamentals
+3. Persistence and Transactions
+4. Auth and Security
+5. Deployment and Reliability
+
+### Book 8: Data Engineering
+
+1. Data Modelling and SQL
+2. Batch Pipelines
+3. Streaming and Orchestration
+4. Data Quality and Governance
+
+### Book 9: Machine Learning
+
+1. Framing ML Problems
+2. Supervised Learning
+3. Evaluation and Leakage
+4. Features and Pipelines
+
+### Book 10: Deep Learning
+
+1. Tensors and Autograd
+2. Training Neural Networks
+3. Architecture Families
+4. Regularisation and Transfer
+
+### Book 11: AI Engineering
+
+1. LLM App Architecture
+2. Retrieval and Embeddings
+3. Evaluation and Guardrails
+4. Agents and Operations
+
+### Book 12: Senior Engineering Laboratory
+
+1. System Design Studio
+2. Reliability and Incidents
+3. Technical Leadership
+4. Capstone Platform
+
+## Learning loop
+
+Every authored lesson uses the same four stages:
+
+1. **Understand** builds the mental model before syntax.
+2. **Analyze** reads real code and asks what the machine will do.
+3. **Build** writes or assembles a working example.
+4. **Verify** proves understanding with graded exercises.
+
+A learner can read a stage and mark it complete. Reading completion requires all four stages. Mastery requires every exercise in the lesson to pass. Opening a lesson awards neither.
+
+## Exercise types
+
+| Type | What the learner does | How it is checked |
+| --- | --- | --- |
+| Concept check | Chooses one option | Exact option index |
+| Predict output | Types the expected printed output | Full normalised output comparison |
+| Short answer | Types a term or short phrase | Normalised comparison against accepted answers |
+| Code | Writes a program or function | Executes hidden assertions and optional expected output |
+| Debug | Repairs a broken program | Executes hidden assertions after the repair |
+
+Hints are progressive. A solution unlocks after two recorded attempts, after all hints are shown, or after a pass.
+
+## Authoring standard for new lessons
+
+A new lesson is not ready to publish until it has:
+
+- a title, summary, level, duration, and at least one skill;
+- at least three objectives and any prerequisites;
+- non-empty content for all four stages;
+- at least one worked example with expected output where output is meaningful;
+- beginner, intermediate, and advanced perspectives;
+- at least one exercise of each intended type, with hints, a solution, and an explanation;
+- code exercises with executable tests, not source-text matching;
+- a successful run of `npm test`, including the Python content execution suite;
+- correct links from `curriculum.ts` and the lesson registry.
+
+The curriculum tests enforce the structural requirements automatically.

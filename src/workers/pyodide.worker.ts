@@ -1,0 +1,129 @@
+/// <reference lib="webworker" />
+
+const PYODIDE_VERSION = '0.27.7';
+const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+
+interface PyodideLike {
+  runPythonAsync(code: string): Promise<unknown>;
+  setStdout(options: { batched: (text: string) => void }): void;
+  setStderr(options: { batched: (text: string) => void }): void;
+}
+
+type IncomingMessage =
+  | { type: 'init' }
+  | { type: 'run'; id: number; code: string };
+
+type OutgoingMessage =
+  | { type: 'status'; status: 'loading' }
+  | { type: 'ready' }
+  | { type: 'init-error'; error: string }
+  | {
+      type: 'run-result';
+      id: number;
+      ok: boolean;
+      stdout: string;
+      stderr: string;
+      error?: string;
+      durationMs: number;
+    };
+
+let pyodide: PyodideLike | null = null;
+let loading = false;
+let runQueue: Promise<void> = Promise.resolve();
+
+function post(message: OutgoingMessage): void {
+  self.postMessage(message);
+}
+
+function errorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return String(error);
+}
+
+async function init(): Promise<void> {
+  if (pyodide) {
+    post({ type: 'ready' });
+    return;
+  }
+  if (loading) return;
+
+  loading = true;
+  post({ type: 'status', status: 'loading' });
+  try {
+    const module = (await import(/* @vite-ignore */ `${PYODIDE_BASE}pyodide.mjs`)) as {
+      loadPyodide: (options: { indexURL: string }) => Promise<PyodideLike>;
+    };
+    pyodide = await module.loadPyodide({ indexURL: PYODIDE_BASE });
+    post({ type: 'ready' });
+  } catch (error) {
+    post({
+      type: 'init-error',
+      error: `Could not load the Python runtime. ${errorMessage(error)}`,
+    });
+  } finally {
+    loading = false;
+  }
+}
+
+async function run(id: number, code: string): Promise<void> {
+  if (!pyodide) {
+    post({
+      type: 'run-result',
+      id,
+      ok: false,
+      stdout: '',
+      stderr: '',
+      error: 'The Python runtime is not loaded.',
+      durationMs: 0,
+    });
+    return;
+  }
+
+  const start = performance.now();
+  let stdout = '';
+  let stderr = '';
+
+  try {
+    pyodide.setStdout({
+      batched: (text: string) => {
+        stdout += `${text}\n`;
+      },
+    });
+    pyodide.setStderr({
+      batched: (text: string) => {
+        stderr += `${text}\n`;
+      },
+    });
+
+    await pyodide.runPythonAsync(code);
+    post({
+      type: 'run-result',
+      id,
+      ok: true,
+      stdout,
+      stderr,
+      durationMs: Math.round(performance.now() - start),
+    });
+  } catch (error) {
+    post({
+      type: 'run-result',
+      id,
+      ok: false,
+      stdout,
+      stderr,
+      error: errorMessage(error),
+      durationMs: Math.round(performance.now() - start),
+    });
+  }
+}
+
+self.onmessage = (event: MessageEvent<IncomingMessage>) => {
+  const message = event.data;
+  if (message.type === 'init') {
+    void init();
+    return;
+  }
+  if (message.type === 'run') {
+    runQueue = runQueue.then(() => run(message.id, message.code)).catch(() => undefined);
+  }
+};
