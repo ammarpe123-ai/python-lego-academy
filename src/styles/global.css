@@ -3182,6 +3182,7 @@ td {
 /* متن انگلیسی محتوای ترجمه‌نشده */
 [lang="en"] {
   text-align: left;
+  margin-inline-end: auto;
 }
 
 .prose[lang="en"] p,

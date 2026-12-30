@@ -1,7 +1,13 @@
 import type { Lesson } from '../types';
 import { InlineText } from './Blocks';
 
-export function KeyTerms({ lesson }: { lesson: Lesson }) {
+type GuideProps = { lesson: Lesson; locale?: 'fa' | 'en' };
+
+function textDirection(locale: 'fa' | 'en') {
+  return locale === 'fa' ? 'rtl' : 'ltr';
+}
+
+export function KeyTerms({ lesson, locale = 'fa' }: GuideProps) {
   return (
     <section className="lesson-guide-card" aria-labelledby="key-terms-heading">
       <h2 id="key-terms-heading">واژه‌های این درس</h2>
@@ -12,8 +18,8 @@ export function KeyTerms({ lesson }: { lesson: Lesson }) {
       <dl className="key-terms">
         {lesson.keyTerms.map((term) => (
           <div key={term.term}>
-            <dt>{term.term}</dt>
-            <dd>
+            <dt dir="auto">{term.term}</dt>
+            <dd lang={locale} dir={textDirection(locale)}>
               <InlineText text={term.definition} />
             </dd>
           </div>
@@ -23,18 +29,20 @@ export function KeyTerms({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function Walkthrough({ lesson }: { lesson: Lesson }) {
+export function Walkthrough({ lesson, locale = 'fa' }: GuideProps) {
   return (
     <section className="lesson-guide-card" aria-labelledby="walkthrough-heading">
       <h2 id="walkthrough-heading">خط‌به‌خط</h2>
-      <p>{lesson.walkthrough.description}</p>
+      <p lang={locale} dir={textDirection(locale)}>
+        {lesson.walkthrough.description}
+      </p>
       <ol className="walkthrough-list">
         {lesson.walkthrough.lines.map((line, index) => (
           <li key={index}>
             <pre dir="ltr" lang="en">
               <code>{line.code}</code>
             </pre>
-            <p>
+            <p lang={locale} dir={textDirection(locale)}>
               <InlineText text={line.explanation} />
             </p>
           </li>
@@ -44,7 +52,7 @@ export function Walkthrough({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function CommonMistakes({ lesson }: { lesson: Lesson }) {
+export function CommonMistakes({ lesson, locale = 'fa' }: GuideProps) {
   return (
     <section className="lesson-guide-card" aria-labelledby="mistakes-heading">
       <h2 id="mistakes-heading">اشتباه‌های رایج و راه اصلاح</h2>
@@ -52,10 +60,14 @@ export function CommonMistakes({ lesson }: { lesson: Lesson }) {
         {lesson.commonMistakes.map((item) => (
           <li key={item.mistake}>
             <strong>چه چیزی خراب می‌شود: </strong>
-            <InlineText text={item.mistake} />
+            <span lang={locale} dir={textDirection(locale)}>
+              <InlineText text={item.mistake} />
+            </span>
             <span className="mistake-fix">
               <strong>اصلاح: </strong>
-              <InlineText text={item.fix} />
+              <span lang={locale} dir={textDirection(locale)}>
+                <InlineText text={item.fix} />
+              </span>
             </span>
           </li>
         ))}
@@ -64,12 +76,12 @@ export function CommonMistakes({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function RecapAndNext({ lesson }: { lesson: Lesson }) {
+export function RecapAndNext({ lesson, locale = 'fa' }: GuideProps) {
   return (
     <section className="lesson-guide-card" aria-labelledby="recap-heading">
       <h2 id="recap-heading">جمع‌بندی و گام‌های بعدی</h2>
       <h3>اکنون می‌توانی توضیح بدهی</h3>
-      <ul>
+      <ul lang={locale} dir={textDirection(locale)}>
         {lesson.recap.map((item) => (
           <li key={item}>
             <InlineText text={item} />
@@ -77,7 +89,7 @@ export function RecapAndNext({ lesson }: { lesson: Lesson }) {
         ))}
       </ul>
       <h3>بعدی</h3>
-      <ul>
+      <ul lang={locale} dir={textDirection(locale)}>
         {lesson.nextSteps.map((item) => (
           <li key={item}>
             <InlineText text={item} />
@@ -88,7 +100,7 @@ export function RecapAndNext({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export function References({ lesson }: { lesson: Lesson }) {
+export function References({ lesson, locale = 'fa' }: GuideProps) {
   return (
     <section className="lesson-guide-card" aria-labelledby="references-heading">
       <h2 id="references-heading">منبع این ادعاها</h2>
@@ -101,7 +113,12 @@ export function References({ lesson }: { lesson: Lesson }) {
             <a href={reference.url} target="_blank" rel="noreferrer" dir="ltr" lang="en">
               {reference.title}
             </a>
-            {reference.note && <span className="muted-small"> — {reference.note}</span>}
+            {reference.note && (
+              <span className="muted-small" lang={locale} dir={textDirection(locale)}>
+                {' '}
+                — {reference.note}
+              </span>
+            )}
           </li>
         ))}
       </ul>

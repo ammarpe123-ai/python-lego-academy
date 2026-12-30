@@ -1,4 +1,5 @@
 import type { Exercise, ExerciseType, Lesson } from '../types';
+import { faNum } from '../i18n/fa';
 import {
   getExerciseAttempts,
   getLessonProgress,
@@ -110,7 +111,7 @@ export function getRevisionAdvice(lesson: Lesson, state: ProgressState): string 
     return 'همهٔ تمرین‌ها پاس شده‌اند، اما همهٔ مراحل خواندن علامت‌گذاری نشده‌اند. مرحله‌ها را تمام کن و بعد به جمع‌بندی برگرد.';
   }
   if (progress.readingComplete) {
-    return `${summary.missed.length} تمرین هنوز به پاس نیاز دارد. راهنمای خط‌به‌خط را دوباره بخوان، سپس بدون باز کردن پاسخ تلاش کن.`;
+    return `${faNum(summary.missed.length)} تمرین هنوز به پاس نیاز دارد. راهنمای خط‌به‌خط را دوباره بخوان، سپس بدون باز کردن پاسخ تلاش کن.`;
   }
   return 'اول راهنمای خط‌به‌خط و اشتباه‌های رایج را بخوان، بعد تمرین‌ها را امتحان کن. حدس زدن پیش از خواندن، تلاش‌ها را هدر می‌دهد.';
 }

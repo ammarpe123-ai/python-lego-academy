@@ -207,7 +207,12 @@ False`}</code>
             <span className="eyebrow">آجر بعدی تو</span>
             {nextLesson ? (
               <>
-                <h2>{nextLesson.title}</h2>
+                <h2
+                  lang={nextLesson.contentLocale ?? 'en'}
+                  dir={nextLesson.contentLocale === 'fa' ? 'rtl' : 'ltr'}
+                >
+                  {nextLesson.title}
+                </h2>
                 <p>
                   {nextBook ? `کتاب ${faNum(nextBook.number)}` : 'درس'} ·{' '}
                   {faMinutes(nextLesson.durationMinutes)} · سطح {faNum(nextBook?.levelId ?? 0)}

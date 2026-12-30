@@ -116,7 +116,7 @@ export function BookPage() {
                                 {faNum(String(lesson.number).padStart(2, '0'))}
                               </span>
                               <span className="lesson-row-body">
-                                <strong>{lesson.title}</strong>
+                                <strong dir="auto">{lesson.title}</strong>
                                 <span className="lesson-row-meta">
                                   {faMinutes(lesson.durationMinutes)} ·{' '}
                                   {faNum(lesson.exercises.length)} تمرین

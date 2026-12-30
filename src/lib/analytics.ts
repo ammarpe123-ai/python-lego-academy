@@ -1,4 +1,5 @@
 import type { Book, Lesson } from '../types';
+import { faNum } from '../i18n/fa';
 import {
   countMasteredLessons,
   countPassedExercises,
@@ -187,14 +188,14 @@ export function getAchievements(state: ProgressState, context: AchievementContex
     {
       id: 'foundation-builder',
       title: 'سازندهٔ بنیاد',
-      description: `همهٔ ${foundationsLessons.length} درس بنیادهای برنامه‌نویسی را مسلط شو.`,
+      description: `همهٔ ${faNum(foundationsLessons.length)} درس بنیادهای برنامه‌نویسی را مسلط شو.`,
       current: Math.min(foundationsMastered, foundationsLessons.length),
       target: foundationsLessons.length,
     },
     {
       id: 'core-owner',
       title: 'مالک هسته',
-      description: `همهٔ ${coreLessons.length} درس هستهٔ پایتون را مسلط شو.`,
+      description: `همهٔ ${faNum(coreLessons.length)} درس هستهٔ پایتون را مسلط شو.`,
       current: Math.min(coreMastered, coreLessons.length),
       target: coreLessons.length,
     },

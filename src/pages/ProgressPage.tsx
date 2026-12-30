@@ -139,7 +139,9 @@ export function ProgressPage() {
                       const lessonStats = getExerciseStats(state, lesson);
                       return (
                         <li key={lesson.id}>
-                          <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+                          <Link to={`/lessons/${lesson.id}`} dir="auto">
+                            {lesson.title}
+                          </Link>
                           <span className="mini-lesson-status">
                             {lessonStatus === 'mastered'
                               ? 'مسلط'

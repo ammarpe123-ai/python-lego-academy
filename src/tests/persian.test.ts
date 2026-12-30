@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { books, getBook } from '../data/curriculum';
 import { getLessonsForBook, lessons } from '../data/lessons';
@@ -7,6 +9,7 @@ import { lessonTranslations } from '../data/lessons/fa';
 import { skillLabel } from '../i18n/labels';
 import { faMinutes, faNum, faPercent } from '../i18n/fa';
 import { LEVEL_BAND_LABELS, STAGES, STAGE_META, type Block } from '../types';
+import { BidiText, InlineText } from '../components/Blocks';
 
 const PERSIAN = /[\u0600-\u06FF]/;
 
@@ -126,5 +129,23 @@ describe('Persian technical labels', () => {
     expect(skillLabel('Functions')).toBe('تابع‌ها');
     expect(skillLabel('Tracebacks')).toBe('ردپای خطا');
     expect(skillLabel('CustomSkill')).toBe('CustomSkill');
+  });
+});
+
+
+describe('Bidirectional inline content', () => {
+  it('isolates a complete Latin run without splitting words', () => {
+    const html = renderToStaticMarkup(
+      createElement(BidiText, { text: 'این کد print("Hello, world!") را چاپ می‌کند.' }),
+    );
+    expect(html).toContain('<bdi>print(&quot;Hello, world!&quot;)</bdi>');
+    expect(html).not.toContain('<bdi>w</bdi>orld');
+  });
+
+  it('marks backticked code as an LTR English inline element', () => {
+    const html = renderToStaticMarkup(
+      createElement(InlineText, { text: 'تابع `print()` خروجی می‌دهد.' }),
+    );
+    expect(html).toContain('<code dir="ltr" lang="en">print()</code>');
   });
 });

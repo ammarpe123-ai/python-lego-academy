@@ -6,7 +6,7 @@ import { getAssessment, getRevisionAdvice } from '../lib/assessment';
 import { getLevelForLesson, getLevelProgress } from '../lib/levels';
 import { getExerciseStats, getLessonProgress, getLessonStatus, isLessonMastered } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
-import { Blocks } from '../components/Blocks';
+import { BidiText, Blocks } from '../components/Blocks';
 import { CodeExample } from '../components/CodeExample';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { LessonStatusBadge } from '../components/StatusBadge';
@@ -323,8 +323,8 @@ export function LessonPage() {
                       label={`امتیاز ارزیابی ${lesson.title}`}
                       tone={assessment.mastered ? 'green' : 'yellow'}
                     />
-                    <p className="muted-small" role="status">
-                      {assessment.nextAction}
+                    <p className="muted-small" role="status" dir="auto">
+                      <BidiText text={assessment.nextAction} />
                     </p>
                     <ul className="assessment-list">
                       {assessment.items.map((item, index) => (
@@ -337,6 +337,7 @@ export function LessonPage() {
                               type="button"
                               className="link-button"
                               onClick={() => focusExercise(item.exercise.id)}
+                              dir="auto"
                             >
                               {item.exercise.title}
                             </button>
@@ -423,29 +424,35 @@ export function LessonPage() {
           );
         })}
 
-        <div className="lesson-guide-grid" lang={contentLocale}>
-          <KeyTerms lesson={lesson} />
-          <Walkthrough lesson={lesson} />
-          <CommonMistakes lesson={lesson} />
-          <RecapAndNext lesson={lesson} />
-          <References lesson={lesson} />
+        <div className="lesson-guide-grid">
+          <KeyTerms lesson={lesson} locale={contentLocale} />
+          <Walkthrough lesson={lesson} locale={contentLocale} />
+          <CommonMistakes lesson={lesson} locale={contentLocale} />
+          <RecapAndNext lesson={lesson} locale={contentLocale} />
+          <References lesson={lesson} locale={contentLocale} />
         </div>
 
         <section className="perspectives" aria-labelledby="perspectives-heading">
           <span className="eyebrow">سه زاویهٔ دید</span>
           <h2 id="perspectives-heading">همان ایده در سه عمق</h2>
           <div className="perspective-grid">
-            <article lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+            <article>
               <h3>مقدماتی</h3>
-              <p>{lesson.perspectives.beginner}</p>
+              <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+                {lesson.perspectives.beginner}
+              </p>
             </article>
-            <article lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+            <article>
               <h3>میانی</h3>
-              <p>{lesson.perspectives.intermediate}</p>
+              <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+                {lesson.perspectives.intermediate}
+              </p>
             </article>
-            <article lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+            <article>
               <h3>پیشرفته</h3>
-              <p>{lesson.perspectives.advanced}</p>
+              <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
+                {lesson.perspectives.advanced}
+              </p>
             </article>
           </div>
         </section>
@@ -487,7 +494,7 @@ export function LessonPage() {
           {previousLesson ? (
             <Link className="pager-link" to={`/lessons/${previousLesson.id}`}>
               <span className="pager-direction">درس قبلی</span>
-              <strong>{previousLesson.title}</strong>
+              <strong dir="auto">{previousLesson.title}</strong>
             </Link>
           ) : (
             <span />
@@ -495,7 +502,7 @@ export function LessonPage() {
           {nextLesson ? (
             <Link className="pager-link pager-next" to={`/lessons/${nextLesson.id}`}>
               <span className="pager-direction">درس بعدی</span>
-              <strong>{nextLesson.title}</strong>
+              <strong dir="auto">{nextLesson.title}</strong>
             </Link>
           ) : (
             <Link className="pager-link pager-next" to="/progress">

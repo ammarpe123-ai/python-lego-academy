@@ -64,8 +64,8 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
     <section className="example-card" aria-label={example.title}>
       <header className="example-header">
         <div>
-          <h4>{example.title}</h4>
-          {example.description && <p>{example.description}</p>}
+          <h4 dir="auto">{example.title}</h4>
+          {example.description && <p dir="auto">{example.description}</p>}
         </div>
         <RuntimeChip status={status} onRetry={retry} />
       </header>
