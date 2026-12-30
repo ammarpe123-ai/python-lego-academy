@@ -9,6 +9,7 @@ import { BookStatusBadge, LessonStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
 import { LEVEL_BAND_LABELS } from '../types';
 import { faMinutes, faNum } from '../i18n/fa';
+import { skillLabel } from '../i18n/labels';
 import { NotFound } from './NotFound';
 
 export function BookPage() {
@@ -55,7 +56,7 @@ export function BookPage() {
           <ul className="tag-list" aria-label="مهارت‌های این کتاب">
             {book.skills.map((skill) => (
               <li key={skill} className="tag">
-                {skill}
+                {skillLabel(skill)}
               </li>
             ))}
           </ul>
