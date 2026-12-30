@@ -39,7 +39,7 @@ describe('storage safety', () => {
     storage.setItem(PROGRESS_KEY, JSON.stringify({ version: 99, lessons: {} }));
     const loaded = loadProgress(storage, '2026-01-01T00:00:00.000Z');
     expect(loaded.recovered).toBe(true);
-    expect(loaded.error).toContain('older format');
+    expect(loaded.error).toContain('قالب قدیمی‌تری');
     expect(loaded.state.lessons).toEqual({});
   });
 

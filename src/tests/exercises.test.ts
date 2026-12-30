@@ -84,6 +84,13 @@ describe('exercise validation', () => {
     expect(normaliseShortAnswer('"SyntaxError"')).toBe('syntaxerror');
   });
 
+  it('normalises Persian digits, ZWNJ, Arabic letters and trailing punctuation', () => {
+    expect(normaliseShortAnswer(' ۴۲ ')).toBe('42');
+    expect(normaliseShortAnswer('می‌شود')).toBe('می شود');
+    expect(normaliseShortAnswer('علي')).toBe('علی');
+    expect(normaliseShortAnswer('کد؟')).toBe('کد');
+  });
+
   it('checks multiple choice by index', () => {
     expect(checkMultipleChoice(mc, 1)).toBe(true);
     expect(checkMultipleChoice(mc, 0)).toBe(false);

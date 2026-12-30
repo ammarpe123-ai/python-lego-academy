@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Exercise, Lesson } from '../types';
+import { BidiText } from './Blocks';
 import {
   buildValidationProgram,
   checkCodeExercise,
@@ -15,16 +16,10 @@ import { getExerciseAttempts, isExercisePassed } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
 import { usePythonRuntime } from '../lib/usePythonRuntime';
 import { RuntimeChip } from './CodeExample';
+import { EXERCISE_TYPE_LABELS } from '../i18n/labels';
+import { faNum } from '../i18n/fa';
 
 type Feedback = { tone: 'success' | 'error' | 'info'; message: string };
-
-const TYPE_LABELS: Record<Exercise['type'], string> = {
-  'multiple-choice': 'Concept check',
-  'predict-output': 'Predict output',
-  'short-answer': 'Short answer',
-  code: 'Code',
-  debug: 'Debug',
-};
 
 export function ExerciseCard({
   lesson,
@@ -76,32 +71,35 @@ export function ExerciseCard({
         setFeedback({
           tone: 'error',
           message: result.cancelled
-            ? 'The comparison run was cancelled.'
-            : `The code could not run, so the comparison is unavailable: ${
-                result.error ?? 'unknown runtime error'
+            ? 'اجرای مقایسه متوقف شد.'
+            : `اجرای کد ممکن نشد؛ بنابراین مقایسه در دسترس نیست: ${
+                result.error ?? 'خطای ناشناختهٔ محیط اجرا'
               }`,
         });
         return;
       }
       const realOutput = result.stdout;
-      setActualOutput(realOutput || '(no output)');
+      setActualOutput(realOutput || '(بدون خروجی)');
       const nextComparison = compareOutput(prediction, realOutput);
       setComparison(nextComparison);
       if (nextComparison.match) {
         setFeedback({
           tone: 'success',
-          message: 'Correct prediction. You simulated the machine. Read the explanation, then try a transfer task.',
+          message:
+            'پیش‌بینی درست است. ماشین را در ذهنت شبیه‌سازی کردی. توضیح را بخوان، سپس یک تمرین مشابه را امتحان کن.',
         });
       } else if (nextComparison.firstDifference) {
         setFeedback({
           tone: 'error',
-          message: `Prediction and real output first differ on line ${nextComparison.firstDifference.line}. Trace that line again, then retry.`,
+          message: `پیش‌بینی و خروجی واقعی اولین تفاوت را در خط ${faNum(
+            nextComparison.firstDifference.line,
+          )} دارند. همان خط را دوباره ردگیری کن و بعد تلاش کن.`,
         });
       }
     } catch (caught) {
       setFeedback({
         tone: 'error',
-        message: caught instanceof Error ? caught.message : 'The comparison run failed.',
+        message: caught instanceof Error ? caught.message : 'اجرای مقایسه شکست خورد.',
       });
     } finally {
       setPredictionRunning(false);
@@ -111,7 +109,7 @@ export function ExerciseCard({
   function handleConceptCheck() {
     if (exercise.type === 'multiple-choice') {
       if (selected === null) {
-        setFeedback({ tone: 'info', message: 'Choose one option before checking.' });
+        setFeedback({ tone: 'info', message: 'پیش از بررسی، یک گزینه را انتخاب کن.' });
         return;
       }
       const correct = checkMultipleChoice(exercise, selected);
@@ -120,15 +118,15 @@ export function ExerciseCard({
       setFeedback({
         tone: correct ? 'success' : 'error',
         message: correct
-          ? `Correct. ${optionNote ?? 'Read the explanation below to lock it in.'}`
-          : `Not correct yet. ${optionNote ?? 'Re-read the prompt, open a hint, and try again.'}`,
+          ? `درست است. ${optionNote ?? 'برای تثبیت، توضیح پایین را بخوان.'}`
+          : `هنوز درست نیست. ${optionNote ?? 'صورت تمرین را دوباره بخوان، یک راهنما باز کن و دوباره تلاش کن.'}`,
       });
       return;
     }
 
     if (exercise.type === 'predict-output') {
       if (!answer.trim()) {
-        setFeedback({ tone: 'info', message: 'Type your predicted output first.' });
+        setFeedback({ tone: 'info', message: 'اول خروجی پیش‌بینی‌شده‌ات را بنویس.' });
         return;
       }
       const correct = checkPredictOutput(exercise, answer);
@@ -136,8 +134,8 @@ export function ExerciseCard({
       setFeedback({
         tone: correct ? 'success' : 'error',
         message: correct
-          ? 'Correct prediction. Now compare with the real run below.'
-          : 'That does not match the real output yet. The real run below shows where it diverged.',
+          ? 'پیش‌بینی درست است. حالا آن را با اجرای واقعی پایین مقایسه کن.'
+          : 'این هنوز با خروجی واقعی یکی نیست. اجرای واقعی پایین نشان می‌دهد کجا اختلاف پیدا شده است.',
       });
       void revealActualOutput(answer);
       return;
@@ -145,7 +143,7 @@ export function ExerciseCard({
 
     if (exercise.type === 'short-answer') {
       if (!answer.trim()) {
-        setFeedback({ tone: 'info', message: 'Type your answer first.' });
+        setFeedback({ tone: 'info', message: 'اول پاسخ خودت را بنویس.' });
         return;
       }
       const correct = checkShortAnswer(exercise, answer);
@@ -153,8 +151,8 @@ export function ExerciseCard({
       setFeedback({
         tone: correct ? 'success' : 'error',
         message: correct
-          ? 'Correct. The explanation below adds the precise wording.'
-          : 'Not accepted yet. Think about the exact term the lesson used.',
+          ? 'درست است. توضیح پایین عبارت دقیق‌تر را نشان می‌دهد.'
+          : 'پاسخ پذیرفته نشد. به همان اصطلاحی فکر کن که درس به کار برده است.',
       });
     }
   }
@@ -184,14 +182,14 @@ export function ExerciseCard({
       setFeedback({
         tone: outcome.passed ? 'success' : 'error',
         message: outcome.passed
-          ? 'All checks passed. Compare your code with the explanation, then try the independent exercise.'
+          ? 'همهٔ بررسی‌ها پاس شدند. کدت را با توضیح مقایسه کن، سپس تمرین مستقل را امتحان کن.'
           : outcome.message,
       });
     } catch (caught) {
       setFeedback({
         tone: 'error',
         message:
-          caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.',
+          caught instanceof Error ? caught.message : 'اجرای پایتون به‌طور غیرمنتظره شکست خورد.',
       });
     } finally {
       setRunning(false);
@@ -219,27 +217,31 @@ export function ExerciseCard({
       <header className="exercise-header">
         <div>
           <span className="exercise-kicker">
-            Exercise {index + 1} · {TYPE_LABELS[exercise.type]}
-            {exercise.independent ? ' · independent' : ''}
+            تمرین {faNum(index + 1)} · {EXERCISE_TYPE_LABELS[exercise.type]}
+            {exercise.independent ? ' · مستقل' : ''}
           </span>
-          <h3 id={`exercise-title-${exercise.id}`}>{exercise.title}</h3>
+          <h3 id={`exercise-title-${exercise.id}`} dir="auto">
+            {exercise.title}
+          </h3>
         </div>
         {passed && feedback?.tone === 'error' ? (
-          <span className="badge badge-yellow">Previously passed</span>
+          <span className="badge badge-yellow">قبلاً پاس شده</span>
         ) : passed ? (
-          <span className="badge badge-green">Passed</span>
+          <span className="badge badge-green">پاس‌شده</span>
         ) : attempts > 0 ? (
-          <span className="badge badge-yellow">Attempted</span>
+          <span className="badge badge-yellow">تلاش‌شده</span>
         ) : (
-          <span className="badge badge-neutral">Not attempted</span>
+          <span className="badge badge-neutral">بدون تلاش</span>
         )}
       </header>
 
-      <p className="exercise-prompt">{exercise.prompt}</p>
+      <p className="exercise-prompt" dir="auto">
+        <BidiText text={exercise.prompt} />
+      </p>
 
       {exercise.type === 'multiple-choice' && (
         <fieldset className="option-list">
-          <legend className="sr-only">Choose one answer</legend>
+          <legend className="sr-only">یک پاسخ را انتخاب کن</legend>
           {exercise.options.map((option, optionIndex) => (
             <label
               key={optionIndex}
@@ -253,7 +255,7 @@ export function ExerciseCard({
                 onChange={() => setSelected(optionIndex)}
                 aria-describedby={selectedOptionExplanation ? feedbackId : undefined}
               />
-              <span>{option}</span>
+              <span dir="auto">{option}</span>
             </label>
           ))}
         </fieldset>
@@ -261,10 +263,12 @@ export function ExerciseCard({
 
       {(exercise.type === 'predict-output' || exercise.type === 'short-answer') && (
         <label className="field">
-          <span>{exercise.type === 'predict-output' ? 'Your predicted output' : 'Your answer'}</span>
+          <span>{exercise.type === 'predict-output' ? 'خروجی پیش‌بینی‌شدهٔ تو' : 'پاسخ تو'}</span>
           {exercise.type === 'predict-output' ? (
             <textarea
               className="answer-input answer-output"
+              dir="ltr"
+              lang="en"
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               rows={3}
@@ -287,28 +291,36 @@ export function ExerciseCard({
 
       {exercise.type === 'predict-output' && (predictionRunning || actualOutput !== undefined) && (
         <div className="prediction-compare" aria-live="polite">
-          <h4>Prediction versus real run</h4>
+          <h4>پیش‌بینی در برابر اجرای واقعی</h4>
           {predictionRunning ? (
-            <p className="muted-small">Running the real program to compare…</p>
+            <p className="muted-small">در حال اجرای برنامهٔ واقعی برای مقایسه…</p>
           ) : (
             <>
               <div className="compare-grid">
                 <div>
-                  <span className="compare-label">Your prediction</span>
-                  <pre className="console-body">{answer || '(empty)'}</pre>
+                  <span className="compare-label">پیش‌بینی تو</span>
+                  <pre className="console-body" dir="auto">
+                    {answer || '(خالی)'}
+                  </pre>
                 </div>
                 <div>
-                  <span className="compare-label">Real output</span>
-                  <pre className="console-body">{actualOutput}</pre>
+                  <span className="compare-label">خروجی واقعی</span>
+                  <pre className="console-body" dir="auto">
+                    {actualOutput}
+                  </pre>
                 </div>
               </div>
               {comparison && (
                 <p className={`compare-result${comparison.match ? ' is-match' : ' is-different'}`}>
                   {comparison.match
-                    ? 'Exact match after trailing whitespace normalisation.'
+                    ? 'تطابق دقیق پس از یکسان‌سازی فاصله‌های انتهایی.'
                     : comparison.firstDifference
-                      ? `First difference on line ${comparison.firstDifference.line}: your line "${comparison.firstDifference.predicted}" versus real "${comparison.firstDifference.actual}".`
-                      : 'The outputs differ in length.'}
+                      ? `اولین تفاوت در خط ${faNum(
+                          comparison.firstDifference.line,
+                        )}: خط تو «${comparison.firstDifference.predicted}» در برابر واقعی «${
+                          comparison.firstDifference.actual
+                        }».`
+                      : 'طول خروجی‌ها با هم فرق دارد.'}
                 </p>
               )}
             </>
@@ -319,9 +331,11 @@ export function ExerciseCard({
       {isCode && (
         <div className="exercise-editor">
           <label className="editor-label">
-            <span className="sr-only">{exercise.title} code</span>
+            <span className="sr-only">کد تمرین {exercise.title}</span>
             <textarea
               className="code-editor"
+              dir="ltr"
+              lang="en"
               value={code}
               onChange={(event) => setCode(event.target.value)}
               onKeyDown={(event) => {
@@ -345,36 +359,42 @@ export function ExerciseCard({
               onClick={() => void handleCodeCheck()}
               disabled={running}
             >
-              {running ? 'Running checks…' : 'Run checks'}
+              {running ? 'در حال بررسی…' : 'اجرای بررسی‌ها'}
             </button>
             {running && (
               <button type="button" className="button button-ghost" onClick={() => cancel()}>
-                Cancel run
+                توقف اجرا
               </button>
             )}
             <button type="button" className="button button-ghost" onClick={resetCode}>
-              Reset code
+              بازنشانی کد
             </button>
             <RuntimeChip status={status} onRetry={retry} />
           </div>
           {runtimeError && status === 'error' && (
-            <p className="inline-error" role="alert">
+            <p className="inline-error" role="alert" dir="auto">
               {runtimeError}
             </p>
           )}
           {(stdout || stderr || running || expression) && (
             <div className="console" aria-live="polite">
               <div className="console-header">
-                <span>Check output</span>
-                {durationMs !== undefined && <span>{durationMs} ms</span>}
+                <span>خروجی بررسی</span>
+                {durationMs !== undefined && <span>{faNum(durationMs)} میلی‌ثانیه</span>}
               </div>
-              <pre className="console-body">
-                {stdout || (running ? 'Loading Python and running checks…' : '')}
+              <pre className="console-body" dir="auto">
+                {stdout || (running ? 'در حال بارگذاری پایتون و اجرای بررسی‌ها…' : '')}
               </pre>
               {expression && (
-                <pre className="console-body console-expression">value: {expression}</pre>
+                <pre className="console-body console-expression" dir="auto">
+                  مقدار: {expression}
+                </pre>
               )}
-              {stderr && <pre className="console-body console-stderr">{stderr}</pre>}
+              {stderr && (
+                <pre className="console-body console-stderr" dir="auto">
+                  {stderr}
+                </pre>
+              )}
             </div>
           )}
         </div>
@@ -383,7 +403,7 @@ export function ExerciseCard({
       {!isCode && (
         <div className="button-row">
           <button type="button" className="button button-primary" onClick={handleConceptCheck}>
-            Check answer
+            بررسی پاسخ
           </button>
           {exercise.type !== 'multiple-choice' && (
             <button
@@ -396,7 +416,7 @@ export function ExerciseCard({
                 setComparison(undefined);
               }}
             >
-              Clear and retry
+              پاک کردن و تلاش دوباره
             </button>
           )}
         </div>
@@ -407,8 +427,9 @@ export function ExerciseCard({
           id={feedbackId}
           className={`feedback feedback-${feedback.tone}`}
           role={feedback.tone === 'error' ? 'alert' : 'status'}
+          dir="auto"
         >
-          {feedback.message}
+          <BidiText text={feedback.message} />
         </p>
       )}
 
@@ -421,20 +442,22 @@ export function ExerciseCard({
             disabled={hintsShown >= exercise.hints.length}
           >
             {hintsShown === 0
-              ? `Show a hint (${exercise.hints.length})`
+              ? `نمایش راهنما (${faNum(exercise.hints.length)})`
               : hintsShown >= exercise.hints.length
-                ? 'All hints shown'
-                : `Next hint (${hintsShown}/${exercise.hints.length})`}
+                ? 'همهٔ راهنماها نمایش داده شد'
+                : `راهنمای بعدی (${faNum(hintsShown)}/${faNum(exercise.hints.length)})`}
           </button>
           <span className="attempt-count">
-            {attempts} {attempts === 1 ? 'attempt' : 'attempts'} recorded
+            {faNum(attempts)} تلاش ثبت شده است
           </span>
         </div>
 
         {hintsShown > 0 && (
           <ol className="hint-list">
             {exercise.hints.slice(0, hintsShown).map((hint, hintIndex) => (
-              <li key={hintIndex}>{hint}</li>
+              <li key={hintIndex} dir="auto">
+                {hint}
+              </li>
             ))}
           </ol>
         )}
@@ -450,21 +473,20 @@ export function ExerciseCard({
                 setFeedback({
                   tone: 'info',
                   message:
-                    'Try at least two attempts, pass the exercise, or open every hint before revealing the solution.',
+                    'پیش از دیدن پاسخ، حداقل دو بار تلاش کن، تمرین را پاس کن یا همهٔ راهنماها را باز کن.',
                 });
               }
             }}
           >
-            {canReveal ? 'Show solution' : 'Solution unlocks after two attempts or all hints'}
+            {canReveal ? 'نمایش پاسخ' : 'پاسخ پس از دو تلاش یا همهٔ راهنماها باز می‌شود'}
           </button>
         )}
         {showSolution && (
           <div className="solution-body">
             <p className="solution-note">
-              One correct answer, not the only correct answer. Compare your reasoning, not just the
-              text.
+              این یک پاسخ درست است، نه تنها پاسخ درست. استدلالت را مقایسه کن، نه فقط متن را.
             </p>
-            <pre>
+            <pre dir="ltr" lang="en">
               <code>{exercise.solution}</code>
             </pre>
           </div>
@@ -472,8 +494,8 @@ export function ExerciseCard({
 
         {(passed || showSolution) && (
           <div className="explanation">
-            <strong>Why this works</strong>
-            <p>{exercise.explanation}</p>
+            <strong>چرا این پاسخ کار می‌کند</strong>
+            <p dir="auto">{exercise.explanation}</p>
           </div>
         )}
       </div>

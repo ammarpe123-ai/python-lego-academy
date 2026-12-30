@@ -8,6 +8,7 @@ import { useProgress } from '../lib/ProgressProvider';
 import { BookStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
 import { STAGES, STAGE_META } from '../types';
+import { faMinutes, faNum } from '../i18n/fa';
 
 export function Home() {
   const { state } = useProgress();
@@ -15,53 +16,61 @@ export function Home() {
   const nextLesson = findNextLesson(lessons, state);
   const nextProgress = nextLesson ? getLessonProgress(state, nextLesson.id) : undefined;
   const nextBook = nextLesson ? getBook(nextLesson.bookId) : undefined;
+  const persianLessons = lessons.filter((lesson) => lesson.contentLocale === 'fa').length;
 
   return (
     <div className="page home-page">
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">Seven levels · 12 books · 100% in your browser</span>
+            <span className="eyebrow">هفت سطح · ۱۲ کتاب · همه‌چیز در مرورگر تو</span>
             <h1>
-              Build real Python skill,
-              <span className="accent"> one brick at a time.</span>
+              مهارت واقعی پایتون را بساز،
+              <span className="accent"> آجر به آجر.</span>
             </h1>
             <p className="hero-lede">
-              PYTHON BRICKS is a mobile-first learning platform with structured lessons, graded
-              exercises, and a real Python runtime. No account. No backend. No pretending you
-              learned something because you scrolled past it.
+              پایتون بریکس یک مسیر یادگیری ساختاریافته با درس‌های گام‌به‌گام، تمرین نمره‌دار و
+              اجرای واقعی پایتون است. بدون حساب کاربری، بدون بک‌اند و بدون این‌که صرفاً با رد کردن
+              متن، القای یادگیری شود.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary button-large" to={nextLesson ? `/lessons/${nextLesson.id}` : '/curriculum'}>
+              <Link
+                className="button button-primary button-large"
+                to={nextLesson ? `/lessons/${nextLesson.id}` : '/curriculum'}
+              >
                 {nextLesson && (nextProgress?.lastOpenedAt || nextProgress?.stages.length)
-                  ? 'Continue learning'
-                  : 'Start Level 0'}
+                  ? 'ادامهٔ یادگیری'
+                  : 'شروع از سطح ۰'}
               </Link>
               <Link className="button button-secondary button-large" to="/lab">
-                Open Python Lab
+                باز کردن آزمایشگاه پایتون
               </Link>
             </div>
             <dl className="hero-stats">
               <div>
-                <dt>Books mapped</dt>
-                <dd>{books.length}</dd>
+                <dt>کتاب در نقشهٔ راه</dt>
+                <dd>{faNum(books.length)}</dd>
               </div>
               <div>
-                <dt>Lessons authored</dt>
-                <dd>{TOTAL_AUTHORED_LESSONS}</dd>
+                <dt>درس نوشته‌شده</dt>
+                <dd>{faNum(TOTAL_AUTHORED_LESSONS)}</dd>
               </div>
               <div>
-                <dt>Graded exercises</dt>
-                <dd>{TOTAL_EXERCISES}</dd>
+                <dt>تمرین نمره‌دار</dt>
+                <dd>{faNum(TOTAL_EXERCISES)}</dd>
               </div>
               <div>
-                <dt>Lessons mastered</dt>
+                <dt>درس مسلط‌شده</dt>
                 <dd>
-                  {overall.lessonsMastered}
-                  <span className="stat-denominator">/{overall.lessonsTotal}</span>
+                  {faNum(overall.lessonsMastered)}
+                  <span className="stat-denominator">/{faNum(overall.lessonsTotal)}</span>
                 </dd>
               </div>
             </dl>
+            <p className="muted-small">
+              {faNum(persianLessons)} درس از {faNum(TOTAL_AUTHORED_LESSONS)} درس با متن کامل فارسی
+              منتشر شده است. زبان محتوای هر درس در فهرست و صفحهٔ درس صریح نشان داده می‌شود.
+            </p>
           </div>
 
           <div className="hero-visual" aria-hidden="true">
@@ -80,7 +89,7 @@ export function Home() {
                 <span />
                 <span />
               </div>
-              <pre>
+              <pre dir="ltr" lang="en">
                 <code>{`>>> bricks = [
 ...     "understand",
 ...     "analyze",
@@ -100,17 +109,17 @@ False`}</code>
       <section className="section">
         <div className="container">
           <div className="section-heading">
-            <span className="eyebrow">The learning loop</span>
-            <h2>Reading is not mastery. The loop is.</h2>
+            <span className="eyebrow">چرخهٔ یادگیری</span>
+            <h2>خواندن، تسلط نیست. چرخه، تسلط می‌سازد.</h2>
             <p>
-              Every lesson follows the same four-stage build. You read a model, analyse real code,
-              write something that runs, then prove it with graded exercises.
+              هر درس از همان چهار مرحله پیروی می‌کند. یک مدل ذهنی می‌خوانی، کد واقعی را تحلیل
+              می‌کنی، چیزی می‌نویسی که اجرا می‌شود، و بعد با تمرین نمره‌دار آن را ثابت می‌کنی.
             </p>
           </div>
           <ol className="loop-grid">
             {STAGES.map((stage, index) => (
               <li className="loop-card" key={stage}>
-                <span className="loop-number">{index + 1}</span>
+                <span className="loop-number">{faNum(index + 1)}</span>
                 <h3>{STAGE_META[stage].label}</h3>
                 <p>{STAGE_META[stage].description}</p>
               </li>
@@ -123,30 +132,30 @@ False`}</code>
         <div className="container">
           <div className="section-heading split-heading">
             <div>
-              <span className="eyebrow">Curriculum</span>
-              <h2>Twelve books across seven levels, honestly labelled.</h2>
+              <span className="eyebrow">برنامهٔ درسی</span>
+              <h2>دوازده کتاب در هفت سطح، با برچسب صادقانه.</h2>
               <p>
-                Level 0 starts from zero and Level 1 builds core Python. Together they contain every
-                authored lesson in this release. Levels 2–6 have real chapter outlines and
-                explicitly stated mastery gates, but no lesson content yet.
+                سطح ۰ از صفر شروع می‌شود و سطح ۱ هستهٔ پایتون را می‌سازد. سطح‌های ۲ تا ۶ فصل‌بندی
+                واقعی و دروازهٔ تسلط اعلام‌شده دارند، اما هنوز درس نوشته‌شده ندارند. در این نسخه،
+                کتاب ۱ متن کامل فارسی دارد و محتوای کتاب ۲ فعلاً به انگلیسی ارائه می‌شود.
               </p>
             </div>
             <Link className="button button-ghost" to="/curriculum">
-              See the full roadmap
+              دیدن نقشهٔ کامل
             </Link>
           </div>
           <div className="book-grid book-grid-home">
             {books.slice(0, 4).map((book) => (
               <Link className="book-card" to={`/books/${book.id}`} key={book.id}>
                 <div className="book-card-top">
-                  <span className="book-number">Book {String(book.number).padStart(2, '0')}</span>
+                  <span className="book-number">کتاب {faNum(String(book.number).padStart(2, '0'))}</span>
                   <BookStatusBadge status={book.status} />
                 </div>
                 <h3>{book.title}</h3>
                 <p>{book.tagline}</p>
                 <span className="book-meta">
-                  Level {book.levelId} · {getLevel(book.levelId).name} · {book.chapters.length}{' '}
-                  chapters
+                  سطح {faNum(book.levelId)} · {getLevel(book.levelId).name} ·{' '}
+                  {faNum(book.chapters.length)} فصل
                 </span>
               </Link>
             ))}
@@ -160,34 +169,34 @@ False`}</code>
             <span className="feature-icon" aria-hidden="true">
               ▶
             </span>
-            <h3>A real Python runtime</h3>
+            <h3>یک محیط اجرای واقعی پایتون</h3>
             <p>
-              Code runs in a Web Worker using Pyodide, compiled to WebAssembly. Exercises check real
-              assertions, not string matching.
+              کد در یک Web Worker با Pyodide اجرا می‌شود؛ پایتونی که به WebAssembly کامپایل شده است.
+              تمرین‌ها ادعاهای واقعی را بررسی می‌کنند، نه تطبیق رشته.
             </p>
-            <Link to="/lab">Try the lab</Link>
+            <Link to="/lab">آزمایشگاه را امتحان کن</Link>
           </article>
           <article className="feature-card">
             <span className="feature-icon" aria-hidden="true">
               ◆
             </span>
-            <h3>Progress that tells the truth</h3>
+            <h3>پیشرفتی که راست می‌گوید</h3>
             <p>
-              Reading, practice, and mastery are separate states. Opening a lesson never awards
-              mastery. All exercises must pass.
+              خواندن، تمرین و تسلط سه حالت جدا هستند. باز کردن درس هرگز تسلط نمی‌سازد و تسلط فقط با
+              پاس شدن همهٔ تمرین‌ها به دست می‌آید.
             </p>
-            <Link to="/progress">View progress model</Link>
+            <Link to="/progress">مدل پیشرفت را ببین</Link>
           </article>
           <article className="feature-card">
             <span className="feature-icon" aria-hidden="true">
               ⌂
             </span>
-            <h3>Local by default</h3>
+            <h3>به‌طور پیش‌فرض محلی</h3>
             <p>
-              Progress is stored in your browser. No account, no analytics, no server. If storage is
-              blocked, the app says so and keeps going.
+              پیشرفت در مرورگر تو ذخیره می‌شود. حساب، تحلیل و سروری وجود ندارد. اگر ذخیره‌سازی
+              مسدود باشد، برنامه صریح می‌گوید و به کار ادامه می‌دهد.
             </p>
-            <Link to="/about">Read the limitations</Link>
+            <Link to="/about">محدودیت‌ها را بخوان</Link>
           </article>
         </div>
       </section>
@@ -195,27 +204,27 @@ False`}</code>
       <section className="section">
         <div className="container continue-panel">
           <div>
-            <span className="eyebrow">Your next brick</span>
+            <span className="eyebrow">آجر بعدی تو</span>
             {nextLesson ? (
               <>
                 <h2>{nextLesson.title}</h2>
                 <p>
-                  {nextBook ? `Book ${nextBook.number}` : 'Lesson'} · {nextLesson.durationMinutes}{' '}
-                  minutes · {nextLesson.level}
+                  {nextBook ? `کتاب ${faNum(nextBook.number)}` : 'درس'} ·{' '}
+                  {faMinutes(nextLesson.durationMinutes)} · سطح {faNum(nextBook?.levelId ?? 0)}
                 </p>
                 <ProgressBar
                   value={getExerciseStats(state, nextLesson).percent}
-                  label={`${nextLesson.title} exercise progress`}
+                  label={`پیشرفت تمرین‌های ${nextLesson.title}`}
                   tone="yellow"
                 />
               </>
             ) : (
-              <h2>All authored lessons mastered. Impressive.</h2>
+              <h2>همهٔ درس‌های نوشته‌شده را مسلط شده‌ای. عالی است.</h2>
             )}
           </div>
           {nextLesson && (
             <Link className="button button-primary button-large" to={`/lessons/${nextLesson.id}`}>
-              Open lesson
+              باز کردن درس
             </Link>
           )}
         </div>

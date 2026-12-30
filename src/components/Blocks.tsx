@@ -1,11 +1,29 @@
 import type { Block } from '../types';
 
+const LATIN_RUN = /([A-Za-z0-9][\x21-\x7E]*(?:[ \t]+[\x21-\x7E]+)*)/g;
+
+export function BidiText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(LATIN_RUN).map((part, index) =>
+        index % 2 === 1 ? <bdi key={index}>{part}</bdi> : part,
+      )}
+    </>
+  );
+}
+
 export function InlineText({ text }: { text: string }) {
   const parts = text.split('`');
   return (
     <>
       {parts.map((part, index) =>
-        index % 2 === 1 ? <code key={index}>{part}</code> : <span key={index}>{part}</span>,
+        index % 2 === 1 ? (
+          <code key={index} dir="ltr" lang="en">
+            {part}
+          </code>
+        ) : (
+          <BidiText key={index} text={part} />
+        ),
       )}
     </>
   );
@@ -15,7 +33,7 @@ function CodeBlock({ code, caption }: { code: string; caption?: string }) {
   return (
     <figure className="code-block">
       {caption && <figcaption>{caption}</figcaption>}
-      <pre>
+      <pre dir="ltr" lang="en">
         <code>{code}</code>
       </pre>
     </figure>
@@ -25,8 +43,8 @@ function CodeBlock({ code, caption }: { code: string; caption?: string }) {
 function OutputBlock({ text, caption }: { text: string; caption?: string }) {
   return (
     <figure className="output-block">
-      <figcaption>{caption ?? 'Output'}</figcaption>
-      <pre>
+      <figcaption>{caption ?? 'خروجی'}</figcaption>
+      <pre dir="ltr" lang="en">
         <code>{text}</code>
       </pre>
     </figure>
@@ -118,9 +136,9 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, locale = 'fa' }: { blocks: Block[]; locale?: 'fa' | 'en' }) {
   return (
-    <div className="prose">
+    <div className={`prose prose-${locale}`} lang={locale} dir={locale === 'en' ? 'ltr' : 'rtl'}>
       {blocks.map((block, index) => (
         <BlockView block={block} key={index} />
       ))}

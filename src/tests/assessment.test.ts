@@ -74,7 +74,7 @@ describe('lesson assessment', () => {
     expect(complete.percent).toBe(100);
     expect(complete.missed).toHaveLength(0);
     expect(isAssessmentPassed(complete)).toBe(true);
-    expect(complete.nextAction).toContain('continue to the next lesson');
+    expect(complete.nextAction).toContain('به درس بعد');
   });
 
   it('reports coverage by exercise type and marks independent practice', () => {
@@ -95,20 +95,20 @@ describe('lesson assessment', () => {
   it('gives revision advice that distinguishes reading from evidence', () => {
     const lesson = lessonOrThrow('testing-with-assert');
     const untouched = getRevisionAdvice(lesson, emptyProgress());
-    expect(untouched).toContain('Read the walkthrough');
+    expect(untouched).toContain('راهنمای خط‌به‌خط');
 
     let readingOnly = emptyProgress();
     for (const stage of STAGES) {
       readingOnly = markStageComplete(readingOnly, lesson.id, stage);
     }
     const readingAdvice = getRevisionAdvice(lesson, readingOnly);
-    expect(readingAdvice).toContain('exercise');
-    expect(readingAdvice).toContain('pass');
+    expect(readingAdvice).toContain('تمرین');
+    expect(readingAdvice).toContain('پاس');
 
     const masteredNoReading = getRevisionAdvice(lesson, passAll(lesson, emptyProgress()));
-    expect(masteredNoReading).toContain('reading stage');
+    expect(masteredNoReading).toContain('مراحل خواندن');
 
     const fullyComplete = getRevisionAdvice(lesson, passAll(lesson, readingOnly));
-    expect(fullyComplete).toContain('Reading and assessment are both complete');
+    expect(fullyComplete).toContain('خواندن و ارزیابی هر دو کامل');
   });
 });

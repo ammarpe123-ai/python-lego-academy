@@ -11,10 +11,22 @@ export function normaliseOutput(text: string): string {
     .replace(/\n+$/, '');
 }
 
+const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
 export function normaliseShortAnswer(text: string): string {
-  const trimmed = text.trim().replace(/^`+(.*)`+$/s, '$1').replace(/^["'](.*)["']$/s, '$1');
+  const trimmed = text
+    .trim()
+    .replace(/^`+(.*)`+$/s, '$1')
+    .replace(/^["'](.*)["']$/s, '$1')
+    .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/\u200c/g, ' ')
+    .replace(/[\u064B-\u0652\u0640]/g, '');
   const collapsed = trimmed.toLowerCase().replace(/\s+/g, ' ').trim();
-  return collapsed.replace(/[.!?]+$/g, '').trim();
+  return collapsed.replace(/[.!?؟؛]+$/g, '').trim();
 }
 
 export interface OutputComparison {

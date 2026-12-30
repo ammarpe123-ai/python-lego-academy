@@ -13,93 +13,93 @@ export interface LevelDefinition {
 }
 
 /**
- * Seven levels, numbered 0 to 6. Books map to a level with `Book.levelId`.
- * A level is only "available" when at least one authored lesson exists in it.
+ * هفت سطح، از صفر تا شش. هر کتاب با `Book.levelId` به یک سطح وصل می‌شود.
+ * یک سطح تنها زمانی «در دسترس» است که حداقل یک درس نوشته‌شده در آن وجود داشته باشد.
  */
 export const LEVELS: LevelDefinition[] = [
   {
     id: 0,
-    name: 'First Steps',
-    tagline: 'Understand the machine, then make it print.',
+    name: 'گام‌های نخست',
+    tagline: 'اول ماشین را بفهم، بعد اولین خط را چاپ کن.',
     goal:
-      'Read and write short programs made of values, names, decisions, loops, and simple functions. Read a basic error without panicking.',
+      'برنامه‌های کوتاه ساخته‌شده از مقدار، نام، تصمیم، حلقه و تابع ساده را بخوان و بنویس. یک خطای ساده را بدون دستپاچگی بخوان.',
     prerequisites: [],
     masteryGate:
-      'Master every authored Level 0 lesson: pass every exercise, including one independent program and one debugging repair.',
+      'در همهٔ درس‌های نوشته‌شدهٔ سطح ۰ تسلط پیدا کن: همهٔ تمرین‌ها را پاس کن، از جمله یک برنامهٔ مستقل و یک تعمیر اشکال‌زدایی.',
     revision:
-      'Re-run the line-by-line walkthroughs, then retry the exercises you missed. Explain each line aloud before running it.',
+      'راهنمای خط‌به‌خط را دوباره اجرا کن، سپس تمرین‌هایی را که رد کرده‌ای تکرار کن. پیش از اجرا، هر خط را با صدای بلند توضیح بده.',
   },
   {
     id: 1,
-    name: 'Core Python',
-    tagline: 'Use the language with intent.',
+    name: 'هستهٔ پایتون',
+    tagline: 'از زبان با قصد و آگاهی استفاده کن.',
     goal:
-      'Work confidently with strings, lists, tuples, dictionaries, sets, functions, modules, files, and exceptions.',
+      'با رشته‌ها، فهرست‌ها، تاپل‌ها، دیکشنری‌ها، مجموعه‌ها، تابع‌ها، ماژول‌ها، فایل‌ها و استثناها با اطمینان کار کن.',
     prerequisites: [0],
     masteryGate:
-      'Master every authored Level 1 lesson: pass every exercise in all seven lessons. Reading progress is tracked separately.',
+      'در همهٔ درس‌های نوشته‌شدهٔ سطح ۱ تسلط پیدا کن: همهٔ تمرین‌های هر هفت درس را پاس کن. پیشرفت خواندن جداگانه ثبت می‌شود.',
     revision:
-      'Revisit the lesson whose exercise score is lowest. Rebuild its worked example from a blank editor, with notes closed, before retrying the assessment.',
+      'به درسی برگرد که کمترین امتیاز تمرین را داری. مثال حل‌شدهٔ آن را از ویرایشگر خالی و با دفترچهٔ بسته بازسازی کن، سپس ارزیابی را دوباره امتحان کن.',
   },
   {
     id: 2,
-    name: 'Objects and Data Modelling',
-    tagline: 'Model a domain, not a hierarchy diagram.',
+    name: 'شیءگرایی و مدل‌سازی داده',
+    tagline: 'دامنه را مدل کن، نه نمودار سلسله‌مراتب را.',
     goal:
-      'Bundle state and behaviour into objects, choose composition over inheritance by default, and use the Python data model deliberately.',
+      'وضعیت و رفتار را در شیء کنار هم بگذار، به‌طور پیش‌فرض ترکیب را بر ارث‌بری ترجیح بده و از مدل دادهٔ پایتون آگاهانه استفاده کن.',
     prerequisites: [1],
     masteryGate:
-      'Design and implement a small domain model with invariants, and pass its tests. No lesson in this level is authored yet.',
+      'یک مدل دامنهٔ کوچک با ناورداها طراحی و پیاده‌سازی کن و تست‌هایش را پاس کن. هنوز هیچ درسی در این سطح نوشته نشده است.',
     revision:
-      'Revise Level 1 functions and dictionaries first: they are the raw material for classes and protocols.',
+      'اول تابع‌ها و دیکشنری‌های سطح ۱ را مرور کن؛ آن‌ها مادهٔ خام کلاس‌ها و پروتکل‌ها هستند.',
   },
   {
     id: 3,
-    name: 'Advanced Python and Algorithms',
-    tagline: 'Measure the cost before you optimise.',
+    name: 'پایتون پیشرفته و الگوریتم‌ها',
+    tagline: 'پیش از بهینه‌سازی، هزینه را اندازه بگیر.',
     goal:
-      'Use iterators, generators, decorators, context managers, typing, and complexity analysis to write Python other engineers trust.',
+      'با تکرارگرها، مولدها، تزئین‌گرها، مدیران زمینه، تایپ ایستا و تحلیل پیچیدگی، پایتونی بنویس که دیگر مهندسان به آن اعتماد کنند.',
     prerequisites: [2],
     masteryGate:
-      'Implement and test a generator pipeline and a complexity-aware data structure. No lesson in this level is authored yet.',
+      'یک خط لولهٔ مولد و یک ساختار دادهٔ آگاه از پیچیدگی را پیاده‌سازی و تست کن. هنوز هیچ درسی در این سطح نوشته نشده است.',
     revision:
-      'Revise Level 2 composition and Level 1 modules before attempting generators and decorators.',
+      'اول ترکیب در سطح ۲ و ماژول‌ها در سطح ۱ را مرور کن، سپس سراغ مولدها و تزئین‌گرها برو.',
   },
   {
     id: 4,
-    name: 'Professional and Backend Engineering',
-    tagline: 'Deliver change safely, repeatedly.',
+    name: 'مهندسی حرفه‌ای و بک‌اند',
+    tagline: 'تغییر را ایمن و تکرارپذیر تحویل بده.',
     goal:
-      'Turn requirements into testable designs, automate verification, package software, and build reliable HTTP services.',
+      'نیازمندی را به طراحی قابل تست تبدیل کن، بررسی را خودکار کن، نرم‌افزار را بسته‌بندی کن و سرویس HTTP قابل اتکا بساز.',
     prerequisites: [3],
     masteryGate:
-      'Ship a tested service with documented acceptance criteria and a reproducible build. No lesson in this level is authored yet.',
+      'یک سرویس تست‌شده با معیارهای پذیرش مستند و build تکرارپذیر تحویل بده. هنوز هیچ درسی در این سطح نوشته نشده است.',
     revision:
-      'Revise Level 3 typing and Level 1 testing habits before designing an API.',
+      'پیش از طراحی API، تایپ سطح ۳ و عادت‌های تست سطح ۱ را مرور کن.',
   },
   {
     id: 5,
-    name: 'Data and Machine Learning Engineering',
-    tagline: 'Generalise, then prove it honestly.',
+    name: 'مهندسی داده و یادگیری ماشین',
+    tagline: 'تعمیم بده، بعد صادقانه اثباتش کن.',
     goal:
-      'Model relational data, build trustworthy pipelines, and evaluate supervised models without leakage.',
+      'دادهٔ رابطه‌ای را مدل کن، خط لولهٔ قابل اعتماد بساز و مدل نظارت‌شده را بدون نشت داده ارزیابی کن.',
     prerequisites: [4],
     masteryGate:
-      'Build a reproducible pipeline and report model quality on held-out data with a baseline. No lesson in this level is authored yet.',
+      'یک خط لولهٔ تکرارپذیر بساز و کیفیت مدل را روی دادهٔ نگه‌داشته‌شده در مقایسه با خط پایه گزارش کن. هنوز هیچ درسی در این سطح نوشته نشده است.',
     revision:
-      'Revise Level 4 testing and Level 3 complexity before tuning models.',
+      'پیش از تنظیم مدل، نظم تست سطح ۴ و تحلیل پیچیدگی سطح ۳ را مرور کن.',
   },
   {
     id: 6,
-    name: 'AI, Deep Learning and Senior Practice',
-    tagline: 'Make technical decisions with consequences.',
+    name: 'هوش مصنوعی، یادگیری عمیق و کار حرفه‌ای ارشد',
+    tagline: 'تصمیم‌های فنی با پیامدهای واقعی بگیر.',
     goal:
-      'Understand tensors and gradients, ship evaluated AI systems, and lead design, reliability, and incident response.',
+      'تنسورها و گرادیان‌ها را بفهم، سیستم‌های هوش مصنوعی ارزیابی‌شده تحویل بده و طراحی، اتکاپذیری و واکنش به حادثه را رهبری کن.',
     prerequisites: [5],
     masteryGate:
-      'Complete an end-to-end capstone with written design review, evaluation, and operational runbook. No lesson in this level is authored yet.',
+      'یک پروژهٔ پایانی سرتاسری با بازبینی طراحی نوشته‌شده، ارزیابی و راهنمای عملیاتی کامل کن. هنوز هیچ درسی در این سطح نوشته نشده است.',
     revision:
-      'Revise Level 5 evaluation discipline before adding model complexity or agent behaviour.',
+      'پیش از افزودن پیچیدگی مدل یا رفتار عامل، نظم ارزیابی سطح ۵ را مرور کن.',
   },
 ];
 

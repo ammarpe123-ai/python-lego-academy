@@ -263,7 +263,7 @@ describe('progress engine', () => {
     storage.setItem(PROGRESS_KEY, '{not json');
     const result = loadProgress(storage, NOW);
     expect(result.recovered).toBe(true);
-    expect(result.error).toContain('Could not read saved progress');
+    expect(result.error).toContain('خواندن پیشرفت ذخیره‌شده ممکن نشد');
     expect(result.state.lessons).toEqual({});
   });
 
@@ -272,7 +272,7 @@ describe('progress engine', () => {
     storage.setItem(PROGRESS_KEY, '[]');
     const result = loadProgress(storage, NOW);
     expect(result.recovered).toBe(true);
-    expect(result.error).toContain('not a valid object');
+    expect(result.error).toContain('شیء معتبری نبود');
     expect(result.state.lessons).toEqual({});
   });
 
@@ -286,6 +286,6 @@ describe('progress engine', () => {
     };
     const result = saveProgress(emptyProgress(NOW), failing);
     expect(result.ok).toBe(false);
-    expect(result.error).toContain('tab only');
+    expect(result.error).toContain('این زبانه');
   });
 });

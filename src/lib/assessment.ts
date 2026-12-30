@@ -74,10 +74,10 @@ export function getAssessment(lesson: Lesson, state: ProgressState): AssessmentS
   }).filter((entry) => entry.total > 0);
 
   const nextAction = mastered
-    ? 'Every exercise has passed. Re-explain the key idea in your own words, then continue to the next lesson.'
+    ? 'همهٔ تمرین‌ها پاس شده‌اند. ایدهٔ اصلی را با جمله‌های خودت دوباره توضیح بده، سپس به درس بعد برو.'
     : missed.length === 0
-      ? 'No exercises are available for this lesson yet.'
-      : `Retry "${missed[0]!.exercise.title}" first. It is the earliest exercise without a pass.`;
+      ? 'هنوز تمرینی برای این درس در دسترس نیست.'
+      : `اول «${missed[0]!.exercise.title}» را دوباره امتحان کن؛ این زودترین تمرین بدون پاس است.`;
 
   return {
     lessonId: lesson.id,
@@ -104,13 +104,13 @@ export function getRevisionAdvice(lesson: Lesson, state: ProgressState): string 
   const progress = getLessonProgress(state, lesson.id);
 
   if (summary.mastered && progress.readingComplete) {
-    return 'Reading and assessment are both complete. Teach the idea to someone else to lock it in.';
+    return 'خواندن و ارزیابی هر دو کامل‌اند. ایده را به کس دیگری آموزش بده تا تثبیت شود.';
   }
   if (summary.mastered) {
-    return 'All exercises pass, but not every reading stage is marked complete. Finish the stages, then revisit the recap.';
+    return 'همهٔ تمرین‌ها پاس شده‌اند، اما همهٔ مراحل خواندن علامت‌گذاری نشده‌اند. مرحله‌ها را تمام کن و بعد به جمع‌بندی برگرد.';
   }
   if (progress.readingComplete) {
-    return `${summary.missed.length} exercise${summary.missed.length === 1 ? '' : 's'} still need a pass. Re-read the line-by-line walkthrough, then retry without opening the solution.`;
+    return `${summary.missed.length} تمرین هنوز به پاس نیاز دارد. راهنمای خط‌به‌خط را دوباره بخوان، سپس بدون باز کردن پاسخ تلاش کن.`;
   }
-  return 'Read the walkthrough and common mistakes first, then attempt the exercises. Guessing before reading wastes attempts.';
+  return 'اول راهنمای خط‌به‌خط و اشتباه‌های رایج را بخوان، بعد تمرین‌ها را امتحان کن. حدس زدن پیش از خواندن، تلاش‌ها را هدر می‌دهد.';
 }

@@ -1,0 +1,130 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { books, getBook } from '../data/curriculum';
+import { getLessonsForBook, lessons } from '../data/lessons';
+import { hasPersianContent } from '../data/lessons/fa';
+import { lessonTranslations } from '../data/lessons/fa';
+import { skillLabel } from '../i18n/labels';
+import { faMinutes, faNum, faPercent } from '../i18n/fa';
+import { LEVEL_BAND_LABELS, STAGES, STAGE_META, type Block } from '../types';
+
+const PERSIAN = /[\u0600-\u06FF]/;
+
+function textOf(block: Block): string {
+  const parts: string[] = [];
+  for (const value of Object.values(block)) {
+    if (typeof value === 'string') parts.push(value);
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (typeof item === 'string') parts.push(item);
+        else if (item && typeof item === 'object') parts.push(...Object.values(item).filter((entry) => typeof entry === 'string'));
+      }
+    }
+  }
+  return parts.join(' ');
+}
+
+describe('Persian-first shell', () => {
+  it('declares Persian as the document language and RTL direction', () => {
+    const html = readFileSync('index.html', 'utf8');
+    expect(html).toContain('lang="fa"');
+    expect(html).toContain('dir="rtl"');
+    expect(html).toMatch(/<title>[^<]*[\u0600-\u06FF][^<]*<\/title>/);
+  });
+
+  it('has Persian labels for every stage and level band', () => {
+    for (const stage of STAGES) {
+      expect(STAGE_META[stage].label).toMatch(PERSIAN);
+      expect(STAGE_META[stage].description).toMatch(PERSIAN);
+    }
+    for (const label of Object.values(LEVEL_BAND_LABELS)) {
+      expect(label).toMatch(PERSIAN);
+    }
+  });
+
+  it('formats numbers and durations with Persian digits', () => {
+    expect(faNum(1234)).toBe('۱۲۳۴');
+    expect(faPercent(42)).toBe('۴۲٪');
+    expect(faMinutes(35)).toContain('۳۵');
+    expect(faMinutes(35)).toMatch(PERSIAN);
+  });
+});
+
+describe('Persian Book 1 content', () => {
+  const book = getBook('programming-foundations');
+  const bookLessons = getLessonsForBook('programming-foundations');
+
+  it('localises every authored Level 0 lesson', () => {
+    expect(book).toBeDefined();
+    expect(bookLessons.length).toBeGreaterThan(0);
+    for (const lesson of bookLessons) {
+      expect(hasPersianContent(lesson.id), lesson.id).toBe(true);
+      expect(lesson.contentLocale).toBe('fa');
+      expect(lesson.title).toMatch(PERSIAN);
+      expect(lesson.summary).toMatch(PERSIAN);
+      expect(lesson.objectives.every((objective) => PERSIAN.test(objective))).toBe(true);
+    }
+  });
+
+  it('keeps every guided exercise translated in Persian', () => {
+    for (const lesson of bookLessons) {
+      for (const exercise of lesson.exercises) {
+        expect(exercise.title, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        expect(exercise.prompt, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        expect(exercise.hints.length, `${lesson.id}/${exercise.id}`).toBeGreaterThan(0);
+        for (const hint of exercise.hints) expect(hint).toMatch(PERSIAN);
+        expect(exercise.explanation).toMatch(PERSIAN);
+      }
+    }
+  });
+
+  it('writes every prose block primarily in Persian', () => {
+    for (const lesson of bookLessons) {
+      for (const stage of STAGES) {
+        for (const block of lesson.stages[stage]) {
+          if (block.kind !== 'p' && block.kind !== 'callout' && block.kind !== 'h') continue;
+          const text = textOf(block).replace(/`[^`]+`/g, '');
+          expect(PERSIAN.test(text), `${lesson.id}/${stage}`).toBe(true);
+          const persianLetters = (text.match(/[\u0600-\u06FF]/g) ?? []).length;
+          const englishWords = (text.match(/[A-Za-z]{4,}/g) ?? []).length;
+          expect(englishWords, `${lesson.id}/${stage}: ${text}`).toBeLessThan(persianLetters);
+        }
+      }
+    }
+  });
+
+  it('preserves exercise ids and counts during localisation', () => {
+    for (const lessonId of Object.keys(lessonTranslations)) {
+      const lesson = lessons.find((candidate) => candidate.id === lessonId);
+      expect(lesson, lessonId).toBeDefined();
+      const expected = new Set(Object.keys(lessonTranslations[lessonId]!.exercises ?? {}));
+      const actual = new Set(lesson!.exercises.map((exercise) => exercise.id));
+      expect(actual).toEqual(expected);
+    }
+  });
+
+  it('keeps Level 1 honest about its English source content', () => {
+    const coreLessons = getLessonsForBook('python-core');
+    expect(coreLessons.length).toBeGreaterThan(0);
+    for (const lesson of coreLessons) {
+      expect(lesson.contentLocale).toBe('en');
+      expect(hasPersianContent(lesson.id)).toBe(false);
+    }
+  });
+
+  it('ships twelve books with only the two authored books written', () => {
+    expect(books).toHaveLength(12);
+    expect(books.filter((candidate) => candidate.status === 'authored').map((candidate) => candidate.id)).toEqual([
+      'programming-foundations',
+      'python-core',
+    ]);
+  });
+});
+
+describe('Persian technical labels', () => {
+  it('translates known English skill names and keeps unknown identifiers', () => {
+    expect(skillLabel('Functions')).toBe('تابع‌ها');
+    expect(skillLabel('Tracebacks')).toBe('ردپای خطا');
+    expect(skillLabel('CustomSkill')).toBe('CustomSkill');
+  });
+});

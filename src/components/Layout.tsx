@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useProgress } from '../lib/ProgressProvider';
+import { ui } from '../i18n/fa';
 import { Logo } from './Logo';
 
 const NAV_ITEMS = [
-  { to: '/curriculum', label: 'Curriculum' },
-  { to: '/lab', label: 'Python Lab' },
-  { to: '/progress', label: 'Progress' },
-  { to: '/about', label: 'About' },
+  { to: '/curriculum', label: ui.nav.curriculum },
+  { to: '/lab', label: ui.nav.lab },
+  { to: '/progress', label: ui.nav.progress },
+  { to: '/about', label: ui.nav.about },
 ];
 
 export function Layout() {
@@ -29,12 +30,29 @@ export function Layout() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const navigation = document.getElementById('primary-navigation');
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         toggleRef.current?.focus();
       }
+      if (event.key !== 'Tab' || !navigation) return;
+      const focusable = Array.from(
+        navigation.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
+
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
@@ -49,12 +67,12 @@ export function Layout() {
           document.getElementById('main')?.focus();
         }}
       >
-        Skip to main content
+        {ui.skipToMain}
       </a>
 
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="brand" aria-label="Python Bricks home">
+          <Link to="/" className="brand" aria-label={`${ui.brandName} — خانه`}>
             <Logo />
           </Link>
 
@@ -71,13 +89,13 @@ export function Layout() {
               <span />
               <span />
             </span>
-            <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+            <span className="sr-only">{menuOpen ? 'بستن منو' : 'باز کردن منو'}</span>
           </button>
 
           <nav
             id="primary-navigation"
             className={`primary-nav${menuOpen ? ' is-open' : ''}`}
-            aria-label="Primary"
+            aria-label="ناوبری اصلی"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -98,12 +116,12 @@ export function Layout() {
           <div className="container storage-banner-inner">
             <p>
               {storageMode === 'memory'
-                ? `Progress will be kept for this tab only. ${storageReason ?? 'Browser storage is unavailable.'}`
+                ? `${ui.storage.memoryBanner} ${storageReason ?? 'ذخیره‌سازی مرورگر در دسترس نیست.'}`
                 : notice}
             </p>
             {notice && (
               <button type="button" className="text-button" onClick={dismissNotice}>
-                Dismiss
+                {ui.storage.dismiss}
               </button>
             )}
           </div>
@@ -119,29 +137,29 @@ export function Layout() {
           <div>
             <Logo />
             <p className="footer-note">
-              An independent, browser-first Python learning platform. No backend, no account, no
-              tracking.
+              یک پلتفرم مستقل و مرورگرمحور برای یادگیری پایتون. بدون بک‌اند، بدون حساب کاربری و
+              بدون ردیابی.
             </p>
           </div>
           <div>
-            <h2 className="footer-heading">Learn</h2>
+            <h2 className="footer-heading">{ui.footer.learn}</h2>
             <ul className="footer-links">
               <li>
-                <Link to="/curriculum">12-book curriculum</Link>
+                <Link to="/curriculum">{ui.footer.curriculum}</Link>
               </li>
               <li>
-                <Link to="/lab">Python Lab</Link>
+                <Link to="/lab">{ui.footer.lab}</Link>
               </li>
               <li>
-                <Link to="/progress">Progress and skills</Link>
+                <Link to="/progress">{ui.footer.progress}</Link>
               </li>
             </ul>
           </div>
           <div>
-            <h2 className="footer-heading">Project</h2>
+            <h2 className="footer-heading">{ui.footer.project}</h2>
             <ul className="footer-links">
               <li>
-                <Link to="/about">About and limitations</Link>
+                <Link to="/about">{ui.footer.about}</Link>
               </li>
               <li>
                 <a
@@ -149,18 +167,15 @@ export function Layout() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Source and docs
+                  {ui.footer.source}
                 </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="container footer-legal">
-          <p>
-            Python is a trademark of the Python Software Foundation. This project is not affiliated
-            with the LEGO Group and uses no LEGO marks, assets, or trade dress.
-          </p>
-          <p>Content is original and licensed under CC BY 4.0. Code is MIT licensed.</p>
+          <p>{ui.footer.independence}</p>
+          <p>{ui.footer.license}</p>
         </div>
       </footer>
     </div>

@@ -9,16 +9,11 @@ import { useProgress } from '../lib/ProgressProvider';
 import { BookStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
 import type { BookStatus } from '../types';
+import { LEVEL_BAND_LABELS } from '../types';
+import { LEVEL_STATUS_LABELS } from '../i18n/labels';
+import { faNum, faPercent } from '../i18n/fa';
 
 type Filter = 'all' | BookStatus;
-
-const LEVEL_STATUS_LABELS = {
-  complete: 'Level complete',
-  'in-progress': 'In progress',
-  available: 'Ready to start',
-  locked: 'Locked until prerequisite',
-  unavailable: 'No authored lessons yet',
-} as const;
 
 export function Curriculum() {
   const { state } = useProgress();
@@ -32,43 +27,50 @@ export function Curriculum() {
   const authoredCount = books.filter((book) => book.status === 'authored').length;
   const levelProgress = getAllLevelProgress(state);
   const visibleBookIds = new Set(visibleBooks.map((book) => book.id));
+  const persianBookLessons = getLessonsForBook('programming-foundations').filter(
+    (lesson) => lesson.contentLocale === 'fa',
+  ).length;
 
   return (
     <div className="page">
       <header className="page-header">
         <div className="container">
-          <span className="eyebrow">Seven levels · twelve books</span>
-          <h1>From first print to senior engineering.</h1>
+          <span className="eyebrow">هفت سطح · دوازده کتاب</span>
+          <h1>از اولین چاپ تا مهندسی ارشد.</h1>
           <p className="page-lede">
-            The path starts at Level 0 for someone who has never written a line of code. Each level
-            states its prerequisites, its mastery gate, and how to revise. Labels are honest: only
-            Levels 0 and 1 contain authored lessons today, and {TOTAL_AUTHORED_LESSONS} lessons are
-            published in total.
+            مسیر از سطح ۰ برای کسی شروع می‌شود که هرگز یک خط کد ننوشته است. هر سطح پیش‌نیاز،
+            دروازهٔ تسلط و روش مرور خودش را اعلام می‌کند. برچسب‌ها صادقانه‌اند: در این نسخه فقط
+            سطح‌های ۰ و ۱ درس نوشته‌شده دارند و در مجموع {faNum(TOTAL_AUTHORED_LESSONS)} درس منتشر
+            شده است.
           </p>
           <dl className="summary-stats summary-stats-four">
             <div>
-              <dt>Levels</dt>
-              <dd>{LEVELS.length}</dd>
+              <dt>سطح‌ها</dt>
+              <dd>{faNum(LEVELS.length)}</dd>
             </div>
             <div>
-              <dt>Books</dt>
-              <dd>{books.length}</dd>
+              <dt>کتاب‌ها</dt>
+              <dd>{faNum(books.length)}</dd>
             </div>
             <div>
-              <dt>Books with lessons</dt>
-              <dd>{authoredCount}</dd>
+              <dt>کتاب با درس</dt>
+              <dd>{faNum(authoredCount)}</dd>
             </div>
             <div>
-              <dt>Authored lessons</dt>
-              <dd>{TOTAL_AUTHORED_LESSONS}</dd>
+              <dt>درس نوشته‌شده</dt>
+              <dd>{faNum(TOTAL_AUTHORED_LESSONS)}</dd>
             </div>
           </dl>
+          <p className="muted-small">
+            متن فارسی کتاب ۱ کامل است ({faNum(persianBookLessons)} درس). محتوای کتاب ۲ فعلاً
+            انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن LTR نمایش داده می‌شود.
+          </p>
         </div>
       </header>
 
       <section className="section">
         <div className="container">
-          <div className="filter-row" role="group" aria-label="Filter books by status">
+          <div className="filter-row" role="group" aria-label="صافی وضعیت کتاب‌ها">
             {(['all', 'authored', 'outline'] as Filter[]).map((value) => (
               <button
                 key={value}
@@ -77,7 +79,7 @@ export function Curriculum() {
                 aria-pressed={filter === value}
                 onClick={() => setFilter(value)}
               >
-                {value === 'all' ? 'All books' : value === 'authored' ? 'Lessons available' : 'Outlined'}
+                {value === 'all' ? 'همهٔ کتاب‌ها' : value === 'authored' ? 'درس دارد' : 'فقط فصل‌بندی'}
               </button>
             ))}
           </div>
@@ -91,27 +93,34 @@ export function Curriculum() {
                   ? 0
                   : Math.round((progress.masteredLessons / progress.authoredLessons) * 100);
               return (
-                <section className="level-block" key={progress.level.id} id={`level-${progress.level.id}`}>
+                <section
+                  className="level-block"
+                  key={progress.level.id}
+                  id={`level-${progress.level.id}`}
+                >
                   <header className="level-head">
                     <div className="level-number" aria-hidden="true">
-                      {progress.level.id}
+                      {faNum(progress.level.id)}
                     </div>
                     <div className="level-heading">
-                      <span className="eyebrow">Level {progress.level.id}</span>
+                      <span className="eyebrow">سطح {faNum(progress.level.id)}</span>
                       <h2>{progress.level.name}</h2>
                       <p>{progress.level.goal}</p>
                       <p className="level-prereqs">
                         {progress.level.prerequisites.length === 0
-                          ? 'Prerequisite: none. This is the on-ramp.'
-                          : `Prerequisite: ${progress.level.prerequisites
-                              .map((id) => `Level ${id} (${LEVELS[id]?.name ?? 'unknown'})`)
-                              .join(', ')}.`}
+                          ? 'پیش‌نیاز: ندارد. این نقطهٔ شروع مسیر است.'
+                          : `پیش‌نیاز: ${progress.level.prerequisites
+                              .map(
+                                (id) =>
+                                  `سطح ${faNum(id)} (${LEVELS[id]?.name ?? 'نامعلوم'})`,
+                              )
+                              .join('، ')}.`}
                       </p>
                       <p className="level-gate">
-                        <strong>Mastery gate:</strong> {progress.level.masteryGate}
+                        <strong>دروازهٔ تسلط:</strong> {progress.level.masteryGate}
                       </p>
                       <p className="level-gate">
-                        <strong>If you are stuck:</strong> {progress.level.revision}
+                        <strong>اگر گیر کردی:</strong> {progress.level.revision}
                       </p>
                     </div>
                     <div className="level-status">
@@ -131,18 +140,18 @@ export function Curriculum() {
                       {progress.authoredLessons > 0 ? (
                         <>
                           <span className="muted-small">
-                            {progress.masteredLessons}/{progress.authoredLessons} lessons mastered ·{' '}
-                            {getLevelExercisePercent(progress)}% exercises
+                            {faNum(progress.masteredLessons)}/{faNum(progress.authoredLessons)} درس
+                            مسلط · {faPercent(getLevelExercisePercent(progress))} تمرین
                           </span>
                           <ProgressBar
                             value={percent}
-                            label={`Level ${progress.level.id} mastery`}
+                            label={`تسلط سطح ${faNum(progress.level.id)}`}
                             tone="green"
                           />
                         </>
                       ) : (
                         <span className="muted-small">
-                          Chapters are outlined. No lesson or assessment exists yet.
+                          فصل‌ها فقط طراحی شده‌اند. هنوز درس یا ارزیابی‌ای وجود ندارد.
                         </span>
                       )}
                     </div>
@@ -156,7 +165,7 @@ export function Curriculum() {
                         <li key={book.id}>
                           <Link className="book-row" to={`/books/${book.id}`}>
                             <div className="book-row-number" aria-hidden="true">
-                              {String(book.number).padStart(2, '0')}
+                              {faNum(String(book.number).padStart(2, '0'))}
                             </div>
                             <div className="book-row-body">
                               <div className="book-row-title">
@@ -165,21 +174,20 @@ export function Curriculum() {
                               </div>
                               <p>{book.summary}</p>
                               <div className="book-row-meta">
-                                <span>{book.chapters.length} chapters</span>
-                                <span>{book.level}</span>
-                                <span>{bookLessons.length} lessons authored</span>
-                                <span>{stats.exercisesTotal} exercises</span>
+                                <span>{faNum(book.chapters.length)} فصل</span>
+                                <span>{LEVEL_BAND_LABELS[book.level]}</span>
+                                <span>{faNum(bookLessons.length)} درس نوشته‌شده</span>
+                                <span>{faNum(stats.exercisesTotal)} تمرین</span>
                               </div>
                               {book.status === 'authored' ? (
                                 <ProgressBar
                                   value={stats.percent}
-                                  label={`${book.title} mastery`}
+                                  label={`تسلط ${book.title}`}
                                   tone="green"
                                 />
                               ) : (
                                 <p className="outline-note">
-                                  Chapter outline only. No lesson content is published for this book
-                                  yet.
+                                  فقط فصل‌بندی. هنوز هیچ محتوای درسی برای این کتاب منتشر نشده است.
                                 </p>
                               )}
                             </div>

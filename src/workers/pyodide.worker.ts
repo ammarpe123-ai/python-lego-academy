@@ -61,7 +61,7 @@ async function init(): Promise<void> {
   } catch (error) {
     post({
       type: 'init-error',
-      error: `Could not load the Python runtime. ${errorMessage(error)}`,
+      error: `بارگذاری محیط اجرای پایتون ممکن نشد. ${errorMessage(error)}`,
     });
   } finally {
     loading = false;
@@ -80,7 +80,7 @@ function buildProgram(code: string): string {
     'import ast as _pb_ast',
     'import builtins as _pb_builtins',
     'def _pb_blocked_input(*args, **kwargs):',
-    '    raise RuntimeError("input() is not available in this browser lab. Put the values inside your program instead.")',
+    '    raise RuntimeError("input() در این آزمایشگاه مرورگری در دسترس نیست. مقدارها را داخل خود برنامه بگذارید.")',
     '_pb_builtins.input = _pb_blocked_input',
     '_pb_tree = _pb_ast.parse(_pb_source, "<your code>", "exec")',
     '_pb_value = None',
@@ -103,7 +103,7 @@ async function run(id: number, code: string): Promise<void> {
       ok: false,
       stdout: '',
       stderr: '',
-      error: 'The Python runtime is not loaded.',
+      error: 'محیط اجرای پایتون بارگذاری نشده است.',
       durationMs: 0,
     });
     return;

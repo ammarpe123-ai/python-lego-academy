@@ -6,18 +6,18 @@ import { checkShortAnswer } from '../lib/exercises';
 import { STAGES, type Exercise } from '../types';
 
 const EXPECTED_TITLES = [
-  'Programming Foundations',
-  'Python Core',
-  'Object-Oriented Python',
-  'Advanced Python',
-  'Algorithms & Data Structures',
-  'Professional Software Engineering',
-  'Backend Engineering',
-  'Data Engineering',
-  'Machine Learning',
-  'Deep Learning',
-  'AI Engineering',
-  'Senior Engineering Laboratory',
+  'بنیادهای برنامه‌نویسی',
+  'هستهٔ پایتون',
+  'پایتون شیءگرا',
+  'پایتون پیشرفته',
+  'الگوریتم‌ها و ساختار داده',
+  'مهندسی نرم‌افزار حرفه‌ای',
+  'مهندسی بک‌اند',
+  'مهندسی داده',
+  'یادگیری ماشین',
+  'یادگیری عمیق',
+  'مهندسی هوش مصنوعی',
+  'آزمایشگاه مهندسی ارشد',
 ];
 
 const OFFICIAL_REFERENCE_HOSTS = [

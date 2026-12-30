@@ -1,6 +1,8 @@
+import { ui } from '../i18n/fa';
+
 export function Logo() {
   return (
-    <span className="logo" aria-label="Python Bricks">
+    <span className="logo" aria-label={ui.brandName}>
       <svg
         className="logo-mark"
         viewBox="0 0 48 48"
@@ -16,8 +18,8 @@ export function Logo() {
         <circle cx="32" cy="32" r="2.5" fill="#7fd1ff" />
       </svg>
       <span className="logo-text">
-        <span className="logo-title">PYTHON BRICKS</span>
-        <span className="logo-tagline">Build Your Mind. Brick by Brick.</span>
+        <span className="logo-title">{ui.brandName}</span>
+        <span className="logo-tagline">{ui.brandTagline}</span>
       </span>
     </span>
   );

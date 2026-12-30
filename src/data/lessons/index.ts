@@ -3,6 +3,7 @@ import { books } from '../curriculum';
 import { extraExercises } from './extraExercises';
 import { foundationsLessons } from './foundations';
 import { lessonGuides } from './guides';
+import { localise } from './fa';
 import { newLessons } from './newLessons';
 import { pythonCoreLessons } from './pythonCore';
 
@@ -38,11 +39,14 @@ export const lessons: Lesson[] = [
   ...foundationsLessons.map(withGuide),
   ...pythonCoreLessons.map(withGuide),
   ...newLessons,
-].sort((a, b) => {
-  const [aBook, aChapter, aNumber] = lessonSortKey(a);
-  const [bBook, bChapter, bNumber] = lessonSortKey(b);
-  return aBook - bBook || aChapter - bChapter || aNumber - bNumber;
-});
+]
+  .sort((a, b) => {
+    const [aBook, aChapter, aNumber] = lessonSortKey(a);
+    const [bBook, bChapter, bNumber] = lessonSortKey(b);
+    return aBook - bBook || aChapter - bChapter || aNumber - bNumber;
+  })
+  .map((lesson) => (lesson.contentLocale ? lesson : { ...lesson, contentLocale: 'en' as const }))
+  .map(localise);
 
 export const lessonsById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 

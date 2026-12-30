@@ -175,7 +175,7 @@ describe('Python runtime client lifecycle', () => {
     const result = await promise;
     expect(result.timedOut).toBe(true);
     expect(result.ok).toBe(false);
-    expect(result.error).toContain('stopped after 1 seconds');
+    expect(result.error).toContain('پس از 1 ثانیه متوقف شد');
     expect(firstWorker.terminated).toBe(true);
     expect(runtime.getStatus()).toBe('idle');
 
@@ -207,7 +207,7 @@ describe('Python runtime client lifecycle', () => {
     const result = await promise;
     expect(result.cancelled).toBe(true);
     expect(result.ok).toBe(false);
-    expect(result.error).toBe('Run cancelled.');
+    expect(result.error).toBe('اجرا متوقف شد.');
     expect(worker.terminated).toBe(true);
     expect(runtime.getStatus()).toBe('idle');
     expect(runtime.cancel()).toBe(false);
@@ -242,7 +242,7 @@ describe('Python runtime client lifecycle', () => {
     runtime.dispose();
     const result = await promise;
     expect(result.ok).toBe(false);
-    expect(result.error).toContain('disposed');
+    expect(result.error).toContain('آزاد شد');
     expect(worker!.terminated).toBe(true);
   });
 });

@@ -1,5 +1,12 @@
 export type Level = 'beginner' | 'intermediate' | 'advanced' | 'expert';
 
+export const LEVEL_BAND_LABELS: Record<Level, string> = {
+  beginner: 'مقدماتی',
+  intermediate: 'میانی',
+  advanced: 'پیشرفته',
+  expert: 'تخصصی',
+};
+
 export type LevelId = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export type BookStatus = 'authored' | 'outline' | 'planned';
@@ -10,24 +17,24 @@ export const STAGES: Stage[] = ['understand', 'analyze', 'build', 'verify'];
 
 export const STAGE_META: Record<Stage, { label: string; short: string; description: string }> = {
   understand: {
-    label: 'Understand',
-    short: '01',
-    description: 'Build the mental model before touching syntax.',
+    label: 'فهمیدن',
+    short: '۰۱',
+    description: 'پیش از دست زدن به نحو زبان، مدل ذهنی را بساز.',
   },
   analyze: {
-    label: 'Analyze',
-    short: '02',
-    description: 'Read code closely, predict behaviour, and find weak spots.',
+    label: 'تحلیل',
+    short: '۰۲',
+    description: 'کد را دقیق بخوان، رفتارش را پیش‌بینی کن و نقطه‌های ضعف را پیدا کن.',
   },
   build: {
-    label: 'Build',
-    short: '03',
-    description: 'Write working code with the concept you just learned.',
+    label: 'ساختن',
+    short: '۰۳',
+    description: 'با مفهومی که تازه یاد گرفتی، کد کارکننده بنویس.',
   },
   verify: {
-    label: 'Verify',
-    short: '04',
-    description: 'Prove understanding with graded exercises, not by skimming.',
+    label: 'اثبات',
+    short: '۰۴',
+    description: 'فهم را با تمرین‌های نمره‌دار ثابت کن، نه با رد کردن سریع متن.',
   },
 };
 
@@ -172,6 +179,8 @@ export interface LessonCore {
   };
   examples: CodeExample[];
   exercises: Exercise[];
+  /** زبان محتوای درس؛ متن انگلیسی با lang="en" و جهت LTR ارائه می‌شود. */
+  contentLocale?: 'fa' | 'en';
 }
 
 export interface Lesson extends LessonCore, LessonGuide {}
