@@ -1,11 +1,11 @@
-import type { Lesson } from '../../types';
+import type { LessonCore } from '../../types';
 
-export const foundationsLessons: Lesson[] = [
+export const foundationsLessons: LessonCore[] = [
   {
     id: 'what-a-program-is',
     bookId: 'programming-foundations',
     chapterId: 'thinking-in-programs',
-    number: 1,
+    number: 2,
     title: 'What a Program Really Is',
     summary:
       'A program is ordered instructions over data. Learn to see the state, the expressions, and the side effects instead of a wall of text.',
@@ -17,7 +17,7 @@ export const foundationsLessons: Lesson[] = [
       'Separate expressions from statements and identify side effects.',
       'Predict the output of sequential Python code.',
     ],
-    prerequisites: [],
+    prerequisites: ['running-python-and-first-steps'],
     skills: ['Program execution', 'State', 'Tracing'],
     stages: {
       understand: [
@@ -29,7 +29,7 @@ export const foundationsLessons: Lesson[] = [
         {
           kind: 'p',
           text:
-            'Inside CPython, your source text is compiled to bytecode and then executed by a virtual machine. That detail matters later for performance and debugging. For now it gives you the right mental model: the computer follows exact instructions, not your intentions.',
+            'The computer does not guess what you meant. It follows the exact instructions you wrote, in order. If an instruction is impossible, the program stops and reports the problem instead of inventing a result.',
         },
         {
           kind: 'code',
@@ -185,23 +185,23 @@ print(f"Total: {total:.2f}")`,
       {
         id: 'wap-mc-1',
         type: 'multiple-choice',
-        title: 'What does CPython do with source code?',
-        prompt: 'Which description best matches how CPython runs a .py file?',
-        options: [
-          'It sends each line to a remote server for execution.',
-          'It compiles source to bytecode, then executes the bytecode in a virtual machine.',
-          'It converts the file directly into machine code and runs it without an interpreter.',
-          'It stores the text and only reads it when print is called.',
+        title: 'Statement or expression?',
+        prompt: 'Which item is an expression, meaning code that produces a value?',
+        options: ['print(total)', 'total = 5', '4 * 3', 'if total > 0:'],
+        correctIndex: 2,
+        optionExplanations: [
+          'print(...) is a statement that performs an action and returns None.',
+          'An assignment is a statement. It changes state but is not itself a value.',
+          '4 * 3 is evaluated to 12, so it is an expression.',
+          'An if statement chooses a path; it is not an expression.',
         ],
-        correctIndex: 1,
         hints: [
-          'Think about what happens before the first line runs: syntax errors are reported even if the failing line is never reached.',
-          'The interpreter does not execute your raw text character by character.',
+          'An expression can be placed on the right side of an assignment.',
+          'An assignment changes a name; it does not produce a value for you to store.',
         ],
-        solution:
-          'CPython compiles the source to bytecode and executes that bytecode in its virtual machine. Syntax errors are detected during compilation.',
+        solution: '4 * 3',
         explanation:
-          'Compilation happens first, which is why a syntax error stops the whole file before any output appears. Runtime errors happen later, only when the failing statement executes.',
+          'An expression is evaluated to a value. 4 * 3 evaluates to 12. Assignment, print, and if are statements that perform actions.',
       },
       {
         id: 'wap-predict-1',
@@ -256,7 +256,7 @@ print(f"Bricks: {bricks}")`,
     id: 'algorithms-precise-steps',
     bookId: 'programming-foundations',
     chapterId: 'thinking-in-programs',
-    number: 2,
+    number: 3,
     title: 'Algorithms: Precise Steps',
     summary:
       'An algorithm is a procedure precise enough for a machine and clear enough for a human. Learn to remove ambiguity and test edge cases before writing code.',
@@ -490,7 +490,7 @@ assert count_above([-1, 0, 1], -2) == 3`,
     id: 'values-types-and-names',
     bookId: 'programming-foundations',
     chapterId: 'data-and-decisions',
-    number: 3,
+    number: 4,
     title: 'Values, Types, and Names',
     summary:
       'Names are labels attached to objects. Types define which operations make sense. Identity and equality are different questions. Get these right and Python stops surprising you.',
@@ -738,7 +738,7 @@ for bad in ["0", "-3", "abc", ""]:
     id: 'control-flow',
     bookId: 'programming-foundations',
     chapterId: 'data-and-decisions',
-    number: 4,
+    number: 5,
     title: 'Control Flow: Decisions and Loops',
     summary:
       'Programs become useful when they choose and repeat. Learn conditionals, iteration, truthiness, and the loop invariants that keep repetition correct.',
@@ -1014,7 +1014,7 @@ assert fizzbuzz_value(30) == "FizzBuzz"`,
     id: 'reading-errors-and-debugging',
     bookId: 'programming-foundations',
     chapterId: 'trustworthy-programs',
-    number: 5,
+    number: 7,
     title: 'Reading Errors and Debugging',
     summary:
       'A traceback is evidence, not an insult. Learn to read it from the bottom up, reproduce failures, shrink the problem, and test a hypothesis instead of guessing.',
@@ -1026,7 +1026,7 @@ assert fizzbuzz_value(30) == "FizzBuzz"`,
       'Apply a reproduce, minimize, hypothesize, test, fix workflow.',
       'Write a function that fails with a clear, intentional error.',
     ],
-    prerequisites: ['control-flow'],
+    prerequisites: ['first-functions'],
     skills: ['Debugging', 'Exceptions', 'Tracebacks', 'Defensive design'],
     stages: {
       understand: [

@@ -2532,3 +2532,334 @@ tr:last-child td {
     background: #fff;
   }
 }
+
+/* Level map */
+.level-stack {
+  display: grid;
+  gap: 26px;
+}
+
+.level-block {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(14, 23, 40, 0.55);
+}
+
+.level-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.level-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brick-yellow);
+  color: #171103;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.level-heading h2 {
+  margin-bottom: 6px;
+}
+
+.level-heading p {
+  margin: 0 0 6px;
+  color: var(--text-soft);
+}
+
+.level-heading .level-prereqs,
+.level-heading .level-gate {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.level-status {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.level-status .badge {
+  justify-self: start;
+}
+
+@media (min-width: 760px) {
+  .level-head {
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 0.6fr);
+    align-items: start;
+  }
+}
+
+/* Lesson guide */
+.lesson-guide-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.lesson-guide-card {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(14, 23, 40, 0.6);
+}
+
+.lesson-guide-card h2 {
+  font-size: 1.25rem;
+}
+
+.key-terms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.key-terms > div {
+  padding: 10px 12px;
+  border-left: 3px solid var(--python-blue-bright);
+  background: rgba(75, 159, 225, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+.key-terms dt {
+  font-weight: 700;
+  color: var(--blue-soft);
+}
+
+.key-terms dd {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
+
+.analogy-card {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(255, 212, 59, 0.5);
+  border-radius: var(--radius);
+  background: rgba(255, 212, 59, 0.06);
+}
+
+.analogy-card p {
+  margin: 0;
+  color: var(--brick-yellow-soft);
+}
+
+.walkthrough-list {
+  display: grid;
+  gap: 14px;
+  padding-left: 22px;
+  margin: 0;
+}
+
+.walkthrough-list pre {
+  margin: 0 0 4px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--navy-950);
+  border: 1px solid var(--line);
+}
+
+.walkthrough-list p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.mistake-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.mistake-list li {
+  color: var(--text-soft);
+}
+
+.mistake-fix {
+  display: block;
+  margin-top: 4px;
+  color: var(--success);
+}
+
+.reference-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* Assessment scorecard */
+.assessment-card {
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(11, 18, 32, 0.8);
+}
+
+.assessment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.assessment-head h3 {
+  margin: 0;
+}
+
+.assessment-list {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assessment-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--navy-900);
+  font-size: 0.88rem;
+}
+
+.assessment-item.is-passed {
+  border-color: rgba(67, 209, 122, 0.35);
+}
+
+.assessment-item.is-attempted {
+  border-color: rgba(255, 184, 77, 0.35);
+}
+
+.assessment-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--navy-700);
+  color: var(--muted-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.assessment-title a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
+.assessment-status {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.assessment-item.is-passed .assessment-status {
+  color: var(--success);
+}
+
+.assessment-item.is-attempted .assessment-status {
+  color: var(--warning);
+}
+
+/* Prediction comparison */
+.prediction-compare {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 23, 40, 0.6);
+}
+
+.prediction-compare h4 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.compare-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.compare-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.compare-result {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.compare-result.is-match {
+  background: var(--success-soft);
+  color: #b6f5cd;
+}
+
+.compare-result.is-different {
+  background: var(--danger-soft);
+  color: #ffc2c2;
+}
+
+.console-expression {
+  color: var(--brick-yellow-soft);
+  border-top: 1px solid var(--line);
+}
+
+.evidence-list {
+  display: grid;
+  gap: 4px;
+  color: var(--text-soft);
+}
+
+@media (min-width: 700px) {
+  .compare-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lesson-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lesson-guide-grid > section:nth-child(2),
+  .lesson-guide-grid > section:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 559px) {
+  .assessment-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .assessment-status {
+    grid-column: 2;
+  }
+}

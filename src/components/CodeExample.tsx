@@ -34,7 +34,9 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
   const [stdout, setStdout] = useState('');
   const [stderr, setStderr] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const [result, setResult] = useState<string | undefined>();
   const [running, setRunning] = useState(false);
+  const [hasRun, setHasRun] = useState(false);
   const { status, error: runtimeError, run, retry } = usePythonRuntime();
 
   async function handleRun() {
@@ -43,11 +45,14 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
     setStdout('');
     setStderr('');
     setError(undefined);
+    setResult(undefined);
+    setHasRun(true);
     try {
-      const result = await run(code, 15_000);
-      setStdout(result.stdout);
-      setStderr(result.stderr);
-      setError(result.error);
+      const outcome = await run(code, 15_000);
+      setStdout(outcome.stdout);
+      setStderr(outcome.stderr);
+      setResult(outcome.result);
+      setError(outcome.error);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.');
     } finally {
@@ -107,6 +112,8 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
             setStdout('');
             setStderr('');
             setError(undefined);
+            setResult(undefined);
+            setHasRun(false);
           }}
         >
           Reset
@@ -126,7 +133,10 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
           {error && <span className="console-error-label">Error</span>}
         </div>
         <pre className="console-body">
-          {stdout || (running ? 'Loading Python and running…' : 'Run the example to see output.')}
+          {running
+            ? 'Loading Python and running…'
+            : stdout ||
+              (hasRun ? '(The program printed nothing.)' : 'Run the example to see output.')}
         </pre>
         {stderr && (
           <>
@@ -135,6 +145,7 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
           </>
         )}
         {error && <pre className="console-body console-stderr">{error}</pre>}
+        {result && <pre className="console-body console-expression">value: {result}</pre>}
       </div>
 
       {example.expectedOutput && (

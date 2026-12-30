@@ -2,15 +2,32 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getBook } from '../data/curriculum';
 import { getLesson, lessons } from '../data/lessons';
-import { getExerciseStats, getLessonProgress, getLessonStatus } from '../lib/progress';
+import { getAssessment, getRevisionAdvice } from '../lib/assessment';
+import { getLevelForLesson, getLevelProgress } from '../lib/levels';
+import { getExerciseStats, getLessonProgress, getLessonStatus, isLessonMastered } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
 import { Blocks } from '../components/Blocks';
 import { CodeExample } from '../components/CodeExample';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { LessonStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
-import { STAGES, STAGE_META, type Stage } from '../types';
+import {
+  CommonMistakes,
+  KeyTerms,
+  RecapAndNext,
+  References,
+  Walkthrough,
+} from '../components/LessonGuide';
+import { STAGES, STAGE_META, type ExerciseType, type Lesson, type Stage } from '../types';
 import { NotFound } from './NotFound';
+
+const TYPE_LABELS: Record<ExerciseType, string> = {
+  'multiple-choice': 'Concept check',
+  'predict-output': 'Predict output',
+  'short-answer': 'Short answer',
+  code: 'Code',
+  debug: 'Debug',
+};
 
 export function LessonPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -44,12 +61,22 @@ export function LessonPage() {
   if (!lesson) return <NotFound />;
 
   const book = getBook(lesson.bookId);
+  const level = getLevelForLesson(lesson);
+  const levelProgress = getLevelProgress(level.id, state);
   const status = getLessonStatus(state, lesson);
   const exerciseStats = getExerciseStats(state, lesson);
   const readingComplete = progress?.readingComplete ?? false;
+  const assessment = getAssessment(lesson, state);
+  const revisionAdvice = getRevisionAdvice(lesson, state);
 
   const stageIndex = STAGES.indexOf(activeStage);
-  const activeMeta = STAGE_META[activeStage];
+
+  const unmetPrerequisites = lesson.prerequisites
+    .map((prerequisiteId) => getLesson(prerequisiteId))
+    .filter(
+      (prerequisite): prerequisite is Lesson =>
+        prerequisite !== undefined && !isLessonMastered(state, prerequisite),
+    );
 
   function completeAndAdvance() {
     completeStage(lesson!.id, activeStage);
@@ -57,7 +84,7 @@ export function LessonPage() {
     if (nextStage) {
       setActiveStage(nextStage);
       window.requestAnimationFrame(() => {
-        document.getElementById('stage-panel-heading')?.focus();
+        document.getElementById(`stage-panel-heading-${nextStage}`)?.focus();
       });
     }
   }
@@ -86,6 +113,17 @@ export function LessonPage() {
     setResetMessage('Lesson progress reset. Mastery and exercise passes were cleared.');
   }
 
+  function retryMissed() {
+    const first = assessment.missed[0];
+    if (!first) return;
+    const element = document.getElementById(`exercise-${first.exercise.id}`);
+    element?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    window.setTimeout(
+      () => element?.querySelector<HTMLElement>('button, textarea, input')?.focus(),
+      250,
+    );
+  }
+
   return (
     <div className="page lesson-page">
       <header className="page-header lesson-header">
@@ -100,12 +138,28 @@ export function LessonPage() {
 
           <div className="lesson-header-top">
             <span className="eyebrow">
-              {book ? `Book ${book.number}` : 'Lesson'} · {lesson.level} · {lesson.durationMinutes} min
+              Level {level.id} · {level.name} · {lesson.durationMinutes} min
             </span>
             <LessonStatusBadge status={status} />
           </div>
           <h1>{lesson.title}</h1>
           <p className="page-lede">{lesson.summary}</p>
+
+          {unmetPrerequisites.length > 0 && (
+            <div className="callout callout-warning" role="status">
+              <strong>Recommended revision before this lesson</strong>
+              <p>
+                These prerequisite lessons are not mastered yet:{' '}
+                {unmetPrerequisites.map((prerequisite, index) => (
+                  <span key={prerequisite.id}>
+                    {index > 0 && ', '}
+                    <Link to={`/lessons/${prerequisite.id}`}>{prerequisite.title}</Link>
+                  </span>
+                ))}
+                . You can continue, but the ideas below assume that practice.
+              </p>
+            </div>
+          )}
 
           <div className="lesson-meta-grid">
             <section aria-labelledby="objectives-heading">
@@ -136,6 +190,10 @@ export function LessonPage() {
                   })}
                 </ul>
               )}
+              <p className="muted-small">
+                Level {level.id} gate: {levelProgress.masteredLessons} of{' '}
+                {levelProgress.authoredLessons} authored lessons mastered.
+              </p>
             </section>
             <section aria-labelledby="mastery-heading">
               <h2 id="mastery-heading">Mastery</h2>
@@ -167,7 +225,7 @@ export function LessonPage() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                aria-controls="stage-panel"
+                aria-controls={`stage-panel-${stage}`}
                 tabIndex={selected ? 0 : -1}
                 className={`stage-tab${selected ? ' is-active' : ''}${visited ? ' is-complete' : ''}`}
                 onClick={() => setActiveStage(stage)}
@@ -184,92 +242,170 @@ export function LessonPage() {
           })}
         </div>
 
-        <section
-          id="stage-panel"
-          role="tabpanel"
-          aria-labelledby={`stage-tab-${activeStage}`}
-          className="stage-panel"
-        >
-          <div className="stage-panel-head">
-            <span className="eyebrow">{activeMeta.short}</span>
-            <h2 id="stage-panel-heading" tabIndex={-1}>
-              {activeMeta.label}
-            </h2>
-            <p>{activeMeta.description}</p>
-          </div>
-
-          <Blocks blocks={lesson.stages[activeStage]} />
-
-          {activeStage === 'build' && lesson.examples.length > 0 && (
-            <div className="examples-stack">
-              <h3>Run it yourself</h3>
-              <p className="muted-small">
-                Code executes in your browser. The first run downloads the Python runtime, which can
-                take a few seconds on a slow connection.
-              </p>
-              {lesson.examples.map((example) => (
-                <CodeExample example={example} key={example.id} />
-              ))}
-            </div>
-          )}
-
-          {activeStage === 'verify' && (
-            <div className="verify-stack">
-              <div className="verify-summary">
-                <div>
-                  <h3>Exercise set</h3>
-                  <p>
-                    {exerciseStats.passed} passed · {exerciseStats.attempted} attempted ·{' '}
-                    {exerciseStats.total} total
-                  </p>
-                </div>
-                <ProgressBar
-                  value={exerciseStats.percent}
-                  label={`${lesson.title} exercise progress`}
-                  tone="green"
-                />
+        {STAGES.map((stage) => {
+          const meta = STAGE_META[stage];
+          return (
+            <section
+              key={stage}
+              id={`stage-panel-${stage}`}
+              role="tabpanel"
+              aria-labelledby={`stage-tab-${stage}`}
+              hidden={activeStage !== stage}
+              className="stage-panel"
+            >
+              <div className="stage-panel-head">
+                <span className="eyebrow">{meta.short}</span>
+                <h2 id={`stage-panel-heading-${stage}`} tabIndex={-1}>
+                  {meta.label}
+                </h2>
+                <p>{meta.description}</p>
               </div>
-              {exerciseStats.total > 0 && exerciseStats.passed === exerciseStats.total && (
-                <div className="callout callout-success">
-                  <strong>All exercises passed. Lesson mastered.</strong>
-                  <p>
-                    Mastery is recorded because every exercise passed. You can still revisit the
-                    explanations or retry the exercises.
+
+              <Blocks blocks={lesson.stages[stage]} />
+
+              {stage === 'understand' && (
+                <aside className="analogy-card">
+                  <span className="eyebrow">Everyday analogy</span>
+                  <p>{lesson.analogy}</p>
+                </aside>
+              )}
+
+              {stage === 'build' && lesson.examples.length > 0 && (
+                <div className="examples-stack">
+                  <h3>Run it yourself</h3>
+                  <p className="muted-small">
+                    Code executes in your browser. The first run downloads the Python runtime,
+                    which can take a few seconds on a slow connection. Each run starts with a fresh
+                    Python namespace.
                   </p>
+                  {lesson.examples.map((example) => (
+                    <CodeExample example={example} key={example.id} />
+                  ))}
                 </div>
               )}
-              <div className="exercise-stack">
-                {lesson.exercises.map((exercise, index) => (
-                  <ExerciseCard
-                    lesson={lesson}
-                    exercise={exercise}
-                    index={index}
-                    key={`${exercise.id}-${resetNonce}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
 
-          <div className="stage-actions">
-            {activeStage !== 'verify' ? (
-              <button type="button" className="button button-primary" onClick={completeAndAdvance}>
-                {progress?.stages.includes(activeStage) ? 'Next stage' : 'Mark stage complete and continue'}
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => completeStage(lesson.id, 'verify')}
-              >
-                {progress?.stages.includes('verify')
-                  ? 'Verification stage complete'
-                  : 'Mark verification stage complete'}
-              </button>
-            )}
-            {readingComplete && <span className="stage-complete-note">All four stages marked read.</span>}
-          </div>
-        </section>
+              {stage === 'verify' && (
+                <div className="verify-stack">
+                  <section className="assessment-card" aria-labelledby="assessment-heading">
+                    <div className="assessment-head">
+                      <div>
+                        <span className="eyebrow">Lesson assessment</span>
+                        <h3 id="assessment-heading">
+                          {assessment.passed} of {assessment.total} checks passed
+                        </h3>
+                      </div>
+                      <span
+                        className={`badge ${assessment.mastered ? 'badge-green' : 'badge-yellow'}`}
+                      >
+                        {assessment.mastered ? 'Gate passed' : `Gate: ${assessment.passMark}%`}
+                      </span>
+                    </div>
+                    <ProgressBar
+                      value={assessment.percent}
+                      label={`${lesson.title} assessment score`}
+                      tone={assessment.mastered ? 'green' : 'yellow'}
+                    />
+                    <p className="muted-small" role="status">
+                      {assessment.nextAction}
+                    </p>
+                    <ul className="assessment-list">
+                      {assessment.items.map((item, index) => (
+                        <li key={item.exercise.id} className={`assessment-item is-${item.status}`}>
+                          <span className="assessment-number" aria-hidden="true">
+                            {index + 1}
+                          </span>
+                          <span className="assessment-title">
+                            <a href={`#exercise-${item.exercise.id}`}>{item.exercise.title}</a>
+                            <span className="muted-small">
+                              {' '}
+                              · {TYPE_LABELS[item.exercise.type]}
+                              {item.independent ? ' · independent' : ''}
+                            </span>
+                          </span>
+                          <span className="assessment-status">
+                            {item.status === 'passed'
+                              ? 'Passed'
+                              : item.status === 'attempted'
+                                ? 'Attempted'
+                                : 'Not tried'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="button-row">
+                      {assessment.missed.length > 0 && (
+                        <button
+                          type="button"
+                          className="button button-secondary button-small"
+                          onClick={retryMissed}
+                        >
+                          Go to first unfinished exercise
+                        </button>
+                      )}
+                      <span className="muted-small">{revisionAdvice}</span>
+                    </div>
+                  </section>
+
+                  {assessment.mastered && (
+                    <div className="callout callout-success">
+                      <strong>All exercises passed. Lesson mastered.</strong>
+                      <p>
+                        Mastery is recorded because every exercise passed. Retry any check to
+                        strengthen recall; a failed retry does not erase a recorded pass.
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="exercise-stack">
+                    {lesson.exercises.map((exercise, index) => (
+                      <ExerciseCard
+                        lesson={lesson}
+                        exercise={exercise}
+                        index={index}
+                        key={`${exercise.id}-${resetNonce}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="stage-actions">
+                {stage !== 'verify' ? (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={completeAndAdvance}
+                  >
+                    {progress?.stages.includes(stage)
+                      ? 'Next stage'
+                      : 'Mark stage complete and continue'}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={() => completeStage(lesson.id, 'verify')}
+                  >
+                    {progress?.stages.includes('verify')
+                      ? 'Verification stage complete'
+                      : 'Mark verification stage complete'}
+                  </button>
+                )}
+                {readingComplete && (
+                  <span className="stage-complete-note">All four stages marked read.</span>
+                )}
+              </div>
+            </section>
+          );
+        })}
+
+        <div className="lesson-guide-grid">
+          <KeyTerms lesson={lesson} />
+          <Walkthrough lesson={lesson} />
+          <CommonMistakes lesson={lesson} />
+          <RecapAndNext lesson={lesson} />
+          <References lesson={lesson} />
+        </div>
 
         <section className="perspectives" aria-labelledby="perspectives-heading">
           <span className="eyebrow">Three perspectives</span>
@@ -291,12 +427,23 @@ export function LessonPage() {
         </section>
 
         <section className="lesson-summary-card" aria-labelledby="summary-heading">
-          <h2 id="summary-heading">Summary</h2>
+          <h2 id="summary-heading">Summary and evidence</h2>
           <p>{lesson.summary}</p>
-          <p className="muted-small">
-            Skills: {lesson.skills.join(' · ')}. Status: {status.replace('-', ' ')}. Reading:{' '}
-            {readingComplete ? 'complete' : `${progress?.stages.length ?? 0} of 4 stages`}.
-          </p>
+          <ul className="evidence-list">
+            <li>
+              Reading:{' '}
+              {readingComplete
+                ? 'all four stages complete'
+                : `${progress?.stages.length ?? 0} of 4 stages`}
+              .
+            </li>
+            <li>
+              Assessment: {assessment.passed} of {assessment.total} exercises passed (
+              {assessment.percent}%).
+            </li>
+            <li>Skills: {lesson.skills.join(' · ')}.</li>
+            <li>Status: {status.replace('-', ' ')}.</li>
+          </ul>
           <div className="button-row">
             <button type="button" className="button button-ghost button-small" onClick={handleReset}>
               Reset this lesson

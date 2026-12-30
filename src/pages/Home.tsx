@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { books, getBook } from '../data/curriculum';
+import { getLevel } from '../data/levels';
 import { TOTAL_AUTHORED_LESSONS, TOTAL_EXERCISES, lessons } from '../data/lessons';
 import { getOverallStats } from '../lib/analytics';
 import { findNextLesson, getExerciseStats, getLessonProgress } from '../lib/progress';
@@ -20,7 +21,7 @@ export function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">A 12-book Python path · 100% in your browser</span>
+            <span className="eyebrow">Seven levels · 12 books · 100% in your browser</span>
             <h1>
               Build real Python skill,
               <span className="accent"> one brick at a time.</span>
@@ -34,7 +35,7 @@ export function Home() {
               <Link className="button button-primary button-large" to={nextLesson ? `/lessons/${nextLesson.id}` : '/curriculum'}>
                 {nextLesson && (nextProgress?.lastOpenedAt || nextProgress?.stages.length)
                   ? 'Continue learning'
-                  : 'Start with Book 1'}
+                  : 'Start Level 0'}
               </Link>
               <Link className="button button-secondary button-large" to="/lab">
                 Open Python Lab
@@ -123,11 +124,11 @@ False`}</code>
           <div className="section-heading split-heading">
             <div>
               <span className="eyebrow">Curriculum</span>
-              <h2>Twelve books, honestly labelled.</h2>
+              <h2>Twelve books across seven levels, honestly labelled.</h2>
               <p>
-                Books 1 and 2 contain all nine authored lessons in this release. Books 3–12 have
-                real chapter outlines and no lesson content yet. The status badges tell you exactly
-                what exists.
+                Level 0 starts from zero and Level 1 builds core Python. Together they contain every
+                authored lesson in this release. Levels 2–6 have real chapter outlines and
+                explicitly stated mastery gates, but no lesson content yet.
               </p>
             </div>
             <Link className="button button-ghost" to="/curriculum">
@@ -144,7 +145,8 @@ False`}</code>
                 <h3>{book.title}</h3>
                 <p>{book.tagline}</p>
                 <span className="book-meta">
-                  {book.chapters.length} chapters · {book.level}
+                  Level {book.levelId} · {getLevel(book.levelId).name} · {book.chapters.length}{' '}
+                  chapters
                 </span>
               </Link>
             ))}

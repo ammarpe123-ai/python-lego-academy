@@ -1,11 +1,11 @@
-import type { Lesson } from '../../types';
+import type { LessonCore } from '../../types';
 
-export const pythonCoreLessons: Lesson[] = [
+export const pythonCoreLessons: LessonCore[] = [
   {
     id: 'lists-and-tuples',
     bookId: 'python-core',
     chapterId: 'core-collections',
-    number: 1,
+    number: 2,
     title: 'Lists and Tuples',
     summary:
       'Sequences are the workhorse of Python. Learn indexing, slicing, mutation, copying, and when a tuple is the more honest data structure.',
@@ -254,7 +254,7 @@ assert top_n([], 3) == []`,
     id: 'dictionaries-and-sets',
     bookId: 'python-core',
     chapterId: 'core-collections',
-    number: 2,
+    number: 3,
     title: 'Dictionaries and Sets',
     summary:
       'Hash-based containers give you fast lookup by key and fast membership tests. Learn their contracts, their costs, and the counting patterns they enable.',
@@ -503,7 +503,7 @@ assert count_words("...") == {}`,
     id: 'functions-as-building-blocks',
     bookId: 'python-core',
     chapterId: 'functions-and-modules',
-    number: 3,
+    number: 4,
     title: 'Functions as Building Blocks',
     summary:
       'Functions turn repeated logic into named, testable units. Learn arguments, returns, scope, defaults, and the mutable-default trap that still catches experienced developers.',
@@ -515,7 +515,7 @@ assert count_words("...") == {}`,
       'Avoid the mutable default argument trap.',
       'Write small, pure functions that are easy to test.',
     ],
-    prerequisites: ['control-flow', 'lists-and-tuples'],
+    prerequisites: ['control-flow'],
     skills: ['Functions', 'Scope', 'Parameters', 'Purity'],
     stages: {
       understand: [
@@ -800,7 +800,7 @@ else:
     id: 'modules-and-the-standard-library',
     bookId: 'python-core',
     chapterId: 'functions-and-modules',
-    number: 4,
+    number: 5,
     title: 'Modules and the Standard Library',
     summary:
       'Stop rewriting what Python already ships. Learn import forms, module boundaries, and a practical tour of math, statistics, json, and pathlib.',

@@ -6,8 +6,10 @@ import {
   checkMultipleChoice,
   checkPredictOutput,
   checkShortAnswer,
+  compareOutput,
   makeValidationToken,
   stripValidationMarker,
+  type OutputComparison,
 } from '../lib/exercises';
 import { getExerciseAttempts, isExercisePassed } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
@@ -34,7 +36,7 @@ export function ExerciseCard({
   index: number;
 }) {
   const { state, recordAttempt } = useProgress();
-  const { status, error: runtimeError, run, retry } = usePythonRuntime();
+  const { status, error: runtimeError, run, retry, cancel } = usePythonRuntime();
 
   const [selected, setSelected] = useState<number | null>(null);
   const [answer, setAnswer] = useState('');
@@ -47,10 +49,64 @@ export function ExerciseCard({
   const [running, setRunning] = useState(false);
   const [stdout, setStdout] = useState('');
   const [stderr, setStderr] = useState('');
+  const [durationMs, setDurationMs] = useState<number | undefined>();
+  const [expression, setExpression] = useState<string | undefined>();
+  const [actualOutput, setActualOutput] = useState<string | undefined>();
+  const [comparison, setComparison] = useState<OutputComparison | undefined>();
+  const [predictionRunning, setPredictionRunning] = useState(false);
 
   const attempts = getExerciseAttempts(state, lesson.id, exercise.id);
   const passed = isExercisePassed(state, lesson.id, exercise.id);
-  const canReveal = passed || attempts >= 2;
+  const isCode = exercise.type === 'code' || exercise.type === 'debug';
+  const canReveal = passed || attempts >= 2 || hintsShown >= exercise.hints.length;
+  const feedbackId = `feedback-${exercise.id}`;
+  const selectedOptionExplanation =
+    exercise.type === 'multiple-choice' && selected !== null
+      ? exercise.optionExplanations?.[selected]
+      : undefined;
+
+  async function revealActualOutput(prediction: string) {
+    if (exercise.type !== 'predict-output') return;
+    setPredictionRunning(true);
+    setActualOutput(undefined);
+    setComparison(undefined);
+    try {
+      const result = await run(exercise.code, 12_000);
+      if (!result.ok) {
+        setFeedback({
+          tone: 'error',
+          message: result.cancelled
+            ? 'The comparison run was cancelled.'
+            : `The code could not run, so the comparison is unavailable: ${
+                result.error ?? 'unknown runtime error'
+              }`,
+        });
+        return;
+      }
+      const realOutput = result.stdout;
+      setActualOutput(realOutput || '(no output)');
+      const nextComparison = compareOutput(prediction, realOutput);
+      setComparison(nextComparison);
+      if (nextComparison.match) {
+        setFeedback({
+          tone: 'success',
+          message: 'Correct prediction. You simulated the machine. Read the explanation, then try a transfer task.',
+        });
+      } else if (nextComparison.firstDifference) {
+        setFeedback({
+          tone: 'error',
+          message: `Prediction and real output first differ on line ${nextComparison.firstDifference.line}. Trace that line again, then retry.`,
+        });
+      }
+    } catch (caught) {
+      setFeedback({
+        tone: 'error',
+        message: caught instanceof Error ? caught.message : 'The comparison run failed.',
+      });
+    } finally {
+      setPredictionRunning(false);
+    }
+  }
 
   function handleConceptCheck() {
     if (exercise.type === 'multiple-choice') {
@@ -60,11 +116,12 @@ export function ExerciseCard({
       }
       const correct = checkMultipleChoice(exercise, selected);
       recordAttempt(lesson, exercise.id, correct);
+      const optionNote = exercise.optionExplanations?.[selected];
       setFeedback({
         tone: correct ? 'success' : 'error',
         message: correct
-          ? 'Correct. Read the explanation below to lock it in.'
-          : 'Not correct yet. Re-read the prompt, open a hint, and try again.',
+          ? `Correct. ${optionNote ?? 'Read the explanation below to lock it in.'}`
+          : `Not correct yet. ${optionNote ?? 'Re-read the prompt, open a hint, and try again.'}`,
       });
       return;
     }
@@ -79,9 +136,10 @@ export function ExerciseCard({
       setFeedback({
         tone: correct ? 'success' : 'error',
         message: correct
-          ? 'Correct prediction. You simulated the machine.'
-          : 'That does not match the real output yet. Trace the code line by line.',
+          ? 'Correct prediction. Now compare with the real run below.'
+          : 'That does not match the real output yet. The real run below shows where it diverged.',
       });
+      void revealActualOutput(answer);
       return;
     }
 
@@ -108,6 +166,8 @@ export function ExerciseCard({
     setRunning(true);
     setStdout('');
     setStderr('');
+    setExpression(undefined);
+    setDurationMs(undefined);
     setFeedback(null);
 
     const token = makeValidationToken();
@@ -118,22 +178,35 @@ export function ExerciseCard({
 
       setStdout(stripValidationMarker(result.stdout, token));
       setStderr(result.stderr || result.error || '');
+      setDurationMs(result.durationMs);
+      setExpression(result.result);
       recordAttempt(lesson, exercise.id, outcome.passed);
       setFeedback({
         tone: outcome.passed ? 'success' : 'error',
-        message: outcome.message,
+        message: outcome.passed
+          ? 'All checks passed. Compare your code with the explanation, then try the independent exercise.'
+          : outcome.message,
       });
     } catch (caught) {
       setFeedback({
         tone: 'error',
-        message: caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.',
+        message:
+          caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.',
       });
     } finally {
       setRunning(false);
     }
   }
 
-  const isCode = exercise.type === 'code' || exercise.type === 'debug';
+  function resetCode() {
+    if (exercise.type !== 'code' && exercise.type !== 'debug') return;
+    setCode(exercise.starterCode);
+    setStdout('');
+    setStderr('');
+    setExpression(undefined);
+    setDurationMs(undefined);
+    setFeedback(null);
+  }
 
   return (
     <article
@@ -141,13 +214,15 @@ export function ExerciseCard({
         feedback?.tone === 'error' ? ' is-error' : ''
       }`}
       id={`exercise-${exercise.id}`}
+      aria-labelledby={`exercise-title-${exercise.id}`}
     >
       <header className="exercise-header">
         <div>
           <span className="exercise-kicker">
             Exercise {index + 1} · {TYPE_LABELS[exercise.type]}
+            {exercise.independent ? ' · independent' : ''}
           </span>
-          <h3>{exercise.title}</h3>
+          <h3 id={`exercise-title-${exercise.id}`}>{exercise.title}</h3>
         </div>
         {passed && feedback?.tone === 'error' ? (
           <span className="badge badge-yellow">Previously passed</span>
@@ -166,13 +241,17 @@ export function ExerciseCard({
         <fieldset className="option-list">
           <legend className="sr-only">Choose one answer</legend>
           {exercise.options.map((option, optionIndex) => (
-            <label key={optionIndex} className={`option${selected === optionIndex ? ' is-selected' : ''}`}>
+            <label
+              key={optionIndex}
+              className={`option${selected === optionIndex ? ' is-selected' : ''}`}
+            >
               <input
                 type="radio"
                 name={`${lesson.id}-${exercise.id}`}
                 value={optionIndex}
                 checked={selected === optionIndex}
                 onChange={() => setSelected(optionIndex)}
+                aria-describedby={selectedOptionExplanation ? feedbackId : undefined}
               />
               <span>{option}</span>
             </label>
@@ -190,6 +269,8 @@ export function ExerciseCard({
               onChange={(event) => setAnswer(event.target.value)}
               rows={3}
               spellCheck={false}
+              aria-describedby={feedback ? feedbackId : undefined}
+              aria-invalid={feedback?.tone === 'error'}
             />
           ) : (
             <input
@@ -197,9 +278,42 @@ export function ExerciseCard({
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               type="text"
+              aria-describedby={feedback ? feedbackId : undefined}
+              aria-invalid={feedback?.tone === 'error'}
             />
           )}
         </label>
+      )}
+
+      {exercise.type === 'predict-output' && (predictionRunning || actualOutput !== undefined) && (
+        <div className="prediction-compare" aria-live="polite">
+          <h4>Prediction versus real run</h4>
+          {predictionRunning ? (
+            <p className="muted-small">Running the real program to compare…</p>
+          ) : (
+            <>
+              <div className="compare-grid">
+                <div>
+                  <span className="compare-label">Your prediction</span>
+                  <pre className="console-body">{answer || '(empty)'}</pre>
+                </div>
+                <div>
+                  <span className="compare-label">Real output</span>
+                  <pre className="console-body">{actualOutput}</pre>
+                </div>
+              </div>
+              {comparison && (
+                <p className={`compare-result${comparison.match ? ' is-match' : ' is-different'}`}>
+                  {comparison.match
+                    ? 'Exact match after trailing whitespace normalisation.'
+                    : comparison.firstDifference
+                      ? `First difference on line ${comparison.firstDifference.line}: your line "${comparison.firstDifference.predicted}" versus real "${comparison.firstDifference.actual}".`
+                      : 'The outputs differ in length.'}
+                </p>
+              )}
+            </>
+          )}
+        </div>
       )}
 
       {isCode && (
@@ -220,6 +334,8 @@ export function ExerciseCard({
               autoCapitalize="off"
               autoCorrect="off"
               rows={Math.min(20, Math.max(6, code.split('\n').length + 1))}
+              aria-describedby={feedback ? feedbackId : undefined}
+              aria-busy={running}
             />
           </label>
           <div className="button-row">
@@ -231,16 +347,12 @@ export function ExerciseCard({
             >
               {running ? 'Running checks…' : 'Run checks'}
             </button>
-            <button
-              type="button"
-              className="button button-ghost"
-              onClick={() => {
-                setCode(exercise.starterCode);
-                setStdout('');
-                setStderr('');
-                setFeedback(null);
-              }}
-            >
+            {running && (
+              <button type="button" className="button button-ghost" onClick={() => cancel()}>
+                Cancel run
+              </button>
+            )}
+            <button type="button" className="button button-ghost" onClick={resetCode}>
               Reset code
             </button>
             <RuntimeChip status={status} onRetry={retry} />
@@ -250,14 +362,18 @@ export function ExerciseCard({
               {runtimeError}
             </p>
           )}
-          {(stdout || stderr || running) && (
+          {(stdout || stderr || running || expression) && (
             <div className="console" aria-live="polite">
               <div className="console-header">
                 <span>Check output</span>
+                {durationMs !== undefined && <span>{durationMs} ms</span>}
               </div>
               <pre className="console-body">
                 {stdout || (running ? 'Loading Python and running checks…' : '')}
               </pre>
+              {expression && (
+                <pre className="console-body console-expression">value: {expression}</pre>
+              )}
               {stderr && <pre className="console-body console-stderr">{stderr}</pre>}
             </div>
           )}
@@ -269,11 +385,26 @@ export function ExerciseCard({
           <button type="button" className="button button-primary" onClick={handleConceptCheck}>
             Check answer
           </button>
+          {exercise.type !== 'multiple-choice' && (
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => {
+                setAnswer('');
+                setFeedback(null);
+                setActualOutput(undefined);
+                setComparison(undefined);
+              }}
+            >
+              Clear and retry
+            </button>
+          )}
         </div>
       )}
 
       {feedback && (
         <p
+          id={feedbackId}
           className={`feedback feedback-${feedback.tone}`}
           role={feedback.tone === 'error' ? 'alert' : 'status'}
         >
@@ -319,12 +450,12 @@ export function ExerciseCard({
                 setFeedback({
                   tone: 'info',
                   message:
-                    'Try at least two attempts or pass the exercise before opening the solution.',
+                    'Try at least two attempts, pass the exercise, or open every hint before revealing the solution.',
                 });
               }
             }}
           >
-            {canReveal ? 'Show solution' : 'Solution unlocks after two attempts'}
+            {canReveal ? 'Show solution' : 'Solution unlocks after two attempts or all hints'}
           </button>
         )}
         {showSolution && (

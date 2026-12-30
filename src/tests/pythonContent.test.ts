@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lessons } from '../data/lessons';
 import { normaliseOutput } from '../lib/exercises';
@@ -87,11 +90,14 @@ describe('authored Python content', () => {
   });
 
   (hasPython ? it : it.skip)('runs every example and solution with python3', () => {
+    const workingDirectory = mkdtempSync(join(tmpdir(), 'python-bricks-content-'));
     const run = spawnSync('python3', ['-c', harness], {
       input: JSON.stringify(cases),
       encoding: 'utf8',
       timeout: 60_000,
+      cwd: workingDirectory,
     });
+    rmSync(workingDirectory, { recursive: true, force: true });
 
     expect(run.error, run.error?.message).toBeUndefined();
     expect(run.status, run.stderr).toBe(0);

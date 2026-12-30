@@ -23,6 +23,12 @@ for row in range(1, 5):
 print(f"Hello, {name}!")`,
   },
   {
+    id: 'expression',
+    title: 'Try an expression',
+    description: 'A final expression is echoed below the output. Change it and run again.',
+    code: '2 + 3',
+  },
+  {
     id: 'fizzbuzz',
     title: 'FizzBuzz',
     description: 'Condition order, modulo arithmetic, and a function.',
@@ -78,7 +84,7 @@ print(parse_age("thirty-four"))`,
 ];
 
 export function Lab() {
-  const { status, error: runtimeError, run, retry } = usePythonRuntime();
+  const { status, error: runtimeError, run, retry, cancel } = usePythonRuntime();
   const [sampleId, setSampleId] = useState(SAMPLES[0]!.id);
   const sample = SAMPLES.find((candidate) => candidate.id === sampleId) ?? SAMPLES[0]!;
   const [code, setCode] = useState(sample.code);
@@ -87,6 +93,9 @@ export function Lab() {
   const [error, setError] = useState<string | undefined>();
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [durationMs, setDurationMs] = useState<number | undefined>();
+  const [expression, setExpression] = useState<string | undefined>();
+  const [hasRun, setHasRun] = useState(false);
 
   function chooseSample(nextId: string) {
     const next = SAMPLES.find((candidate) => candidate.id === nextId);
@@ -96,6 +105,9 @@ export function Lab() {
     setStdout('');
     setStderr('');
     setError(undefined);
+    setExpression(undefined);
+    setDurationMs(undefined);
+    setHasRun(false);
   }
 
   async function handleRun() {
@@ -104,11 +116,20 @@ export function Lab() {
     setStdout('');
     setStderr('');
     setError(undefined);
+    setExpression(undefined);
+    setDurationMs(undefined);
+    setHasRun(true);
     try {
       const result = await run(code, 15_000);
       setStdout(result.stdout);
       setStderr(result.stderr);
-      setError(result.error);
+      setExpression(result.result);
+      setDurationMs(result.durationMs);
+      setError(
+        result.cancelled
+          ? 'Run cancelled. The Python session was stopped and will reload on the next run.'
+          : result.error,
+      );
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.');
     } finally {
@@ -133,9 +154,9 @@ export function Lab() {
           <span className="eyebrow">Python Lab</span>
           <h1>A real Python runtime in your browser.</h1>
           <p className="page-lede">
-            Write Python, run it locally, and read real tracebacks. The runtime is Pyodide, a
-            CPython build compiled to WebAssembly and executed inside a Web Worker. Nothing is sent
-            to a server.
+            Write Python, run it locally, and read real tracebacks. Each run starts with a fresh
+            namespace, so results are repeatable. The runtime is Pyodide, a Python build compiled to
+            WebAssembly and executed inside a Web Worker. Nothing is sent to a server.
           </p>
           <div className="lab-status-row">
             <RuntimeChip status={status} onRetry={retry} />
@@ -179,6 +200,7 @@ export function Lab() {
                 autoCapitalize="off"
                 autoCorrect="off"
                 rows={22}
+                aria-busy={running}
               />
             </label>
 
@@ -191,6 +213,11 @@ export function Lab() {
               >
                 {running ? 'Running…' : 'Run'}
               </button>
+              {running && (
+                <button type="button" className="button button-ghost" onClick={() => cancel()}>
+                  Cancel run
+                </button>
+              )}
               <button
                 type="button"
                 className="button button-ghost"
@@ -199,6 +226,9 @@ export function Lab() {
                   setStdout('');
                   setStderr('');
                   setError(undefined);
+                  setExpression(undefined);
+                  setDurationMs(undefined);
+                  setHasRun(false);
                 }}
               >
                 Reset sample
@@ -213,9 +243,19 @@ export function Lab() {
                   setStdout('');
                   setStderr('');
                   setError(undefined);
+                  setExpression(undefined);
+                  setDurationMs(undefined);
+                  setHasRun(false);
                 }}
               >
                 Clear output
+              </button>
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={() => void retry()}
+              >
+                Restart Python
               </button>
             </div>
             <p className="keyboard-hint">Ctrl / ⌘ + Enter runs the program.</p>
@@ -232,11 +272,20 @@ export function Lab() {
               <div className="console-header">
                 <span>Output</span>
                 {running && <span className="console-running">Running</span>}
+                {durationMs !== undefined && !running && <span>{durationMs} ms</span>}
                 {error && <span className="console-error-label">Error</span>}
               </div>
               <pre className="console-body">
-                {stdout || (running ? 'Loading Python and executing…' : 'Run a program to see output.')}
+                {running
+                  ? 'Loading Python and executing…'
+                  : stdout ||
+                    (hasRun
+                      ? '(No printed output. A final expression is shown below when there is one.)'
+                      : 'Run a program to see output. A final expression is shown below.')}
               </pre>
+              {expression && (
+                <pre className="console-body console-expression">value: {expression}</pre>
+              )}
               {stderr && (
                 <>
                   <div className="console-header console-header-sub">Standard error</div>
@@ -274,8 +323,16 @@ export function Lab() {
                   loops.
                 </li>
                 <li>
-                  <strong>No interactive input.</strong> <code>input()</code> is not supported in
-                  this setup. Use variables or sample data instead.
+                  <strong>No interactive input.</strong> <code>input()</code> raises a clear error
+                  immediately. Put values inside the program instead.
+                </li>
+                <li>
+                  <strong>Fresh namespace per run.</strong> Variables do not survive from one run to
+                  the next. Define everything a program needs in that program.
+                </li>
+                <li>
+                  <strong>Cancellation.</strong> Use Cancel run to stop a tight loop without waiting
+                  for the 15-second limit. The next run reloads Python.
                 </li>
               </ul>
               <p>

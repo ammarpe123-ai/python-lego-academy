@@ -14,21 +14,24 @@ This release is an honest initial slice, not a claim that twelve books are finis
 | --- | --- |
 | 12-book roadmap | Complete map with chapters and skills |
 | Books with authored lessons | Books 1 and 2 (Programming Foundations, Python Core) |
-| Authored lessons | 9 complete lessons |
-| Graded exercises | 36 exercises with hints, solutions, and explanations |
+| Authored lessons | 14 complete lessons across Levels 0 and 1 |
+| Graded exercises | 87 exercises with hints, solutions, and explanations |
 | Browser Python runtime | Pyodide in a Web Worker, pinned to v0.27.7 |
 | Progress | Local-only, per-browser progress with reading/mastery separation |
+| Seven-level map | Levels 0-6 with prerequisites, mastery gates, and revision guidance |
 | Books 3-12 | Chapter outlines only; lessons are clearly marked as planned |
 
-Every authored lesson includes objectives, prerequisites, the four-stage learning loop, worked examples, common errors, exercises, a summary, and beginner/intermediate/advanced perspectives.
+Every authored lesson includes objectives, prerequisites, the four-stage learning loop, an analogy, defined key terms, a line-by-line walkthrough, worked examples, common mistakes, a recap, next steps, official references, graded exercises, and beginner/intermediate/advanced perspectives.
 
 ## Features
 
-- **12-book curriculum map** with authored/outline status shown explicitly.
+- **Seven-level, 12-book curriculum map** with prerequisites, mastery gates, and authored/outline status shown explicitly.
+- **A genuine Level 0 path** that defines every term and avoids CPython internals in the beginner sequence.
 - **UNDERSTAND -> ANALYZE -> BUILD -> VERIFY** lesson flow.
-- **Graded exercises**: multiple choice, predict-output, short answer, code writing, and debugging.
+- **Graded exercises**: multiple choice with misconception feedback, predict-output with a real execution comparison, short answer, code writing, and debugging.
+- **Independent practice and a debugging repair** in every authored lesson.
 - **Progressive hints** and a solution that unlocks after real attempts or a pass.
-- **Real Python execution** in the browser through Pyodide and a Web Worker.
+- **Real Python execution** in the browser through Pyodide and a Web Worker, with expression echo, cancellation, timeouts, and clear loading/error states.
 - **Meaningful code checks**: output comparison and real `assert` statements, not string matching of source code.
 - **Local progress** with safe handling of unavailable or full `localStorage`.
 - **Reading and mastery are separate**: opening a lesson awards nothing. Mastery requires every exercise in the lesson to pass.
@@ -121,7 +124,7 @@ Opening a lesson records only `lastOpenedAt`. It never awards a stage or mastery
 
 ## Browser Python runtime
 
-The runtime is Pyodide 0.27.7, loaded from jsDelivr on first use and executed in a dedicated Web Worker. Exercise checks stop after 12 seconds and Lab runs after 15 seconds; the worker is terminated on timeout, and the next run reloads the runtime.
+The runtime is Pyodide 0.27.7, loaded from jsDelivr on first use and executed in a dedicated Web Worker. Exercise checks stop after 12 seconds and Lab runs after 15 seconds; the worker is terminated on timeout or when the learner cancels, and the next run reloads the runtime. Each run starts with a fresh namespace, so variables do not leak between runs. `input()` is blocked with a clear message rather than hanging the worker.
 
 The runtime is **not** a security sandbox. WebAssembly isolates Python from the host system, but code still runs in your browser under the page origin and can use browser APIs exposed by the runtime. Run only code you trust. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
@@ -129,14 +132,18 @@ The runtime is **not** a security sandbox. WebAssembly isolates Python from the 
 
 - `src/tests/progress.test.ts` covers stage completion, attempt tracking, mastery, reset, corrupt data, and save failures.
 - `src/tests/exercises.test.ts` covers normalisation, every exercise type, validation markers, output matching, timeouts, and runtime errors.
-- `src/tests/curriculum.test.ts` checks the 12-book map, lesson/chapter links, required teaching fields, and exercise structure.
+- `src/tests/curriculum.test.ts` checks the 12-book map, seven-level assignments, lesson/chapter links, required teaching fields, exercise structure, official references, prerequisite order, and beginner-content policy.
+- `src/tests/levels.test.ts` checks level availability, prerequisite locking, mastery gates, recommendations, and honest `unavailable` states.
+- `src/tests/assessment.test.ts` checks per-exercise scoring, the 100% mastery gate, type coverage, independent practice, and revision advice.
+- `src/tests/runtime.test.ts` checks load-once behaviour, queued runs, timeouts, cancellation, initialisation errors, disposal, and traceback cleanup.
 - `src/tests/analytics.test.ts` checks book/skill statistics and that achievements cannot be earned by opening lessons.
 - `src/tests/storage.test.ts` checks safe fallback behaviour and corrupt progress recovery.
-- `src/tests/pythonContent.test.ts` executes every authored example, predict-output program, and code/debug solution with `python3`, and verifies expected output.
+- `src/tests/pythonContent.test.ts` executes every authored example, predict-output program, and code/debug solution with `python3` in an isolated temporary directory, and verifies expected output.
 
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): decisions, data flow, runtime protocol, and trade-offs.
+- [docs/LEVELS.md](docs/LEVELS.md): the seven levels, their gates, and exactly what is authored.
 - [docs/CURRICULUM.md](docs/CURRICULUM.md): all 12 books, chapter outlines, and authored lesson list.
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md): runtime, security, storage, accessibility, and content limits.
 - [SOURCES.md](SOURCES.md): official references and attribution status.

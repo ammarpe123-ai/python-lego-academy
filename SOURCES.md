@@ -18,6 +18,10 @@ All URLs below were checked for an HTTP 200 response on 2026-12-29. Licenses des
 | `json` module | https://docs.python.org/3/library/json.html | Python Software Foundation | PSF License | Serialisation lesson example |
 | `statistics` module | https://docs.python.org/3/library/statistics.html | Python Software Foundation | PSF License | Mean/median example |
 | `pathlib` module | https://docs.python.org/3/library/pathlib.html | Python Software Foundation | PSF License | Standard-library module example |
+| Reading and writing files | https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files | Python Software Foundation | PSF License | File modes, encoding, and `with` |
+| The `assert` statement | https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement | Python Software Foundation | PSF License | Testing lesson semantics |
+| `unittest` framework | https://docs.python.org/3/library/unittest.html | Python Software Foundation | PSF License | Next steps after plain assertions |
+| Python time complexity wiki | https://wiki.python.org/moin/TimeComplexity | Python Software Foundation | PSF License | Algorithm-cost references |
 | Python license | https://docs.python.org/3/license.html | Python Software Foundation | PSF License | Attribution reference |
 
 ## Python enhancement proposals

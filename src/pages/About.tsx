@@ -24,16 +24,19 @@ export function About() {
           <p>
             This release contains a complete 12-book curriculum map, {TOTAL_AUTHORED_LESSONS} fully
             authored lessons across Books 1 and 2, {TOTAL_EXERCISES} graded exercises, a browser
-            Python lab, local progress tracking, a skill map, and achievements. The other ten books
-            have real chapter outlines but no lesson content. The interface labels that difference
+            Python lab, local progress tracking, a skill map, and achievements. The lessons are
+            organised into seven levels with explicit prerequisites and mastery gates. Levels 0 and 1
+            are authored today; the other ten books have real chapter outlines but no lesson content. The interface labels that difference
             everywhere instead of implying that the whole roadmap is finished.
           </p>
           <p>
             Every authored lesson follows the same loop: Understand, Analyze, Build, Verify. Lessons
-            include objectives, worked examples, common errors, exercises, a summary, and beginner,
-            intermediate, and advanced perspectives. Exercises include concept checks, output
-            prediction, short answers, code writing, and debugging. Code is checked by executing
-            real assertions in Pyodide, not by comparing strings.
+            include objectives, an everyday analogy, defined key terms, a line-by-line walkthrough,
+            worked examples, common mistakes, a recap, next steps, official references, and beginner,
+            intermediate, and advanced perspectives. Exercises include concept checks with
+            misconception feedback, output prediction checked by a real run, short answers, code
+            writing, debugging repairs, and independent practice. Code is checked by executing real
+            assertions in Pyodide, not by comparing strings.
           </p>
 
           <h2>Architecture in one paragraph</h2>
@@ -44,8 +47,8 @@ export function About() {
             UI. Pyodide is loaded on demand from a pinned CDN version into a dedicated Web Worker;
             the main thread never blocks on Python execution. Progress is stored in localStorage
             behind a safe wrapper that falls back to in-memory storage when the browser denies
-            access. Vitest covers progress rules, exercise validation, curriculum integrity, and
-            storage failure behaviour.
+            access. Vitest covers progress rules, exercise validation, curriculum integrity, level
+            gating, assessment scoring, runtime lifecycle, and storage failure behaviour.
           </p>
 
           <h2>Honest limitations</h2>

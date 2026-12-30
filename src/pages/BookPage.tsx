@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { books, getBook } from '../data/curriculum';
+import { getLevel } from '../data/levels';
 import { getLesson, getLessonsForBook } from '../data/lessons';
 import { getBookStats } from '../lib/analytics';
 import { getExerciseStats, getLessonStatus } from '../lib/progress';
@@ -17,6 +18,7 @@ export function BookPage() {
 
   const bookLessons = getLessonsForBook(book.id);
   const stats = getBookStats(book, bookLessons, state);
+  const level = getLevel(book.levelId);
   const bookIndex = books.findIndex((candidate) => candidate.id === book.id);
   const previousBook = bookIndex > 0 ? books[bookIndex - 1] : undefined;
   const nextBook = bookIndex >= 0 && bookIndex < books.length - 1 ? books[bookIndex + 1] : undefined;
@@ -31,12 +33,22 @@ export function BookPage() {
             <span aria-current="page">Book {book.number}</span>
           </nav>
           <div className="book-header-top">
-            <span className="eyebrow">Book {String(book.number).padStart(2, '0')} · {book.level}</span>
+            <span className="eyebrow">
+              Level {level.id} · {level.name} · Book {String(book.number).padStart(2, '0')} ·{' '}
+              {book.level}
+            </span>
             <BookStatusBadge status={book.status} />
           </div>
           <h1>{book.title}</h1>
           <p className="book-tagline">{book.tagline}</p>
           <p className="page-lede">{book.summary}</p>
+          <div className="callout callout-info">
+            <strong>Level {level.id} mastery gate</strong>
+            <p>
+              {level.masteryGate} {level.revision}
+            </p>
+          </div>
+
           <ul className="tag-list" aria-label="Skills in this book">
             {book.skills.map((skill) => (
               <li key={skill} className="tag">

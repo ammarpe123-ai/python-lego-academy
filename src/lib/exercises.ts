@@ -12,8 +12,44 @@ export function normaliseOutput(text: string): string {
 }
 
 export function normaliseShortAnswer(text: string): string {
-  const collapsed = text.toLowerCase().replace(/\s+/g, ' ').trim();
+  const trimmed = text.trim().replace(/^`+(.*)`+$/s, '$1').replace(/^["'](.*)["']$/s, '$1');
+  const collapsed = trimmed.toLowerCase().replace(/\s+/g, ' ').trim();
   return collapsed.replace(/[.!?]+$/g, '').trim();
+}
+
+export interface OutputComparison {
+  match: boolean;
+  predicted: string;
+  actual: string;
+  firstDifference?: { line: number; predicted: string; actual: string };
+}
+
+/** Compares a learner prediction with the real program output, line by line. */
+export function compareOutput(predicted: string, actual: string): OutputComparison {
+  const normalisedPrediction = normaliseOutput(predicted);
+  const normalisedActual = normaliseOutput(actual);
+  const predictionLines = normalisedPrediction.split('\n');
+  const actualLines = normalisedActual.split('\n');
+  const length = Math.max(predictionLines.length, actualLines.length);
+
+  for (let index = 0; index < length; index += 1) {
+    const predictionLine = predictionLines[index] ?? '';
+    const actualLine = actualLines[index] ?? '';
+    if (predictionLine !== actualLine) {
+      return {
+        match: false,
+        predicted: normalisedPrediction,
+        actual: normalisedActual,
+        firstDifference: { line: index + 1, predicted: predictionLine, actual: actualLine },
+      };
+    }
+  }
+
+  return {
+    match: normalisedPrediction === normalisedActual,
+    predicted: normalisedPrediction,
+    actual: normalisedActual,
+  };
 }
 
 export function checkMultipleChoice(exercise: Extract<Exercise, { type: 'multiple-choice' }>, index: number): boolean {
@@ -103,7 +139,7 @@ export function checkCodeExercise(
   if (result.timedOut) {
     return {
       passed: false,
-      message: 'Execution timed out. Check for an infinite loop or a call to input().',
+      message: 'Execution timed out. Check for an infinite loop or a very long computation.',
       result,
     };
   }
@@ -136,6 +172,17 @@ export function checkCodeExercise(
     };
   }
 
+  const trace = `${result.stderr}\n${result.error ?? ''}`;
+  if (/SyntaxError|IndentationError/.test(trace)) {
+    return {
+      passed: false,
+      message: 'The code has a syntax error. Read the traceback below.',
+      result,
+      outputMatched,
+      testsPassed: testsPassed ?? undefined,
+    };
+  }
+
   if (outputMatched === false) {
     return {
       passed: false,
@@ -146,14 +193,13 @@ export function checkCodeExercise(
     };
   }
 
-  const trace = `${result.stderr}\n${result.error ?? ''}`;
-  if (/SyntaxError|IndentationError/.test(trace)) {
+  if (testsPassed === null && exercise.tests.trim().length > 0) {
     return {
       passed: false,
-      message: 'The code has a syntax error. Read the traceback below.',
+      message: 'The hidden checks did not finish. Read the output below.',
       result,
       outputMatched,
-      testsPassed: testsPassed ?? undefined,
+      testsPassed: undefined,
     };
   }
 

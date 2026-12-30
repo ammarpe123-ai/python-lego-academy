@@ -6,7 +6,10 @@ export interface RunResult {
   stderr: string;
   error?: string;
   durationMs: number;
+  /** The last expression value, when the program ended with one. */
+  result?: string;
   timedOut?: boolean;
+  cancelled?: boolean;
 }
 
 type Listener = (status: RuntimeStatus, error?: string) => void;
@@ -27,13 +30,14 @@ type WorkerMessage =
       stdout: string;
       stderr: string;
       error?: string;
+      result?: string;
       durationMs: number;
     };
 
 const LOAD_TIMEOUT_MS = 90_000;
 const DEFAULT_RUN_TIMEOUT_MS = 15_000;
 
-class PythonRuntime {
+export class PythonRuntime {
   private worker: Worker | null = null;
   private status: RuntimeStatus = 'idle';
   private lastError: string | undefined;
@@ -45,6 +49,8 @@ class PythonRuntime {
   private loadTimer: ReturnType<typeof setTimeout> | null = null;
   private sequence = 0;
   private runChain: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly createWorkerInstance: () => Worker = defaultWorkerFactory) {}
 
   getStatus = (): RuntimeStatus => this.status;
 
@@ -76,9 +82,7 @@ class PythonRuntime {
   }
 
   private createWorker(): void {
-    this.worker = new Worker(new URL('../workers/pyodide.worker.ts', import.meta.url), {
-      type: 'module',
-    });
+    this.worker = this.createWorkerInstance();
     this.worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
       this.handleMessage(event.data);
     };
@@ -116,7 +120,7 @@ class PythonRuntime {
     resolve?.();
   }
 
-  private failPending(message: string): void {
+  private failPending(message: string, cancelled = false): void {
     for (const [id, pending] of this.pending) {
       clearTimeout(pending.timer);
       this.pending.delete(id);
@@ -126,6 +130,7 @@ class PythonRuntime {
         stderr: '',
         error: message,
         durationMs: 0,
+        cancelled,
       });
     }
   }
@@ -156,6 +161,7 @@ class PythonRuntime {
         stdout: message.stdout,
         stderr: message.stderr,
         error: message.error,
+        result: message.result,
         durationMs: message.durationMs,
       });
     }
@@ -223,7 +229,7 @@ class PythonRuntime {
     return new Promise<RunResult>((resolve) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        const message = `Execution stopped after ${Math.round(timeoutMs / 1000)} seconds. Check for an infinite loop or a blocking input() call.`;
+        const message = `Execution stopped after ${Math.round(timeoutMs / 1000)} seconds. Check for an infinite loop or a very long computation.`;
         this.hardReset(message);
         resolve({
           ok: false,
@@ -238,6 +244,17 @@ class PythonRuntime {
       this.pending.set(id, { resolve, timer });
       worker.postMessage({ type: 'run', id, code });
     });
+  };
+
+  /** Stops the current run immediately. Only terminating the worker can stop a tight loop. */
+  cancel = (message = 'Run cancelled.'): boolean => {
+    if (this.pending.size === 0) return false;
+    this.clearLoadTimer();
+    this.terminateWorker();
+    this.rejectReady(new Error(message));
+    this.failPending(message, true);
+    this.setStatus('idle');
+    return true;
   };
 
   retry = async (): Promise<void> => {
@@ -260,10 +277,18 @@ class PythonRuntime {
   dispose = (): void => {
     this.clearLoadTimer();
     this.terminateWorker();
+    this.rejectReady(new Error('The Python runtime was disposed.'));
     this.failPending('The Python runtime was disposed.');
     this.listeners.clear();
-    this.setStatus('idle');
+    this.status = 'idle';
+    this.lastError = undefined;
   };
+}
+
+export function defaultWorkerFactory(): Worker {
+  return new Worker(new URL('../workers/pyodide.worker.ts', import.meta.url), {
+    type: 'module',
+  });
 }
 
 export const pythonRuntime = new PythonRuntime();

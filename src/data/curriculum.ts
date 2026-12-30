@@ -12,6 +12,7 @@ export const books: Book[] = [
     title: 'Programming Foundations',
     tagline: 'Think in precise, testable steps.',
     level: 'beginner',
+    levelId: 0,
     status: 'authored',
     summary:
       'The mental model under every language: programs as instructions over data, algorithms as precise procedures, control flow, and debugging as a disciplined habit.',
@@ -22,7 +23,7 @@ export const books: Book[] = [
         number: 1,
         title: 'Thinking in Programs',
         summary: 'What a program is, and how to turn a vague task into an unambiguous procedure.',
-        lessonIds: ['what-a-program-is', 'algorithms-precise-steps'],
+        lessonIds: ['running-python-and-first-steps', 'what-a-program-is', 'algorithms-precise-steps'],
       },
       {
         id: 'data-and-decisions',
@@ -32,8 +33,15 @@ export const books: Book[] = [
         lessonIds: ['values-types-and-names', 'control-flow'],
       },
       {
-        id: 'trustworthy-programs',
+        id: 'reusable-steps',
         number: 3,
+        title: 'Reusable Steps',
+        summary: 'Name a small job once, give it inputs, and get a result back.',
+        lessonIds: ['first-functions'],
+      },
+      {
+        id: 'trustworthy-programs',
+        number: 4,
         title: 'Trustworthy Programs',
         summary: 'Read tracebacks, reason about failure, and debug without guessing.',
         lessonIds: ['reading-errors-and-debugging'],
@@ -46,6 +54,7 @@ export const books: Book[] = [
     title: 'Python Core',
     tagline: 'Use the language with intent, not by accident.',
     level: 'beginner',
+    levelId: 1,
     status: 'authored',
     summary:
       'The working core of Python: lists, tuples, dictionaries, sets, functions, modules, and the standard library. Enough to build real, readable programs.',
@@ -56,7 +65,7 @@ export const books: Book[] = [
         number: 1,
         title: 'Core Collections',
         summary: 'Choose the right container and understand the cost of that choice.',
-        lessonIds: ['lists-and-tuples', 'dictionaries-and-sets'],
+        lessonIds: ['strings-in-depth', 'lists-and-tuples', 'dictionaries-and-sets'],
       },
       {
         id: 'functions-and-modules',
@@ -64,6 +73,20 @@ export const books: Book[] = [
         title: 'Functions and Modules',
         summary: 'Package logic into reusable units and lean on the standard library.',
         lessonIds: ['functions-as-building-blocks', 'modules-and-the-standard-library'],
+      },
+      {
+        id: 'files-and-failures',
+        number: 3,
+        title: 'Files and Failures',
+        summary: 'Read and write data safely, and handle failure without hiding bugs.',
+        lessonIds: ['files-and-exceptions'],
+      },
+      {
+        id: 'testing-your-work',
+        number: 4,
+        title: 'Testing Your Work',
+        summary: 'Turn a claim about your code into an executable check.',
+        lessonIds: ['testing-with-assert'],
       },
     ],
   },
@@ -73,6 +96,7 @@ export const books: Book[] = [
     title: 'Object-Oriented Python',
     tagline: 'Model a domain, not a hierarchy diagram.',
     level: 'intermediate',
+    levelId: 2,
     status: 'outline',
     summary:
       'Objects as bundles of state and behaviour, the Python data model, composition, protocols, and pragmatic class design.',
@@ -114,6 +138,7 @@ export const books: Book[] = [
     title: 'Advanced Python',
     tagline: 'Write Python that other Python developers trust.',
     level: 'advanced',
+    levelId: 3,
     status: 'outline',
     summary:
       'Generators, decorators, context managers, type annotations, async I/O, and the performance techniques that matter in production.',
@@ -162,6 +187,7 @@ export const books: Book[] = [
     title: 'Algorithms & Data Structures',
     tagline: 'Measure the cost before you optimise.',
     level: 'intermediate',
+    levelId: 3,
     status: 'outline',
     summary:
       'Complexity analysis, core data structures, graphs, sorting, searching, and dynamic programming with implementation in Python.',
@@ -210,6 +236,7 @@ export const books: Book[] = [
     title: 'Professional Software Engineering',
     tagline: 'Deliver change safely, repeatedly.',
     level: 'intermediate',
+    levelId: 4,
     status: 'outline',
     summary:
       'Requirements, design, automated testing, packaging, CI/CD, code review, and the operational habits that keep software maintainable.',
@@ -258,6 +285,7 @@ export const books: Book[] = [
     title: 'Backend Engineering',
     tagline: 'Build services that stay correct under load.',
     level: 'advanced',
+    levelId: 4,
     status: 'outline',
     summary:
       'HTTP, API design, FastAPI, persistence, authentication, deployment, and reliability for Python services.',
@@ -306,6 +334,7 @@ export const books: Book[] = [
     title: 'Data Engineering',
     tagline: 'Move data without losing trust in it.',
     level: 'advanced',
+    levelId: 5,
     status: 'outline',
     summary:
       'Relational modelling, batch and streaming pipelines, orchestration, data quality, and governance with the Python data stack.',
@@ -347,6 +376,7 @@ export const books: Book[] = [
     title: 'Machine Learning',
     tagline: 'Generalise, then prove it honestly.',
     level: 'advanced',
+    levelId: 5,
     status: 'outline',
     summary:
       'Problem framing, supervised learning with scikit-learn, evaluation without leakage, and reproducible pipelines.',
@@ -388,6 +418,7 @@ export const books: Book[] = [
     title: 'Deep Learning',
     tagline: 'Understand the gradients you ship.',
     level: 'expert',
+    levelId: 6,
     status: 'outline',
     summary:
       'Tensors, autograd, training dynamics, architecture families, and transfer learning with PyTorch.',
@@ -429,6 +460,7 @@ export const books: Book[] = [
     title: 'AI Engineering',
     tagline: 'Ship AI systems that survive contact with users.',
     level: 'expert',
+    levelId: 6,
     status: 'outline',
     summary:
       'LLM application architecture, retrieval, evaluation, guardrails, agents, and the operational economics of AI products.',
@@ -470,6 +502,7 @@ export const books: Book[] = [
     title: 'Senior Engineering Laboratory',
     tagline: 'Make technical decisions with consequences.',
     level: 'expert',
+    levelId: 6,
     status: 'outline',
     summary:
       'A studio for senior practice: system design, reliability, technical leadership, and an end-to-end capstone.',

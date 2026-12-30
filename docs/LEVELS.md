@@ -1,0 +1,62 @@
+# Seven-level learning path
+
+The curriculum is a sequence, not a pile of books. Each level states what it assumes, what the learner must demonstrate before moving on, and how to revise when stuck. Status labels come from the content model, not from marketing copy.
+
+| Level | Name | Prerequisite | Books | Authored status |
+| --- | --- | --- | --- | --- |
+| 0 | First Steps | None | Programming Foundations | 7 complete lessons |
+| 1 | Core Python | Level 0 | Python Core | 7 complete lessons |
+| 2 | Objects and Data Modelling | Level 1 | Object-Oriented Python | Outline only |
+| 3 | Advanced Python and Algorithms | Level 2 | Advanced Python, Algorithms & Data Structures | Outline only |
+| 4 | Professional and Backend Engineering | Level 3 | Professional Software Engineering, Backend Engineering | Outline only |
+| 5 | Data and Machine Learning Engineering | Level 4 | Data Engineering, Machine Learning | Outline only |
+| 6 | AI, Deep Learning and Senior Practice | Level 5 | Deep Learning, AI Engineering, Senior Engineering Laboratory | Outline only |
+
+A level is **complete** only when every authored lesson in it has been mastered. Mastery means every exercise in the lesson has passed. Reading, practice, and mastery are separate states.
+
+## Level 0: First Steps
+
+Assumes no programming experience. Defines every new term in the lesson guide, uses everyday analogies, and avoids CPython, bytecode, virtual-machine, and threading internals. Code is short and runs in the browser.
+
+| # | Lesson | Focus | Exercises |
+| --- | --- | --- | --- |
+| 1 | Run Python and Print Your First Line | Code, interpreter, `print`, strings, comments, syntax errors | 7 |
+| 2 | What a Program Really Is | State, expressions, statements, side effects, trace tables | 6 |
+| 3 | Algorithms: Precise Steps | Precision, finiteness, edge cases, pseudocode, linear search | 6 |
+| 4 | Values, Types, and Names | `int`, `float`, `str`, `bool`, `None`, conversion, identity | 6 |
+| 5 | Control Flow: Decisions and Loops | Conditions, branches, `for`, `while`, `break`, `continue` | 6 |
+| 6 | First Functions: Name a Job | Definition, call, parameters, return, scope | 7 |
+| 7 | Reading Errors and Debugging | Tracebacks, exception types, reproduction, fixing | 5 |
+
+Gate: master every authored Level 0 lesson, including an independent program and a debugging repair.
+
+## Level 1: Core Python
+
+Assumes Level 0. Extends the core language with collections, modules, files, exceptions, and executable tests.
+
+| # | Lesson | Focus | Exercises |
+| --- | --- | --- | --- |
+| 1 | Strings in Depth | Indexing, slicing, methods, immutability, f-strings | 7 |
+| 2 | Lists and Tuples | Mutation, slicing, sorting, copying, unpacking | 6 |
+| 3 | Dictionaries and Sets | Keys, values, membership, deduplication, counting | 6 |
+| 4 | Functions as Building Blocks | Scope, defaults, mutable-default trap, composition | 6 |
+| 5 | Modules and the Standard Library | Imports, namespaces, JSON, main guard, shadowing | 6 |
+| 6 | Files and Failures | `with`, modes, encoding, `try`/`except`, `raise` | 7 |
+| 7 | Testing Your Work with assert | Expected vs actual, boundaries, failure messages, limits of tests | 6 |
+
+Gate: master every authored Level 1 lesson by passing every exercise in all seven lessons. Reading progress is tracked separately.
+
+## Exercise model
+
+Every authored lesson contains multiple-choice, predict-output, short-answer, code, and debug exercises, plus at least one independent task. Multiple-choice questions do not use "all of the above" or trick wording. Code and debug tasks run real Python assertions. Predict-output tasks are compared with a real execution and report the first differing line.
+
+## What is not authored
+
+Levels 2-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels these books as `Outlined` and their levels as unavailable rather than implying content exists.
+
+## Next authoring priorities
+
+1. Level 2: classes, dataclasses, composition, protocols, and a tested domain model.
+2. Level 1 revision: add focused practice for f-string formatting and exception chaining.
+3. Level 3: iterators, generators, decorators, context managers, typing, and complexity.
+4. Cross-level capstone checkpoints with written design review.
