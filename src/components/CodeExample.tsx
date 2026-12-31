@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CodeExample as CodeExampleType } from '../types';
 import { usePythonRuntime } from '../lib/usePythonRuntime';
+import { InlineText } from './Blocks';
 
 export function RuntimeChip({
   status,
@@ -17,7 +18,7 @@ export function RuntimeChip({
   } as const;
 
   return (
-    <span className={`runtime-chip runtime-${status}`}>
+    <span className={`runtime-chip runtime-${status}`} role="status" aria-live="polite">
       <span className="runtime-dot" aria-hidden="true" />
       {labels[status]}
       {status === 'error' && onRetry && (
@@ -37,7 +38,7 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
   const [result, setResult] = useState<string | undefined>();
   const [running, setRunning] = useState(false);
   const [hasRun, setHasRun] = useState(false);
-  const { status, error: runtimeError, run, retry } = usePythonRuntime();
+  const { status, error: runtimeError, run, retry, cancel } = usePythonRuntime();
 
   async function handleRun() {
     if (running) return;
@@ -65,7 +66,11 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
       <header className="example-header">
         <div>
           <h4 dir="auto">{example.title}</h4>
-          {example.description && <p dir="auto">{example.description}</p>}
+          {example.description && (
+            <p dir="auto">
+              <InlineText text={example.description} />
+            </p>
+          )}
         </div>
         <RuntimeChip status={status} onRetry={retry} />
       </header>
@@ -89,10 +94,11 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
             autoCapitalize="off"
             autoCorrect="off"
             rows={Math.min(18, Math.max(6, code.split('\n').length + 1))}
+            aria-busy={running}
           />
         </label>
       ) : (
-        <pre className="code-block-static" dir="ltr" lang="en">
+        <pre className="code-block-static" dir="ltr" lang="en" tabIndex={0}>
           <code>{code}</code>
         </pre>
       )}
@@ -106,6 +112,11 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
         >
           {running ? 'در حال اجرا…' : 'اجرای کد'}
         </button>
+        {running && (
+          <button type="button" className="button button-ghost" onClick={() => cancel()}>
+            توقف اجرا
+          </button>
+        )}
         <button
           type="button"
           className="button button-ghost"
@@ -134,7 +145,7 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
           <span>خروجی</span>
           {error && <span className="console-error-label">خطا</span>}
         </div>
-        <pre className="console-body" dir="auto">
+        <pre className="console-body" dir="auto" tabIndex={0}>
           {running
             ? 'در حال بارگذاری پایتون و اجرا…'
             : stdout || (hasRun ? '(برنامه چیزی چاپ نکرد.)' : 'برای دیدن خروجی، مثال را اجرا کن.')}

@@ -23,7 +23,8 @@ export function normaliseShortAnswer(text: string): string {
     .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
     .replace(/[يى]/g, 'ی')
     .replace(/ك/g, 'ک')
-    .replace(/\u200c/g, ' ')
+    .replace(/ة/g, 'ه')
+    .replace(/[\u200c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ')
     .replace(/[\u064B-\u0652\u0640]/g, '');
   const collapsed = trimmed.toLowerCase().replace(/\s+/g, ' ').trim();
   return collapsed.replace(/[.!?؟؛]+$/g, '').trim();
@@ -151,7 +152,7 @@ export function checkCodeExercise(
   if (result.timedOut) {
     return {
       passed: false,
-      message: 'Execution timed out. Check for an infinite loop or a very long computation.',
+      message: 'زمان اجرا تمام شد. حلقهٔ بی‌پایان یا محاسبهٔ بسیار طولانی را بررسی کن.',
       result,
     };
   }
@@ -171,13 +172,19 @@ export function checkCodeExercise(
     outputMatched !== false;
 
   if (passed) {
-    return { passed: true, message: 'All checks passed.', result, outputMatched, testsPassed: testsPassed ?? undefined };
+    return {
+      passed: true,
+      message: 'همهٔ بررسی‌ها پاس شدند.',
+      result,
+      outputMatched,
+      testsPassed: testsPassed ?? undefined,
+    };
   }
 
   if (!result.ok) {
     return {
       passed: false,
-      message: result.error || 'The program stopped with an error.',
+      message: result.error || 'برنامه با خطا متوقف شد.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
@@ -188,7 +195,7 @@ export function checkCodeExercise(
   if (/SyntaxError|IndentationError/.test(trace)) {
     return {
       passed: false,
-      message: 'The code has a syntax error. Read the traceback below.',
+      message: 'کد خطای نحوی دارد. ردپای خطا را پایین بخوان.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
@@ -198,7 +205,7 @@ export function checkCodeExercise(
   if (outputMatched === false) {
     return {
       passed: false,
-      message: 'Output does not match the expected output yet.',
+      message: 'خروجی هنوز با خروجی مورد انتظار یکی نیست.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
@@ -208,7 +215,7 @@ export function checkCodeExercise(
   if (testsPassed === null && exercise.tests.trim().length > 0) {
     return {
       passed: false,
-      message: 'The hidden checks did not finish. Read the output below.',
+      message: 'بررسی‌های پنهان کامل نشدند. خروجی را پایین بخوان.',
       result,
       outputMatched,
       testsPassed: undefined,
@@ -217,7 +224,7 @@ export function checkCodeExercise(
 
   return {
     passed: false,
-    message: 'One or more assertions failed. Read the traceback below.',
+    message: 'یک یا چند ادعا شکست خوردند. ردپای خطا را پایین بخوان.',
     result,
     outputMatched,
     testsPassed: testsPassed ?? undefined,

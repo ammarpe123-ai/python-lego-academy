@@ -246,9 +246,9 @@ export class PythonRuntime {
     });
   };
 
-  /** Stops the current run immediately. Only terminating the worker can stop a tight loop. */
+  /** Stops the current run, or a load that has not produced a run yet. */
   cancel = (message = 'اجرا متوقف شد.'): boolean => {
-    if (this.pending.size === 0) return false;
+    if (this.pending.size === 0 && this.status !== 'loading') return false;
     this.clearLoadTimer();
     this.terminateWorker();
     this.rejectReady(new Error(message));

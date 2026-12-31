@@ -38,9 +38,15 @@ export function Layout() {
         toggleRef.current?.focus();
       }
       if (event.key !== 'Tab' || !navigation) return;
-      const focusable = Array.from(
-        navigation.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-      ).filter((element) => element.offsetParent !== null);
+      const focusable = [
+        toggleRef.current,
+        ...Array.from(
+          navigation.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+        ),
+      ].filter(
+        (element): element is HTMLElement =>
+          element !== null && element.offsetParent !== null,
+      );
       if (focusable.length === 0) return;
       const first = focusable[0]!;
       const last = focusable[focusable.length - 1]!;
@@ -115,9 +121,12 @@ export function Layout() {
         <div className="storage-banner" role="status">
           <div className="container storage-banner-inner">
             <p>
-              {storageMode === 'memory'
-                ? `${ui.storage.memoryBanner} ${storageReason ?? 'ذخیره‌سازی مرورگر در دسترس نیست.'}`
-                : notice}
+              {notice ??
+                (storageMode === 'memory'
+                  ? `${ui.storage.memoryBanner} ${
+                      storageReason ?? 'ذخیره‌سازی مرورگر در دسترس نیست.'
+                    }`
+                  : '')}
             </p>
             {notice && (
               <button type="button" className="text-button" onClick={dismissNotice}>

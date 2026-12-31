@@ -353,7 +353,7 @@ print(2 + 3)`,
       type: 'code',
       title: 'Print two exact lines',
       prompt:
-        'Write a program that prints exactly these two lines, in this order: Hello, world! and Ready to build.',
+        'Write a program that prints exactly these two lines, in this order: `Hello, world!` and `Ready to build.`',
       hints: [
         'Use two print calls, one per line.',
         'Spelling, punctuation, and capital letters must match exactly.',

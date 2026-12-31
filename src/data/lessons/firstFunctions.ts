@@ -236,7 +236,7 @@ for value in [95, 82, 50, 49]:
       {
         kind: 'p',
         text:
-          'These checks ask you to read a call, predict a return value, complete a function, repair one, and write an independent helper. Remember: the checks run real Python.',
+          'These checks ask you to read a call, predict a return value, complete a function, repair one, and write an independent helper. Code and prediction checks run real Python in your browser.',
       },
     ],
   },

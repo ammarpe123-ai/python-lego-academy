@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { usePythonRuntime } from '../lib/usePythonRuntime';
 import { RuntimeChip } from '../components/CodeExample';
 import { faNum } from '../i18n/fa';
+import { BidiText } from '../components/Blocks';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 interface Sample {
   id: string;
@@ -85,6 +87,7 @@ print(parse_age("thirty-four"))`,
 ];
 
 export function Lab() {
+  useDocumentTitle('آزمایشگاه پایتون');
   const { status, error: runtimeError, run, retry, cancel } = usePythonRuntime();
   const [sampleId, setSampleId] = useState(SAMPLES[0]!.id);
   const sample = SAMPLES.find((candidate) => candidate.id === sampleId) ?? SAMPLES[0]!;
@@ -155,9 +158,7 @@ export function Lab() {
           <span className="eyebrow">آزمایشگاه پایتون</span>
           <h1>یک محیط اجرای واقعی پایتون در مرورگر تو.</h1>
           <p className="page-lede">
-            پایتون بنویس، محلی اجرا کن و ردپای خطای واقعی بخوان. هر اجرا با فضای نام تازه شروع
-            می‌شود تا نتیجه تکرارپذیر باشد. محیط اجرا Pyodide است؛ ساخت پایتون که به WebAssembly
-            کامپایل شده و داخل یک Web Worker اجرا می‌شود. هیچ چیزی به سرور فرستاده نمی‌شود.
+            <BidiText text="پایتون بنویس، محلی اجرا کن و ردپای خطای واقعی بخوان. هر اجرا با فضای نام تازه شروع می‌شود تا نتیجه تکرارپذیر باشد. محیط اجرا Pyodide است؛ ساخت پایتون که به WebAssembly کامپایل شده و داخل یک Web Worker اجرا می‌شود. هیچ چیزی به سرور فرستاده نمی‌شود." />
           </p>
           <div className="lab-status-row">
             <RuntimeChip status={status} onRetry={retry} />
@@ -183,7 +184,7 @@ export function Lab() {
                   ))}
                 </select>
               </label>
-              <p className="sample-description">{sample.description}</p>
+              <p className="sample-description"><BidiText text={sample.description} /></p>
             </div>
 
             <label className="editor-label">
@@ -277,7 +278,7 @@ export function Lab() {
                 )}
                 {error && <span className="console-error-label">خطا</span>}
               </div>
-              <pre className="console-body" dir="auto">
+              <pre className="console-body" dir="auto" tabIndex={0}>
                 {running
                   ? 'در حال بارگذاری پایتون و اجرا…'
                   : stdout ||
@@ -313,8 +314,9 @@ export function Lab() {
               <ul>
                 <li>
                   <strong>این یک جعبهٔ شنی امنیتی نیست.</strong> کد در مرورگر تو و زیر مبدأ همین
-                  صفحه اجرا می‌شود. فقط کدی را اجرا کن که به آن اعتماد داری. WebAssembly پایتون را
-                  از سیستم میزبان جدا می‌کند، اما تضمینی در برابر همهٔ خطرهای سطح مرورگر نیست.
+                  صفحه اجرا می‌شود. فقط کدی را اجرا کن که به آن اعتماد داری. WebAssembly حافظهٔ
+                  پایتون را از بقیهٔ صفحه جدا می‌کند، اما تضمینی در برابر همهٔ خطرهای سطح مرورگر
+                  نیست.
                 </li>
                 <li>
                   <strong>اجرا روی سرور ندارد.</strong> این انتخاب عمدی است: پروژه بک‌اند ندارد و
@@ -345,7 +347,7 @@ export function Lab() {
               </ul>
               <p>
                 تمرین نمره‌دار می‌خواهی؟ <Link to="/lessons/running-python-and-first-steps">یک درس باز کن</Link>{' '}
-                و از مرحلهٔ اثبات استفاده کن؛ آنجا تمرین‌ها ادعاهای واقعی را اجرا می‌کنند.
+                و از مرحلهٔ اثبات استفاده کن؛ آنجا تمرین‌های کدنویسی با اجرای واقعی بررسی می‌شوند.
               </p>
             </aside>
           </div>

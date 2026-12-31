@@ -174,7 +174,7 @@ export const runningPythonFa: LessonTranslation = {
     'first-code-1': {
       title: 'دو خط دقیق چاپ کن',
       prompt:
-        'برنامه‌ای بنویس که دقیقاً این دو خط را به همین ترتیب چاپ کند: Hello, world! و Ready to build.',
+        'برنامه‌ای بنویس که دقیقاً این دو خط را به همین ترتیب چاپ کند: `Hello, world!` و `Ready to build.`',
       hints: [
         'از دو فراخوانی `print` استفاده کن، یکی برای هر خط.',
         'املا، نشانه‌گذاری و بزرگی حروف باید دقیقاً یکی باشد.',

@@ -89,6 +89,8 @@ describe('exercise validation', () => {
     expect(normaliseShortAnswer('می‌شود')).toBe('می شود');
     expect(normaliseShortAnswer('علي')).toBe('علی');
     expect(normaliseShortAnswer('کد؟')).toBe('کد');
+    expect(normaliseShortAnswer('\u200f۴۲\u200f')).toBe('42');
+    expect(normaliseShortAnswer('مدرسة')).toBe('مدرسه');
   });
 
   it('checks multiple choice by index', () => {
@@ -162,7 +164,7 @@ describe('exercise validation', () => {
     );
     expect(outcome.passed).toBe(false);
     expect(outcome.outputMatched).toBe(false);
-    expect(outcome.message).toContain('Output does not match');
+    expect(outcome.message).toContain('خروجی هنوز');
   });
 
   it('fails a code exercise when assertions fail', () => {
@@ -185,13 +187,13 @@ describe('exercise validation', () => {
       't',
     );
     expect(outcome.passed).toBe(false);
-    expect(outcome.message).toContain('syntax error');
+    expect(outcome.message).toContain('خطای نحوی');
   });
 
   it('fails clearly when hidden checks never return a marker', () => {
     const outcome = checkCodeExercise(codeExercise, result({ stdout: 'hi' }), 't');
     expect(outcome.passed).toBe(false);
-    expect(outcome.message).toContain('did not finish');
+    expect(outcome.message).toContain('کامل نشدند');
   });
 
   it('fails a timed-out run with a clear message', () => {
@@ -201,7 +203,7 @@ describe('exercise validation', () => {
       't',
     );
     expect(outcome.passed).toBe(false);
-    expect(outcome.message).toContain('timed out');
+    expect(outcome.message).toContain('زمان اجرا');
   });
 
   it('fails a run with a runtime error', () => {

@@ -11,11 +11,13 @@ import { LEVEL_BAND_LABELS } from '../types';
 import { faMinutes, faNum } from '../i18n/fa';
 import { skillLabel } from '../i18n/labels';
 import { NotFound } from './NotFound';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function BookPage() {
   const { bookId } = useParams<{ bookId: string }>();
   const { state } = useProgress();
   const book = bookId ? getBook(bookId) : undefined;
+  useDocumentTitle(book ? book.title : 'صفحه پیدا نشد');
 
   if (!book) return <NotFound />;
 
@@ -55,7 +57,7 @@ export function BookPage() {
 
           <ul className="tag-list" aria-label="مهارت‌های این کتاب">
             {book.skills.map((skill) => (
-              <li key={skill} className="tag">
+              <li key={skill} className="tag" dir="auto">
                 {skillLabel(skill)}
               </li>
             ))}

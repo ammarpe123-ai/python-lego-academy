@@ -7,9 +7,12 @@ import { useProgress } from '../lib/ProgressProvider';
 import { ProgressBar } from '../components/ProgressBar';
 import { LessonStatusBadge } from '../components/StatusBadge';
 import { skillLabel } from '../i18n/labels';
+import { BidiText } from '../components/Blocks';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { faNum } from '../i18n/fa';
 
 export function ProgressPage() {
+  useDocumentTitle('پیشرفت و مهارت‌ها');
   const { state, resetAll, storageMode } = useProgress();
   const overall = getOverallStats(lessons, state);
   const skillStats = getSkillStats(lessons, state);
@@ -36,8 +39,7 @@ export function ProgressPage() {
           <span className="eyebrow">پیشرفت و مهارت‌ها</span>
           <h1>شواهد، نه نشان تکمیل.</h1>
           <p className="page-lede">
-            خواندن جدا از تمرین و تسلط ثبت می‌شود. یک درس فقط زمانی مسلط می‌شود که همهٔ تمرین‌ها پاس
-            شوند. باز کردن درس هیچ چیزی جز زمان آخرین باز شدن را تغییر نمی‌دهد.
+            <BidiText text="خواندن جدا از تمرین و تسلط ثبت می‌شود. یک درس فقط زمانی مسلط می‌شود که همهٔ تمرین‌ها پاس شوند. باز کردن درس هیچ چیزی جز زمان آخرین باز شدن را تغییر نمی‌دهد." />
           </p>
           <dl className="summary-stats summary-stats-four">
             <div>
@@ -83,7 +85,7 @@ export function ProgressPage() {
             </div>
             {nextLesson && (
               <Link className="button button-primary" to={`/lessons/${nextLesson.id}`}>
-                ادامه: {nextLesson.title}
+                ادامه: <bdi>{nextLesson.title}</bdi>
               </Link>
             )}
           </div>
@@ -92,7 +94,7 @@ export function ProgressPage() {
             {skillStats.map((skill) => (
               <article className="skill-card" key={skill.skill}>
                 <div className="skill-card-top">
-                  <h3>{skillLabel(skill.skill)}</h3>
+                  <h3 dir="auto">{skillLabel(skill.skill)}</h3>
                   <span className="skill-count">
                     {faNum(skill.masteredLessons)}/{faNum(skill.lessons)} درس
                   </span>
@@ -207,9 +209,15 @@ export function ProgressPage() {
           <div>
             <h2>دادهٔ محلی</h2>
             <p>
-              {storageMode === 'persistent'
-                ? 'پیشرفت در localStorage همین مرورگر زندگی می‌کند. پاک کردن دادهٔ سایت آن را حذف می‌کند. حساب کاربری و نسخهٔ سروری وجود ندارد؛ بنابراین بازیابی ممکن نیست.'
-                : 'ذخیره‌سازی مرورگر در دسترس نیست، بنابراین پیشرفت فقط در این زبانه نگه داشته می‌شود و با بستن زبانه از بین می‌رود. حساب کاربری و نسخهٔ سروری وجود ندارد.'}
+              {storageMode === 'persistent' ? (
+                <>
+                  پیشرفت در <bdi>localStorage</bdi> همین مرورگر زندگی می‌کند. پاک کردن دادهٔ سایت
+                  آن را حذف می‌کند. حساب کاربری و نسخهٔ سروری وجود ندارد؛ بنابراین بازیابی ممکن
+                  نیست.
+                </>
+              ) : (
+                'ذخیره‌سازی پایدار در این مرورگر ممکن نیست، بنابراین پیشرفت فقط در این زبانه نگه داشته می‌شود و با بستن زبانه از بین می‌رود. حساب کاربری و نسخهٔ سروری وجود ندارد.'
+              )}
             </p>
           </div>
           <button type="button" className="button button-danger" onClick={handleResetAll}>

@@ -6,7 +6,7 @@ import { getAssessment, getRevisionAdvice } from '../lib/assessment';
 import { getLevelForLesson, getLevelProgress } from '../lib/levels';
 import { getExerciseStats, getLessonProgress, getLessonStatus, isLessonMastered } from '../lib/progress';
 import { useProgress } from '../lib/ProgressProvider';
-import { BidiText, Blocks } from '../components/Blocks';
+import { Blocks, InlineText } from '../components/Blocks';
 import { CodeExample } from '../components/CodeExample';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { LessonStatusBadge } from '../components/StatusBadge';
@@ -22,6 +22,7 @@ import { STAGES, STAGE_META, type Lesson, type Stage } from '../types';
 import { EXERCISE_TYPE_LABELS, LESSON_STATUS_LABELS, skillLabel } from '../i18n/labels';
 import { faMinutes, faNum, ui } from '../i18n/fa';
 import { NotFound } from './NotFound';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function LessonPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -41,6 +42,8 @@ export function LessonPage() {
   const [activeStage, setActiveStage] = useState<Stage>(initialStage);
   const [resetMessage, setResetMessage] = useState('');
   const [resetNonce, setResetNonce] = useState(0);
+
+  useDocumentTitle(lesson ? lesson.title : 'صفحه پیدا نشد');
 
   useEffect(() => {
     if (lesson) openLesson(lesson.id);
@@ -113,7 +116,8 @@ export function LessonPage() {
 
   function focusExercise(exerciseId: string) {
     const element = document.getElementById(`exercise-${exerciseId}`);
-    element?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     window.setTimeout(
       () => element?.querySelector<HTMLElement>('button, textarea, input')?.focus(),
       250,
@@ -132,7 +136,7 @@ export function LessonPage() {
           <nav className="breadcrumb" aria-label="مسیر صفحه">
             <Link to="/curriculum">برنامهٔ درسی</Link>
             <span aria-hidden="true">/</span>
-            <Link to={`/books/${lesson.bookId}`}>{book?.title ?? 'کتاب'}</Link>
+            <Link to={`/books/${lesson.bookId}`} dir="auto">{book?.title ?? 'کتاب'}</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">درس {faNum(lesson.number)}</span>
           </nav>
@@ -150,7 +154,7 @@ export function LessonPage() {
           </div>
           <h1 lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>{lesson.title}</h1>
           <p className="page-lede" lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
-            {lesson.summary}
+            <InlineText text={lesson.summary} />
           </p>
 
           {!isPersian && (
@@ -168,7 +172,7 @@ export function LessonPage() {
                 {unmetPrerequisites.map((prerequisite, index) => (
                   <span key={prerequisite.id}>
                     {index > 0 && '، '}
-                    <Link to={`/lessons/${prerequisite.id}`}>{prerequisite.title}</Link>
+                    <Link to={`/lessons/${prerequisite.id}`} dir="auto">{prerequisite.title}</Link>
                   </span>
                 ))}
                 . می‌توانی ادامه بدهی، اما مفاهیم این درس بر آن تمرین تکیه دارند.
@@ -181,7 +185,9 @@ export function LessonPage() {
               <h2 id="objectives-heading">اهداف این درس</h2>
               <ul lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
                 {lesson.objectives.map((objective) => (
-                  <li key={objective}>{objective}</li>
+                  <li key={objective}>
+                    <InlineText text={objective} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -196,7 +202,7 @@ export function LessonPage() {
                     return (
                       <li key={prerequisiteId}>
                         {prerequisite ? (
-                          <Link to={`/lessons/${prerequisite.id}`}>{prerequisite.title}</Link>
+                          <Link to={`/lessons/${prerequisite.id}`} dir="auto">{prerequisite.title}</Link>
                         ) : (
                           prerequisiteId
                         )}
@@ -281,7 +287,9 @@ export function LessonPage() {
               {stage === 'understand' && (
                 <aside className="analogy-card" lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
                   <span className="eyebrow">تشبیه روزمره</span>
-                  <p>{lesson.analogy}</p>
+                  <p>
+                    <InlineText text={lesson.analogy} />
+                  </p>
                 </aside>
               )}
 
@@ -324,7 +332,7 @@ export function LessonPage() {
                       tone={assessment.mastered ? 'green' : 'yellow'}
                     />
                     <p className="muted-small" role="status" dir="auto">
-                      <BidiText text={assessment.nextAction} />
+                      <InlineText text={assessment.nextAction} />
                     </p>
                     <ul className="assessment-list">
                       {assessment.items.map((item, index) => (
@@ -367,7 +375,9 @@ export function LessonPage() {
                           رفتن به اولین تمرین ناتمام
                         </button>
                       )}
-                      <span className="muted-small">{revisionAdvice}</span>
+                      <span className="muted-small">
+                        <InlineText text={revisionAdvice} />
+                      </span>
                     </div>
                   </section>
 
@@ -412,12 +422,19 @@ export function LessonPage() {
                     onClick={() => completeStage(lesson.id, 'verify')}
                   >
                     {progress?.stages.includes('verify')
-                      ? 'مرحلهٔ اثبات تکمیل شده است'
-                      : 'تکمیل مرحلهٔ اثبات'}
+                      ? 'مرحلهٔ اثبات خوانده شده است'
+                      : assessment.mastered
+                        ? 'تکمیل مرحلهٔ اثبات'
+                        : 'ثبت خواندن مرحلهٔ اثبات'}
                   </button>
                 )}
                 {readingComplete && (
                   <span className="stage-complete-note">هر چهار مرحله خوانده شده است.</span>
+                )}
+                {stage === 'verify' && !assessment.mastered && (
+                  <span className="muted-small">
+                    ثبت خواندن، تسلط نمی‌سازد؛ تسلط فقط با پاس شدن همهٔ تمرین‌ها ثبت می‌شود.
+                  </span>
                 )}
               </div>
             </section>
@@ -439,19 +456,19 @@ export function LessonPage() {
             <article>
               <h3>مقدماتی</h3>
               <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
-                {lesson.perspectives.beginner}
+                <InlineText text={lesson.perspectives.beginner} />
               </p>
             </article>
             <article>
               <h3>میانی</h3>
               <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
-                {lesson.perspectives.intermediate}
+                <InlineText text={lesson.perspectives.intermediate} />
               </p>
             </article>
             <article>
               <h3>پیشرفته</h3>
               <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
-                {lesson.perspectives.advanced}
+                <InlineText text={lesson.perspectives.advanced} />
               </p>
             </article>
           </div>
@@ -460,7 +477,7 @@ export function LessonPage() {
         <section className="lesson-summary-card" aria-labelledby="summary-heading">
           <h2 id="summary-heading">جمع‌بندی و شواهد</h2>
           <p lang={contentLocale} dir={isPersian ? 'rtl' : 'ltr'}>
-            {lesson.summary}
+            <InlineText text={lesson.summary} />
           </p>
           <ul className="evidence-list">
             <li>
@@ -474,7 +491,7 @@ export function LessonPage() {
               ارزیابی: {faNum(assessment.passed)} از {faNum(assessment.total)} تمرین پاس شده (
               {faNum(assessment.percent)}٪).
             </li>
-            <li>مهارت‌ها: {lesson.skills.map(skillLabel).join(' · ')}.</li>
+            <li dir="auto">مهارت‌ها: {lesson.skills.map(skillLabel).join(' · ')}.</li>
             <li>وضعیت: {LESSON_STATUS_LABELS[status]}.</li>
             <li>زبان محتوا: {isPersian ? 'فارسی' : 'انگلیسی'}.</li>
           </ul>

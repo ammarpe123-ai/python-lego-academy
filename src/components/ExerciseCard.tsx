@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Exercise, Lesson } from '../types';
-import { BidiText } from './Blocks';
+import { InlineText } from './Blocks';
 import {
   buildValidationProgram,
   checkCodeExercise,
@@ -20,6 +20,23 @@ import { EXERCISE_TYPE_LABELS } from '../i18n/labels';
 import { faNum } from '../i18n/fa';
 
 type Feedback = { tone: 'success' | 'error' | 'info'; message: string };
+
+/** Solutions are code for code exercises, output for predictions, and prose for concept checks. */
+export function ExerciseSolution({ exercise }: { exercise: Exercise }) {
+  if (exercise.type === 'code' || exercise.type === 'debug' || exercise.type === 'predict-output') {
+    return (
+      <pre dir="ltr" lang="en" tabIndex={0}>
+        <code>{exercise.solution}</code>
+      </pre>
+    );
+  }
+
+  return (
+    <p className="solution-text" dir="auto">
+      <InlineText text={exercise.solution} />
+    </p>
+  );
+}
 
 export function ExerciseCard({
   lesson,
@@ -235,8 +252,8 @@ export function ExerciseCard({
         )}
       </header>
 
-      <p className="exercise-prompt" dir="auto">
-        <BidiText text={exercise.prompt} />
+      <p className="exercise-prompt" id={`prompt-${exercise.id}`} dir="auto">
+        <InlineText text={exercise.prompt} />
       </p>
 
       {exercise.type === 'multiple-choice' && (
@@ -253,9 +270,11 @@ export function ExerciseCard({
                 value={optionIndex}
                 checked={selected === optionIndex}
                 onChange={() => setSelected(optionIndex)}
-                aria-describedby={selectedOptionExplanation ? feedbackId : undefined}
+                aria-describedby={`prompt-${exercise.id}${selectedOptionExplanation && feedback ? ` ${feedbackId}` : ''}`}
               />
-              <span dir="auto">{option}</span>
+              <span dir="auto">
+                <InlineText text={option} />
+              </span>
             </label>
           ))}
         </fieldset>
@@ -273,7 +292,7 @@ export function ExerciseCard({
               onChange={(event) => setAnswer(event.target.value)}
               rows={3}
               spellCheck={false}
-              aria-describedby={feedback ? feedbackId : undefined}
+              aria-describedby={`prompt-${exercise.id}${feedback ? ` ${feedbackId}` : ''}`}
               aria-invalid={feedback?.tone === 'error'}
             />
           ) : (
@@ -282,7 +301,8 @@ export function ExerciseCard({
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               type="text"
-              aria-describedby={feedback ? feedbackId : undefined}
+              dir="auto"
+              aria-describedby={`prompt-${exercise.id}${feedback ? ` ${feedbackId}` : ''}`}
               aria-invalid={feedback?.tone === 'error'}
             />
           )}
@@ -299,7 +319,7 @@ export function ExerciseCard({
               <div className="compare-grid">
                 <div>
                   <span className="compare-label">پیش‌بینی تو</span>
-                  <pre className="console-body" dir="auto">
+                  <pre className="console-body" dir="auto" tabIndex={0}>
                     {answer || '(خالی)'}
                   </pre>
                 </div>
@@ -312,15 +332,19 @@ export function ExerciseCard({
               </div>
               {comparison && (
                 <p className={`compare-result${comparison.match ? ' is-match' : ' is-different'}`}>
-                  {comparison.match
-                    ? 'تطابق دقیق پس از یکسان‌سازی فاصله‌های انتهایی.'
-                    : comparison.firstDifference
-                      ? `اولین تفاوت در خط ${faNum(
-                          comparison.firstDifference.line,
-                        )}: خط تو «${comparison.firstDifference.predicted}» در برابر واقعی «${
-                          comparison.firstDifference.actual
-                        }».`
-                      : 'طول خروجی‌ها با هم فرق دارد.'}
+                  <InlineText
+                    text={
+                      comparison.match
+                        ? 'تطابق دقیق پس از یکسان‌سازی فاصله‌های انتهایی.'
+                        : comparison.firstDifference
+                          ? `اولین تفاوت در خط ${faNum(
+                              comparison.firstDifference.line,
+                            )}: خط تو «${comparison.firstDifference.predicted}» در برابر واقعی «${
+                              comparison.firstDifference.actual
+                            }».`
+                          : 'طول خروجی‌ها با هم فرق دارد.'
+                    }
+                  />
                 </p>
               )}
             </>
@@ -348,7 +372,7 @@ export function ExerciseCard({
               autoCapitalize="off"
               autoCorrect="off"
               rows={Math.min(20, Math.max(6, code.split('\n').length + 1))}
-              aria-describedby={feedback ? feedbackId : undefined}
+              aria-describedby={`prompt-${exercise.id}${feedback ? ` ${feedbackId}` : ''}`}
               aria-busy={running}
             />
           </label>
@@ -382,7 +406,7 @@ export function ExerciseCard({
                 <span>خروجی بررسی</span>
                 {durationMs !== undefined && <span>{faNum(durationMs)} میلی‌ثانیه</span>}
               </div>
-              <pre className="console-body" dir="auto">
+              <pre className="console-body" dir="auto" tabIndex={0}>
                 {stdout || (running ? 'در حال بارگذاری پایتون و اجرای بررسی‌ها…' : '')}
               </pre>
               {expression && (
@@ -429,7 +453,7 @@ export function ExerciseCard({
           role={feedback.tone === 'error' ? 'alert' : 'status'}
           dir="auto"
         >
-          <BidiText text={feedback.message} />
+          <InlineText text={feedback.message} />
         </p>
       )}
 
@@ -456,7 +480,7 @@ export function ExerciseCard({
           <ol className="hint-list">
             {exercise.hints.slice(0, hintsShown).map((hint, hintIndex) => (
               <li key={hintIndex} dir="auto">
-                {hint}
+                <InlineText text={hint} />
               </li>
             ))}
           </ol>
@@ -484,18 +508,35 @@ export function ExerciseCard({
         {showSolution && (
           <div className="solution-body">
             <p className="solution-note">
-              این یک پاسخ درست است، نه تنها پاسخ درست. استدلالت را مقایسه کن، نه فقط متن را.
+              {exercise.type === 'multiple-choice'
+                ? 'این گزینهٔ درست است؛ توضیح گزینه‌ها نشان می‌دهد چرا بقیه نادرست‌اند.'
+                : 'این یک پاسخ درست است، نه تنها پاسخ درست. استدلالت را مقایسه کن، نه فقط متن را.'}
             </p>
-            <pre dir="ltr" lang="en">
-              <code>{exercise.solution}</code>
-            </pre>
+            <ExerciseSolution exercise={exercise} />
+            {exercise.type === 'multiple-choice' && exercise.optionExplanations && (
+              <ul className="option-explanations">
+                {exercise.optionExplanations.map((explanation, optionIndex) => (
+                  <li
+                    key={optionIndex}
+                    className={optionIndex === exercise.correctIndex ? 'is-correct' : undefined}
+                  >
+                    <strong>
+                      {optionIndex === exercise.correctIndex ? 'درست' : 'نادرست'}:
+                    </strong>{' '}
+                    <InlineText text={explanation} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
         {(passed || showSolution) && (
           <div className="explanation">
             <strong>چرا این پاسخ کار می‌کند</strong>
-            <p dir="auto">{exercise.explanation}</p>
+            <p dir="auto">
+              <InlineText text={exercise.explanation} />
+            </p>
           </div>
         )}
       </div>

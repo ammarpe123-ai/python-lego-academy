@@ -72,7 +72,7 @@ const SKILL_LABELS: Record<string, string> = {
   Parameters: 'پارامترها',
   'Problem decomposition': 'تجزیهٔ مسئله',
   'Program execution': 'اجرای برنامه',
-  Purity: 'خلوص تابع',
+  Purity: 'تابع خالص',
   'Reading errors': 'خواندن خطا',
   'Return values': 'مقدارهای بازگشتی',
   Reuse: 'استفادهٔ دوباره',

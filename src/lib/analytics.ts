@@ -167,7 +167,7 @@ export function getAchievements(state: ProgressState, context: AchievementContex
     {
       id: 'hands-on',
       title: 'دست به کار',
-      description: 'ده تمرین را با اعتبارسنجی واقعی پاس کن.',
+      description: 'ده تمرین را پاس کن.',
       current: Math.min(passedExercises, 10),
       target: 10,
     },

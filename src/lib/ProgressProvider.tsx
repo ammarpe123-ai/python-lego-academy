@@ -49,14 +49,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     };
   }
 
-  const [state, setState] = useState<ProgressState>(() => {
-    const initial = loadProgress(setup.current!.storage);
-    return initial.state;
-  });
-  const [notice, setNotice] = useState<string | undefined>(() => {
-    const initial = loadProgress(setup.current!.storage);
-    return initial.error;
-  });
+  const initialLoad = useRef<ReturnType<typeof loadProgress> | null>(null);
+  if (initialLoad.current === null) {
+    initialLoad.current = loadProgress(setup.current!.storage);
+  }
+  const initial = initialLoad.current!;
+
+  const [state, setState] = useState<ProgressState>(initial.state);
+  const [notice, setNotice] = useState<string | undefined>(initial.error);
+  const [persistent, setPersistent] = useState(setup.current!.available);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -65,7 +66,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return;
     }
     const result = saveProgress(state, setup.current!.storage);
-    if (!result.ok) setNotice(result.error);
+    if (!result.ok) {
+      setPersistent(false);
+      setNotice(result.error);
+    } else if (setup.current!.available) {
+      setPersistent(true);
+    }
   }, [state]);
 
   const open = useCallback((lessonId: string) => {
@@ -85,7 +91,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetAll = useCallback(() => {
-    clearProgress(setup.current!.storage);
+    const result = clearProgress(setup.current!.storage);
+    if (!result.ok) setPersistent(false);
     setState(resetAllProgress());
   }, []);
 
@@ -94,7 +101,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ProgressContextValue>(
     () => ({
       state,
-      storageMode: setup.current!.available ? 'persistent' : 'memory',
+      storageMode: persistent ? 'persistent' : 'memory',
       storageReason: setup.current!.reason,
       notice,
       dismissNotice,
@@ -104,7 +111,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       resetLesson: resetOneLesson,
       resetAll,
     }),
-    [state, notice, dismissNotice, open, completeStage, recordAttempt, resetOneLesson, resetAll],
+    [
+      state,
+      notice,
+      persistent,
+      dismissNotice,
+      open,
+      completeStage,
+      recordAttempt,
+      resetOneLesson,
+      resetAll,
+    ],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

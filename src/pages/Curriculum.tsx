@@ -12,10 +12,12 @@ import type { BookStatus } from '../types';
 import { LEVEL_BAND_LABELS } from '../types';
 import { LEVEL_STATUS_LABELS } from '../i18n/labels';
 import { faNum, faPercent } from '../i18n/fa';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 type Filter = 'all' | BookStatus;
 
 export function Curriculum() {
+  useDocumentTitle('برنامهٔ درسی');
   const { state } = useProgress();
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -63,7 +65,7 @@ export function Curriculum() {
           </dl>
           <p className="muted-small">
             متن فارسی کتاب ۱ کامل است ({faNum(persianBookLessons)} درس). محتوای کتاب ۲ فعلاً
-            انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن LTR نمایش داده می‌شود.
+            انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن <bdi>LTR</bdi> نمایش داده می‌شود.
           </p>
         </div>
       </header>

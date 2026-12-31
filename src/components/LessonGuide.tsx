@@ -34,12 +34,12 @@ export function Walkthrough({ lesson, locale = 'fa' }: GuideProps) {
     <section className="lesson-guide-card" aria-labelledby="walkthrough-heading">
       <h2 id="walkthrough-heading">خط‌به‌خط</h2>
       <p lang={locale} dir={textDirection(locale)}>
-        {lesson.walkthrough.description}
+        <InlineText text={lesson.walkthrough.description} />
       </p>
       <ol className="walkthrough-list">
         {lesson.walkthrough.lines.map((line, index) => (
           <li key={index}>
-            <pre dir="ltr" lang="en">
+            <pre dir="ltr" lang="en" tabIndex={0}>
               <code>{line.code}</code>
             </pre>
             <p lang={locale} dir={textDirection(locale)}>

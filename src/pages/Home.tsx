@@ -8,9 +8,12 @@ import { useProgress } from '../lib/ProgressProvider';
 import { BookStatusBadge } from '../components/StatusBadge';
 import { ProgressBar } from '../components/ProgressBar';
 import { STAGES, STAGE_META } from '../types';
+import { BidiText } from '../components/Blocks';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { faMinutes, faNum } from '../i18n/fa';
 
 export function Home() {
+  useDocumentTitle();
   const { state } = useProgress();
   const overall = getOverallStats(lessons, state);
   const nextLesson = findNextLesson(lessons, state);
@@ -29,9 +32,7 @@ export function Home() {
               <span className="accent"> آجر به آجر.</span>
             </h1>
             <p className="hero-lede">
-              پایتون بریکس یک مسیر یادگیری ساختاریافته با درس‌های گام‌به‌گام، تمرین نمره‌دار و
-              اجرای واقعی پایتون است. بدون حساب کاربری، بدون بک‌اند و بدون این‌که صرفاً با رد کردن
-              متن، القای یادگیری شود.
+              <BidiText text="پایتون بریکس یک مسیر یادگیری ساختاریافته با درس‌های گام‌به‌گام، تمرین نمره‌دار و اجرای واقعی پایتون است. بدون حساب کاربری، بدون بک‌اند و بدون این‌که صرفاً با رد کردن متن، القای یادگیری شود." />
             </p>
             <div className="hero-actions">
               <Link
@@ -40,7 +41,9 @@ export function Home() {
               >
                 {nextLesson && (nextProgress?.lastOpenedAt || nextProgress?.stages.length)
                   ? 'ادامهٔ یادگیری'
-                  : 'شروع از سطح ۰'}
+                  : nextLesson
+                    ? `شروع از سطح ${faNum(nextBook?.levelId ?? 0)}`
+                    : 'شروع از سطح ۰'}
               </Link>
               <Link className="button button-secondary button-large" to="/lab">
                 باز کردن آزمایشگاه پایتون
@@ -171,8 +174,7 @@ False`}</code>
             </span>
             <h3>یک محیط اجرای واقعی پایتون</h3>
             <p>
-              کد در یک Web Worker با Pyodide اجرا می‌شود؛ پایتونی که به WebAssembly کامپایل شده است.
-              تمرین‌ها ادعاهای واقعی را بررسی می‌کنند، نه تطبیق رشته.
+              <BidiText text="کد در یک Web Worker با Pyodide اجرا می‌شود؛ پایتونی که به WebAssembly کامپایل شده است. تمرین‌های کدنویسی با اجرای تست‌های واقعی بررسی می‌شوند؛ تمرین‌های مفهومی هم بازخورد توضیحی دارند." />
             </p>
             <Link to="/lab">آزمایشگاه را امتحان کن</Link>
           </article>

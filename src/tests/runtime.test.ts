@@ -213,6 +213,22 @@ describe('Python runtime client lifecycle', () => {
     expect(runtime.cancel()).toBe(false);
   });
 
+  it('cancels a load before the worker has produced a run', async () => {
+    const { runtime, workers } = setup();
+    const promise = runtime.run('print(1)', 5_000);
+    await flush();
+    const worker = workers[0];
+    expect(worker).toBeDefined();
+    worker!.respond({ type: 'status', status: 'loading' });
+
+    expect(runtime.cancel()).toBe(true);
+    const result = await promise;
+    expect(result.ok).toBe(false);
+    expect(result.error).toBe('اجرا متوقف شد.');
+    expect(worker!.terminated).toBe(true);
+    expect(runtime.getStatus()).toBe('idle');
+  });
+
   it('surfaces an initialisation error and refuses to run until restarted', async () => {
     const { runtime, workers } = setup();
     const promise = runtime.run('print(1)', 5_000);
@@ -230,6 +246,43 @@ describe('Python runtime client lifecycle', () => {
     const rejected = await runtime.run('print(2)', 5_000);
     expect(rejected.ok).toBe(false);
     expect(rejected.error).toContain('CDN blocked');
+  });
+
+  it('times out a stuck load and can recover on retry', async () => {
+    vi.useFakeTimers();
+    const { runtime, workers } = setup();
+    const promise = runtime.run('print(1)', 5_000);
+    await flush();
+    const firstWorker = workers[0];
+    expect(firstWorker).toBeDefined();
+    firstWorker!.respond({ type: 'status', status: 'loading' });
+
+    vi.advanceTimersByTime(90_000);
+    const result = await promise;
+    expect(result.ok).toBe(false);
+    expect(result.error).toContain('بیش از حد طول کشید');
+    expect(runtime.getStatus()).toBe('error');
+    expect(firstWorker!.terminated).toBe(true);
+
+    const retryPromise = runtime.retry();
+    await flush();
+    expect(workers).toHaveLength(2);
+    workers[1]!.respond({ type: 'ready' });
+    await retryPromise;
+    expect(runtime.getStatus()).toBe('ready');
+    vi.useRealTimers();
+  });
+
+  it('surfaces a worker crash and terminates the failed worker', async () => {
+    const { runtime, workers } = setup();
+    const { promise, worker } = await startRun(runtime, workers);
+    worker.onerror?.({ message: 'worker crashed' } as ErrorEvent);
+
+    const result = await promise;
+    expect(result.ok).toBe(false);
+    expect(result.error).toContain('worker crashed');
+    expect(runtime.getStatus()).toBe('error');
+    expect(worker.terminated).toBe(true);
   });
 
   it('rejects a pending load when the runtime is disposed', async () => {

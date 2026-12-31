@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function NotFound() {
+  useDocumentTitle('صفحه پیدا نشد');
   return (
     <div className="page">
       <div className="container narrow not-found">

@@ -230,13 +230,15 @@ describe('curriculum integrity', () => {
         for (const option of exercise.options) {
           expect(/all of the above|none of the above/i.test(option), exercise.id).toBe(false);
         }
-        if (exercise.optionExplanations) {
-          expect(exercise.optionExplanations.length, `${exercise.id} option explanations`).toBe(
-            exercise.options.length,
-          );
-          for (const explanation of exercise.optionExplanations) {
-            expect(explanation.length, exercise.id).toBeGreaterThan(15);
-          }
+        expect(
+          exercise.optionExplanations,
+          `${exercise.id} must explain every option, including distractors`,
+        ).toBeDefined();
+        expect(exercise.optionExplanations!.length, `${exercise.id} option explanations`).toBe(
+          exercise.options.length,
+        );
+        for (const explanation of exercise.optionExplanations!) {
+          expect(explanation.length, exercise.id).toBeGreaterThan(15);
         }
       }
     }

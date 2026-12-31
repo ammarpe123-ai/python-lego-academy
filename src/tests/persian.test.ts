@@ -8,8 +8,10 @@ import { hasPersianContent } from '../data/lessons/fa';
 import { lessonTranslations } from '../data/lessons/fa';
 import { skillLabel } from '../i18n/labels';
 import { faMinutes, faNum, faPercent } from '../i18n/fa';
-import { LEVEL_BAND_LABELS, STAGES, STAGE_META, type Block } from '../types';
-import { BidiText, InlineText } from '../components/Blocks';
+import { LEVEL_BAND_LABELS, STAGES, STAGE_META, type Block, type Exercise } from '../types';
+import { BidiText, BlockView, InlineText } from '../components/Blocks';
+import { ExerciseSolution } from '../components/ExerciseCard';
+import { RuntimeChip } from '../components/CodeExample';
 
 const PERSIAN = /[\u0600-\u06FF]/;
 
@@ -147,5 +149,62 @@ describe('Bidirectional inline content', () => {
       createElement(InlineText, { text: 'تابع `print()` خروجی می‌دهد.' }),
     );
     expect(html).toContain('<code dir="ltr" lang="en">print()</code>');
+  });
+});
+
+describe('Persian interface details', () => {
+  it('uses Persian digits for ordered step markers', () => {
+    const html = renderToStaticMarkup(
+      createElement(BlockView, {
+        block: {
+          kind: 'steps',
+          items: [{ title: 'گام', text: 'توضیح' }],
+        },
+      }),
+    );
+    expect(html).toContain('۱');
+    expect(html).not.toContain('>1</span>');
+  });
+
+  it('renders prose solutions in content direction rather than as code', () => {
+    const exercise: Exercise = {
+      id: 'mc-solution',
+      type: 'multiple-choice',
+      title: 'پرسش',
+      prompt: 'پاسخ را انتخاب کن.',
+      hints: ['راهنما'],
+      solution: '4 * 3',
+      explanation: 'توضیح',
+      options: ['print(total)', 'total = 5', '4 * 3', 'if total > 0:'],
+      correctIndex: 2,
+    };
+    const html = renderToStaticMarkup(createElement(ExerciseSolution, { exercise }));
+    expect(html).toContain('<p class="solution-text" dir="auto">');
+    expect(html).toContain('<bdi>4 * 3</bdi>');
+    expect(html).not.toContain('<pre');
+  });
+
+  it('renders code solutions as LTR code', () => {
+    const exercise: Exercise = {
+      id: 'code-solution',
+      type: 'code',
+      title: 'کد',
+      prompt: 'تابع را بنویس.',
+      hints: ['راهنما'],
+      solution: 'def double(value):\n    return value * 2',
+      explanation: 'توضیح',
+      starterCode: 'def double(value):\n    pass',
+      tests: 'assert double(2) == 4',
+    };
+    const html = renderToStaticMarkup(createElement(ExerciseSolution, { exercise }));
+    expect(html).toContain('<pre dir="ltr" lang="en" tabindex="0">');
+    expect(html).not.toContain('solution-text');
+  });
+
+  it('announces runtime status changes politely', () => {
+    const html = renderToStaticMarkup(createElement(RuntimeChip, { status: 'loading' }));
+    expect(html).toContain('role="status"');
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain('در حال بارگذاری پایتون…');
   });
 });
