@@ -1,8 +1,10 @@
 import type { Lesson } from '../../types';
 import { compositionVsInheritanceLesson } from './composition';
+import { concurrencyAsyncIoLesson } from './concurrencyAsyncIo';
 import { contextManagersLesson } from './contextManagers';
 import { designingWithDataclassesLesson } from './dataclasses';
 import { decoratorsLesson } from './decorators';
+import { typingProtocolsLesson } from './typingProtocols';
 import { iteratorsAndGeneratorsLesson } from './generators';
 import { filesAndExceptionsLesson } from './filesAndExceptions';
 import { firstFunctionsLesson } from './firstFunctions';
@@ -25,4 +27,6 @@ export const newLessons: Lesson[] = [
   iteratorsAndGeneratorsLesson,
   decoratorsLesson,
   contextManagersLesson,
+  typingProtocolsLesson,
+  concurrencyAsyncIoLesson,
 ];

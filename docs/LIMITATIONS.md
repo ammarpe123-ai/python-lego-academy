@@ -4,7 +4,7 @@ This document exists so the product does not overstate what it is. It is part of
 
 ## Curriculum coverage
 
-- **Three books are complete in content and three Level 3 lessons are authored; this is not a complete textbook set.** Books 1-3 contain eighteen complete lessons; Book 4 contains three complete Level 3 lessons. Together they publish twenty-one lessons and one hundred forty graded exercises. Level 0 contains the absolute-beginner path; Level 1 contains core Python; Level 2 is complete in content with objects, composition, inheritance, the data model, and dataclasses; Level 3 has begun with generators, decorators, and context managers. The rest of Level 3 and Levels 4-6 remain chapter outlines with stated mastery gates, and Books 5-12 are chapter outlines only.
+- **Three books are complete in content and five Level 3 lessons are authored; this is not a complete textbook set.** Books 1-3 contain eighteen complete lessons; Book 4 contains five complete Level 3 lessons. Together they publish twenty-three lessons and one hundred fifty-six graded exercises. Level 0 contains the absolute-beginner path; Level 1 contains core Python; Level 2 is complete in content with objects, composition, inheritance, the data model, and dataclasses; Level 3 has begun with generators, decorators, context managers, typing/protocols, and concurrency/async I/O. The rest of Level 3 and Levels 4-6 remain chapter outlines with stated mastery gates, and Books 5-12 are chapter outlines only.
 - **No certificate, accreditation, or credential** is offered. Progress is local and informal.
 - **Lesson depth varies by topic.** Each lesson includes the required teaching structure, but a twenty-five-minute lesson cannot replace a textbook or supervised practice.
 - **The curriculum is a sequence, not a guarantee of job readiness.** Later books need substantial authoring and review.
@@ -70,7 +70,7 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 
 ## Known product gaps
 
-- Only twenty-one lessons exist: seven in Level 0, seven in Level 1, four in Level 2, and three in Level 3. Levels 3-6 need substantially more authored lessons, exercises, and tests.
+- Only twenty-three lessons exist: seven in Level 0, seven in Level 1, four in Level 2, and five in Level 3. Levels 3-6 need substantially more authored lessons, exercises, and tests.
 - No search, bookmarks, notes, or spaced repetition.
 - No export/import of progress.
 - No lesson-level discussion, hints analytics, or teacher dashboard.

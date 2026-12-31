@@ -98,7 +98,7 @@ describe('seven-level progression', () => {
     const level3 = progress.find((entry) => entry.level.id === 3);
     expect(level3?.available).toBe(true);
     expect(level3?.status).toBe('locked');
-    expect(level3?.authoredLessons).toBe(3);
+    expect(level3?.authoredLessons).toBe(5);
     expect(level3?.complete).toBe(false);
 
     for (const level of progress.filter((entry) => entry.level.id >= 4)) {

@@ -80,10 +80,10 @@ describe('curriculum integrity', () => {
     }
   });
 
-  it('publishes twenty-one complete lessons and one hundred forty exercises', () => {
-    expect(TOTAL_AUTHORED_LESSONS).toBe(21);
-    expect(lessons).toHaveLength(21);
-    expect(TOTAL_EXERCISES).toBe(140);
+  it('publishes twenty-three complete lessons and one hundred fifty-six exercises', () => {
+    expect(TOTAL_AUTHORED_LESSONS).toBe(23);
+    expect(lessons).toHaveLength(23);
+    expect(TOTAL_EXERCISES).toBe(156);
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'running-python-and-first-steps',
       'what-a-program-is',
@@ -106,6 +106,8 @@ describe('curriculum integrity', () => {
       'iterators-and-generators',
       'decorators',
       'context-managers',
+      'typing-protocols',
+      'concurrency-async-io',
     ]);
   });
 

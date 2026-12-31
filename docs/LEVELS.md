@@ -7,7 +7,7 @@ The curriculum is a sequence, not a pile of books. Each level states what it ass
 | 0 | First Steps | None | Programming Foundations | 7 complete lessons |
 | 1 | Core Python | Level 0 | Python Core | 7 complete lessons |
 | 2 | Objects and Data Modelling | Level 1 | Object-Oriented Python | 4 complete lessons |
-| 3 | Advanced Python and Algorithms | Level 2 | Advanced Python, Algorithms & Data Structures | 3 complete lessons |
+| 3 | Advanced Python and Algorithms | Level 2 | Advanced Python, Algorithms & Data Structures | 5 complete lessons |
 | 4 | Professional and Backend Engineering | Level 3 | Professional Software Engineering, Backend Engineering | Outline only |
 | 5 | Data and Machine Learning Engineering | Level 4 | Data Engineering, Machine Learning | Outline only |
 | 6 | AI, Deep Learning and Senior Practice | Level 5 | Deep Learning, AI Engineering, Senior Engineering Laboratory | Outline only |
@@ -61,15 +61,17 @@ Gate: design and implement a small domain model with invariants and passing test
 
 ## Level 3: Advanced Python and Algorithms (started)
 
-Assumes Level 2. The first three lessons in Book 4 are authored directly in Persian; the remaining chapters are outlines.
+Assumes Level 2. The first five lessons in Book 4 are authored directly in Persian; the final chapter is an outline.
 
 | # | Lesson | Focus | Exercises |
 | --- | --- | --- | --- |
 | 1 | Generators: Produce Data on Demand | `yield`, lazy evaluation, pipelines, `itertools`, resource cleanup | 8 |
 | 2 | Decorators: Extend Behavior Without Rewriting the Core | Higher-order functions, closures, `functools.wraps`, parameterized decorators | 8 |
 | 3 | Context Managers: Own the Resource Lifecycle | `__enter__`/`__exit__`, `contextlib`, suppression, `ExitStack` | 8 |
+| 4 | Type Hints and Protocols | Annotations, Generic, Protocol, TypedDict, narrowing, runtime validation | 8 |
+| 5 | Concurrency and Async I/O | Coroutines, gather, TaskGroup, timeout, cancellation, semaphores | 8 |
 
-Gate: build and test a small generator-based data pipeline, a decorator package, and a multi-resource context manager. In this release, three lessons are written; completing them is the first step toward the Level 3 gate, not completion of the whole level.
+Gate: build and test a generator-based data pipeline, a decorator package, a multi-resource context manager, a typed Protocol-based notification system, and a bounded async service checker. In this release, five lessons are written; completing them is the first step toward the Level 3 gate, not completion of the whole level.
 
 ## Exercise model
 
@@ -77,7 +79,7 @@ Every authored lesson contains multiple-choice, predict-output, short-answer, co
 
 ## What is not authored
 
-Level 2 has four complete lessons. Level 3 has three complete lessons and the rest of its chapters are outlines. Levels 4-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels outlined chapters as planned and unavailable levels as unavailable rather than implying content exists.
+Level 2 has four complete lessons. Level 3 has five complete lessons and the final Book 4 chapter is an outline. Levels 4-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels outlined chapters as planned and unavailable levels as unavailable rather than implying content exists.
 
 ## Next authoring priorities
 

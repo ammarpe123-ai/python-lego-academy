@@ -1,7 +1,7 @@
 import type { Book } from '../types';
 
 /**
- * نقشهٔ کامل ۱۲ کتاب. کتاب‌های ۱ تا ۳ کامل‌اند و کتاب ۴ با سه درس
+ * نقشهٔ کامل ۱۲ کتاب. کتاب‌های ۱ تا ۳ کامل‌اند و کتاب ۴ با پنج درس
  * نوشته‌شده آغاز شده است. بقیه فصل‌بندی واقعی اما بدون محتوای درس‌اند.
  * `status` صادقانه است تا رابط کاربری هرگز چیزی بیش از آنچه وجود دارد ادعا نکند.
  */
@@ -163,14 +163,14 @@ export const books: Book[] = [
         number: 3,
         title: 'تایپ و پروتکل‌ها',
         summary: 'تحلیل ایستا که هزینه‌اش را برمی‌گرداند، تایپ ساختاری و مرزهای جنریک.',
-        lessonIds: [],
+        lessonIds: ['typing-protocols'],
       },
       {
         id: 'concurrency-and-async',
         number: 4,
         title: 'همروندی و ناهمگامی',
         summary: 'رشته‌ها، فرایندها، asyncio و GIL بدون افسانه.',
-        lessonIds: [],
+        lessonIds: ['concurrency-async-io'],
       },
       {
         id: 'metaprogramming-and-performance',
