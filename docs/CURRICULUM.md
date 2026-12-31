@@ -1,6 +1,6 @@
 # Curriculum map
 
-The roadmap has twelve books across seven levels. Two books contain authored lessons in this release; together they publish fourteen complete lessons and eighty-seven graded exercises. The other ten have real chapter outlines but no lesson content yet.
+The roadmap has twelve books across seven levels. Books 1 and 2 are complete in this release; Book 3 starts with one complete Level 2 lesson. Together they publish fifteen complete lessons and ninety-two graded exercises. The other nine books have real chapter outlines but no lesson content yet; Book 3's remaining chapters are also outlined only.
 
 Status meanings:
 
@@ -11,7 +11,7 @@ Status meanings:
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | Programming Foundations | Level 0: First Steps | 4 | 7 | Authored |
 | 2 | Python Core | Level 1: Core Python | 4 | 7 | Authored |
-| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 0 | Outline |
+| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 1 | Authored (partial) |
 | 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 5 | Algorithms & Data Structures | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 6 | Professional Software Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
@@ -52,13 +52,15 @@ Every lesson has five to seven graded exercises: concept checks, a predict-outpu
 
 Every lesson has five to seven graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
 
-## Books 3-12: chapter outlines
+## Books 4-12: chapter outlines
 
 These outlines are commitments about sequence, not claims of finished lessons.
 
-### Book 3: Object-Oriented Python
+### Book 3: Object-Oriented Python (partial)
 
-1. Objects and Classes
+The first lesson, **Objects: State and Behavior**, is authored and tested. It is written directly in Persian and covers classes, instances, `self`, `__init__`, instance state, invariants, and real assertion-based exercises. The remaining chapters are outlines:
+
+1. Objects and Classes — first lesson authored
 2. Composition and Inheritance
 3. The Python Data Model
 4. Designing with Dataclasses

@@ -25,6 +25,9 @@ export function ProgressPage() {
   });
 
   const authoredBooks = books.filter((book) => book.status === 'authored');
+  const partialBooks = authoredBooks.filter((book) =>
+    book.chapters.some((chapter) => chapter.lessonIds.length === 0),
+  );
 
   function handleResetAll() {
     if (!window.confirm('همهٔ پیشرفت ذخیره‌شده در این مرورگر پاک شود؟ این کار برگشت‌پذیر نیست.'))
@@ -116,6 +119,12 @@ export function ProgressPage() {
       <section className="section section-alt">
         <div className="container">
           <h2 className="section-title">پیشرفت کتاب</h2>
+          {partialBooks.length > 0 && (
+            <p className="muted-small">
+              درصد این کتاب‌ها فقط درس‌های نوشته‌شده را می‌سنجد؛{' '}
+              {partialBooks.map((book) => book.title).join('، ')} هنوز فصل‌های بدون درس دارند.
+            </p>
+          )}
           <div className="book-progress-list">
             {authoredBooks.map((book) => {
               const bookLessons = getLessonsForBook(book.id);

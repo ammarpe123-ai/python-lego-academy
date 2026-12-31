@@ -87,9 +87,15 @@ describe('seven-level progression', () => {
     expect(getRecommendedLevel(state)?.level.id).toBe(1);
   });
 
-  it('labels unexplored later levels as unavailable when no lesson is authored', () => {
+  it('makes Level 2 available with its first lesson while keeping later levels unavailable', () => {
     const progress = getAllLevelProgress(emptyProgress());
-    for (const level of progress.filter((entry) => entry.level.id >= 2)) {
+    const level2 = progress.find((entry) => entry.level.id === 2);
+    expect(level2?.available).toBe(true);
+    expect(level2?.status).toBe('locked');
+    expect(level2?.authoredLessons).toBe(1);
+    expect(level2?.complete).toBe(false);
+
+    for (const level of progress.filter((entry) => entry.level.id >= 3)) {
       expect(level.available).toBe(false);
       expect(level.status).toBe('unavailable');
       expect(level.authoredLessons).toBe(0);
@@ -107,6 +113,7 @@ describe('seven-level progression', () => {
   it('lists level lessons in canonical curriculum order', () => {
     const level0 = getLessonsForLevel(0);
     const level1 = getLessonsForLevel(1);
+    const level2 = getLessonsForLevel(2);
     expect(level0.map((lesson) => lesson.id)).toEqual([
       'running-python-and-first-steps',
       'what-a-program-is',
@@ -117,6 +124,7 @@ describe('seven-level progression', () => {
       'reading-errors-and-debugging',
     ]);
     expect(level1).toHaveLength(7);
-    expect(level0.length + level1.length).toBe(lessons.length);
+    expect(level2.map((lesson) => lesson.id)).toEqual(['objects-state-and-behavior']);
+    expect(level0.length + level1.length + level2.length).toBe(lessons.length);
   });
 });

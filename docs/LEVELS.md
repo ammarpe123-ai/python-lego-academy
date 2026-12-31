@@ -46,17 +46,27 @@ Assumes Level 0. Extends the core language with collections, modules, files, exc
 
 Gate: master every authored Level 1 lesson by passing every exercise in all seven lessons. Reading progress is tracked separately.
 
+## Level 2: Objects and Data Modelling (started)
+
+Assumes Level 1. The first complete lesson is authored directly in Persian.
+
+| # | Lesson | Focus | Exercises |
+| --- | --- | --- | --- |
+| 1 | Objects: State and Behavior | Classes, instances, `self`, `__init__`, instance state, invariants | 5 |
+
+Gate: design and implement a small domain model with invariants and passing tests. In this release, only the first lesson is written; completing it is the first step toward the Level 2 gate, not completion of the whole level.
+
 ## Exercise model
 
 Every authored lesson contains multiple-choice, predict-output, short-answer, code, and debug exercises, plus at least one independent task. Multiple-choice questions do not use "all of the above" or trick wording. Code and debug tasks run real Python assertions. Predict-output tasks are compared with a real execution and report the first differing line.
 
 ## What is not authored
 
-Levels 2-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels these books as `Outlined` and their levels as unavailable rather than implying content exists.
+Level 2 has one complete lesson and three chapter outlines. Levels 3-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels outlined chapters as planned and unavailable levels as unavailable rather than implying content exists.
 
 ## Next authoring priorities
 
-1. Level 2: classes, dataclasses, composition, protocols, and a tested domain model.
-2. Level 1 revision: add focused practice for f-string formatting and exception chaining.
+1. Level 2: complete composition, the Python data model, dataclasses, and a tested domain-model capstone.
+2. Level 1 revision: translate the seven English lessons into Persian and add focused practice for f-string formatting and exception chaining.
 3. Level 3: iterators, generators, decorators, context managers, typing, and complexity.
 4. Cross-level capstone checkpoints with written design review.

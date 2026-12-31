@@ -28,6 +28,7 @@ export function BookPage() {
   const previousBook = bookIndex > 0 ? books[bookIndex - 1] : undefined;
   const nextBook = bookIndex >= 0 && bookIndex < books.length - 1 ? books[bookIndex + 1] : undefined;
   const persianLessons = bookLessons.filter((lesson) => lesson.contentLocale === 'fa').length;
+  const outlineChapters = book.chapters.filter((chapter) => chapter.lessonIds.length === 0).length;
 
   return (
     <div className="page">
@@ -67,7 +68,8 @@ export function BookPage() {
             <div className="book-progress-panel">
               <div>
                 <strong>
-                  {faNum(stats.masteredLessons)} از {faNum(stats.authoredLessons)} درس مسلط شده است
+                  {faNum(stats.masteredLessons)} از {faNum(stats.authoredLessons)} درس نوشته‌شده
+                  مسلط شده است
                 </strong>
                 <span>
                   {faNum(stats.exercisesPassed)} از {faNum(stats.exercisesTotal)} تمرین پاس شده است
@@ -76,6 +78,12 @@ export function BookPage() {
                   زبان محتوای {faNum(persianLessons)} درس فارسی و{' '}
                   {faNum(bookLessons.length - persianLessons)} درس انگلیسی است.
                 </span>
+                {outlineChapters > 0 && (
+                  <span className="muted-small">
+                    {faNum(outlineChapters)} فصل این کتاب هنوز درس نوشته‌شده ندارد؛ درصد تسلط فقط
+                    درس‌های موجود را می‌سنجد.
+                  </span>
+                )}
               </div>
               <ProgressBar value={stats.percent} label={`تسلط ${book.title}`} tone="green" />
             </div>

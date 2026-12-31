@@ -117,12 +117,37 @@ describe('Persian Book 1 content', () => {
     }
   });
 
-  it('ships twelve books with only the two authored books written', () => {
+  it('ships twelve books with three books containing authored lessons', () => {
     expect(books).toHaveLength(12);
     expect(books.filter((candidate) => candidate.status === 'authored').map((candidate) => candidate.id)).toEqual([
       'programming-foundations',
       'python-core',
+      'object-oriented-python',
     ]);
+  });
+});
+
+describe('Persian Level 2 first lesson', () => {
+  const lessons = getLessonsForBook('object-oriented-python');
+
+  it('authors the first Level 2 lesson directly in Persian', () => {
+    expect(lessons).toHaveLength(1);
+    const lesson = lessons[0]!;
+    expect(lesson.id).toBe('objects-state-and-behavior');
+    expect(lesson.contentLocale).toBe('fa');
+    expect(lesson.title).toMatch(PERSIAN);
+    expect(lesson.summary).toMatch(PERSIAN);
+    expect(lesson.objectives.every((objective) => PERSIAN.test(objective))).toBe(true);
+    expect(hasPersianContent(lesson.id)).toBe(false);
+  });
+
+  it('keeps every Level 2 exercise prompt and explanation Persian', () => {
+    for (const exercise of lessons[0]!.exercises) {
+      expect(exercise.title, exercise.id).toMatch(PERSIAN);
+      expect(exercise.prompt, exercise.id).toMatch(PERSIAN);
+      expect(exercise.explanation, exercise.id).toMatch(PERSIAN);
+      for (const hint of exercise.hints) expect(hint, exercise.id).toMatch(PERSIAN);
+    }
   });
 });
 

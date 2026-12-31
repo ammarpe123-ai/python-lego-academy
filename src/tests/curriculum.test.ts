@@ -66,19 +66,23 @@ describe('curriculum integrity', () => {
     expect(new Set(books.map((book) => book.levelId)).size).toBe(7);
   });
 
-  it('marks exactly two books as authored and keeps the rest honestly outlined', () => {
+  it('marks the three books with authored lessons and keeps the rest honestly outlined', () => {
     const authored = books.filter((book) => book.status === 'authored');
-    expect(authored.map((book) => book.id)).toEqual(['programming-foundations', 'python-core']);
+    expect(authored.map((book) => book.id)).toEqual([
+      'programming-foundations',
+      'python-core',
+      'object-oriented-python',
+    ]);
 
     for (const book of books.filter((candidate) => candidate.status === 'outline')) {
       expect(book.chapters.every((chapter) => chapter.lessonIds.length === 0), book.id).toBe(true);
     }
   });
 
-  it('publishes fourteen complete lessons and eighty-seven exercises', () => {
-    expect(TOTAL_AUTHORED_LESSONS).toBe(14);
-    expect(lessons).toHaveLength(14);
-    expect(TOTAL_EXERCISES).toBe(87);
+  it('publishes fifteen complete lessons and ninety-two exercises', () => {
+    expect(TOTAL_AUTHORED_LESSONS).toBe(15);
+    expect(lessons).toHaveLength(15);
+    expect(TOTAL_EXERCISES).toBe(92);
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'running-python-and-first-steps',
       'what-a-program-is',
@@ -94,6 +98,7 @@ describe('curriculum integrity', () => {
       'modules-and-the-standard-library',
       'files-and-exceptions',
       'testing-with-assert',
+      'objects-state-and-behavior',
     ]);
   });
 

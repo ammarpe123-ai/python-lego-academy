@@ -32,6 +32,7 @@ export function Curriculum() {
   const persianBookLessons = getLessonsForBook('programming-foundations').filter(
     (lesson) => lesson.contentLocale === 'fa',
   ).length;
+  const levelTwoLessons = getLessonsForBook('object-oriented-python').length;
 
   return (
     <div className="page">
@@ -41,9 +42,9 @@ export function Curriculum() {
           <h1>از اولین چاپ تا مهندسی ارشد.</h1>
           <p className="page-lede">
             مسیر از سطح ۰ برای کسی شروع می‌شود که هرگز یک خط کد ننوشته است. هر سطح پیش‌نیاز،
-            دروازهٔ تسلط و روش مرور خودش را اعلام می‌کند. برچسب‌ها صادقانه‌اند: در این نسخه فقط
-            سطح‌های ۰ و ۱ درس نوشته‌شده دارند و در مجموع {faNum(TOTAL_AUTHORED_LESSONS)} درس منتشر
-            شده است.
+            دروازهٔ تسلط و روش مرور خودش را اعلام می‌کند. برچسب‌ها صادقانه‌اند: سطح‌های ۰ و ۱
+            کامل‌اند، سطح ۲ با نخستین درس آغاز شده و در مجموع {faNum(TOTAL_AUTHORED_LESSONS)} درس
+            منتشر شده است.
           </p>
           <dl className="summary-stats summary-stats-four">
             <div>
@@ -65,7 +66,8 @@ export function Curriculum() {
           </dl>
           <p className="muted-small">
             متن فارسی کتاب ۱ کامل است ({faNum(persianBookLessons)} درس). محتوای کتاب ۲ فعلاً
-            انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن <bdi>LTR</bdi> نمایش داده می‌شود.
+            انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن <bdi>LTR</bdi> نمایش داده
+            می‌شود. نخستین درس سطح ۲ ({faNum(levelTwoLessons)} درس) فارسی و بخشی از کتاب ۳ است.
           </p>
         </div>
       </header>
