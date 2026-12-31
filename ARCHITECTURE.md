@@ -60,7 +60,7 @@ The app is a single-page application using `HashRouter`:
 
 `src/data/curriculum.ts` is the single source of truth for the roadmap, including each book’s `levelId`. `src/data/levels.ts` defines the seven levels, their prerequisites, gates, and revision guidance. `src/data/lessons/index.ts` merges authored lesson bodies with their teaching guides and extra practice, then verifies that every published lesson maps to a real book and chapter. Curriculum tests assert the reverse link as well.
 
-Status is data, not decoration. Book 3 now exposes all four authored lessons. Book 4 is `authored` but exposes only its first lesson; its empty chapters are still labelled as planned. Books 4-12 are `outline`; the UI does not invent lesson links.
+Status is data, not decoration. Book 3 now exposes all four authored lessons. Book 4 is `authored` and exposes its first three lessons across two chapters; its empty chapters are still labelled as planned. Books 5-12 are `outline`; the UI does not invent lesson links.
 
 ## Learning state machine
 
@@ -202,7 +202,7 @@ The Python content suite skips if `python3` is unavailable, so `npm test` still 
 
 ## Trade-offs and future work
 
-- **Content depth over breadth.** Three complete books plus the first Level 3 lesson (19 lessons, 124 exercises) are more useful than 12 empty books. Levels 3-6 still need substantial lesson authoring and tests.
+- **Content depth over breadth.** Three complete books plus the first three Level 3 lessons (21 lessons, 140 exercises) are more useful than 12 empty books. Levels 3-6 still need substantial lesson authoring and tests.
 - **Seven levels are a navigation contract, not a completion claim.** The level map derives availability from authored lessons, so an outlined level cannot appear complete.
 - **Runtime cost.** Pyodide is roughly 10-15 MB on first load. It is loaded lazily and only when a learner runs code. A future release could self-host the runtime for offline use, at the cost of repository size and cache management.
 - **No package installer UI.** The base runtime includes the standard library. Allowing arbitrary package installation would increase load time, failure modes, and security surface. It is deliberately out of scope.

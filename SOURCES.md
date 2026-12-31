@@ -18,6 +18,10 @@ All URLs below were checked for an HTTP 200 response on 2026-12-29. Licenses des
 | `json` module | https://docs.python.org/3/library/json.html | Python Software Foundation | PSF License | Serialisation lesson example |
 | `statistics` module | https://docs.python.org/3/library/statistics.html | Python Software Foundation | PSF License | Mean/median example |
 | `pathlib` module | https://docs.python.org/3/library/pathlib.html | Python Software Foundation | PSF License | Standard-library module example |
+| `functools` module | https://docs.python.org/3/library/functools.html | Python Software Foundation | PSF License | Decorators and `functools.wraps` |
+| `contextlib` module | https://docs.python.org/3/library/contextlib.html | Python Software Foundation | PSF License | Context managers and `ExitStack` |
+| `tempfile` module | https://docs.python.org/3/library/tempfile.html | Python Software Foundation | PSF License | Safe temporary resources |
+| `time` module | https://docs.python.org/3/library/time.html | Python Software Foundation | PSF License | `perf_counter` timing examples |
 | Reading and writing files | https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files | Python Software Foundation | PSF License | File modes, encoding, and `with` |
 | The `assert` statement | https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement | Python Software Foundation | PSF License | Testing lesson semantics |
 | `unittest` framework | https://docs.python.org/3/library/unittest.html | Python Software Foundation | PSF License | Next steps after plain assertions |

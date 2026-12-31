@@ -28,20 +28,20 @@ The local checkout and the remote branch were the same commit at the start of th
 | Books in roadmap | 12 | Defined |
 | Levels | 7 | Defined with prerequisites, gates, revision guidance |
 | Books with authored lessons | 4 | Books 1-3 complete in content; Book 4 partial |
-| Authored lessons | 19 | 7 Level 0 + 7 Level 1 + 4 Level 2 + 1 Level 3 |
-| Graded exercises | 124 | All authored lessons have five or more |
-| Independent exercises | 23 | At least one per authored lesson |
-| Outline books | 8 | Books 5-12; Book 4 has four remaining outlined chapters |
+| Authored lessons | 21 | 7 Level 0 + 7 Level 1 + 4 Level 2 + 3 Level 3 |
+| Graded exercises | 140 | All authored lessons have eight exercises |
+| Independent exercises | 25 | At least one per authored lesson |
+| Outline books | 8 | Books 5-12; Book 4 has three remaining outlined chapters |
 
-Exercise types across the 19 authored lessons:
+Exercise types across the 21 authored lessons:
 
 | Type | Count |
 | --- | ---: |
-| `multiple-choice` | 28 |
-| `predict-output` | 19 |
-| `short-answer` | 23 |
-| `code` | 35 |
-| `debug` | 19 |
+| `multiple-choice` | 30 |
+| `predict-output` | 21 |
+| `short-answer` | 29 |
+| `code` | 39 |
+| `debug` | 21 |
 
 Level distribution:
 
@@ -50,7 +50,7 @@ Level distribution:
 | 0 | 1 | 1 | 7 | 43 | Persian |
 | 1 | 1 | 1 | 7 | 44 | English |
 | 2 | 1 | 1 | 4 | 29 | Persian |
-| 3 | 2 | 1 (partial) | 1 | 8 | Persian |
+| 3 | 2 | 1 (partial) | 3 | 24 | Persian |
 | 4 | 2 | 0 | 0 | 0 | Outline |
 | 5 | 2 | 0 | 0 | 0 | Outline |
 | 6 | 3 | 0 | 0 | 0 | Outline |
@@ -105,8 +105,8 @@ Implemented page-level behavior includes curriculum filtering, book/chapter view
 
 ### High: Levels 2-6 are mostly roadmap, not curriculum
 
-- Evidence: `src/data/curriculum.ts`; all four Level 2 chapters have a lesson, and Level 3 has its first lesson. Levels 4-6 have zero authored lessons.
-- Impact: the 12-book map can look more complete than the learning experience is. The UI now labels outlines, but the continuous authored path now reaches the first Level 3 lesson, then stops.
+- Evidence: `src/data/curriculum.ts`; all four Level 2 chapters have a lesson, and Level 3 has its first three lessons. Levels 4-6 have zero authored lessons.
+- Impact: the 12-book map can look more complete than the learning experience is. The UI now labels outlines, but the continuous authored path now reaches the first three Level 3 lessons, then stops.
 - Recommended solution: complete Level 2 as one coherent unit before starting Level 3. Each lesson must include objectives, prerequisites, explanation, examples, misconceptions, walkthrough, five exercise types, independent practice, and Python-executed checks. Acceptance: four Level 2 chapters with authored lessons, a domain-model capstone, and tests.
 
 ### Medium: two content-authoring mechanisms create drift risk
@@ -226,7 +226,7 @@ Keep the current static SPA architecture:
 
 ## 7. Milestone result recorded after this audit
 
-All four Level 2 lessons and the first Level 3 lesson were added as direct Persian lessons. Current counts are 19 authored lessons and 124 exercises. Level 2 is complete in content; Level 3 has one authored lesson. The rest of this report's roadmap remains open, and no later level is claimed complete.
+All four Level 2 lessons and the first three Level 3 lessons were added as direct Persian lessons. Current counts are 21 authored lessons and 140 exercises. Level 2 is complete in content; Level 3 has three authored lessons. The rest of this report's roadmap remains open, and no later level is claimed complete.
 
 ## 8. Post-audit browser and build verification
 
@@ -234,13 +234,13 @@ These checks were run against the actual local checkout after the lesson and cop
 
 | Check | Command or method | Verified result |
 | --- | --- | --- |
-| TypeScript, unit tests, production build | `npm run check` | Typecheck passed; 13 test files and 129 tests passed; Vite build succeeded with a 511.8 kB main-content chunk warning |
+| TypeScript, unit tests, production build | `npm run check` | Typecheck passed; 14 test files and 136 tests passed; Vite build succeeded with a 576.1 kB main-content chunk warning |
 | GitHub Pages base path | `BASE_PATH=/python-lego-academy/ npm run build` | Build succeeded; emitted asset URLs begin with `/python-lego-academy/` |
-| Route smoke test | Headless Chromium against home, curriculum, lab, progress, about, the two authored books, the data-model, dataclass, and generator lessons, and an unknown route (11 routes) | Every route rendered one visible `<h1>` and the expected Persian document title; the unknown route rendered the Persian not-found page |
-| Real runtime exercise | Chromium UI, fill the generator pipeline exercise with its reference solution, then click **اجرای بررسی‌ها** | Pyodide passed the exercise and the lesson showed **پاس‌شده** and `۱ از ۸` exercises passed |
-| RTL keyboard navigation | Chromium DevTools Protocol, focus the first stage tab of the data-model lesson and dispatch `ArrowLeft` | Focus and `aria-selected` moved to the next stage (`analyze`), and exactly one panel became visible |
-| Responsive overflow | Chromium DevTools Protocol at `390 × 844` for all 11 routes, plus lessons at `1280 × 900` | No horizontal overflow (`scrollWidth` equal to viewport width on mobile); lessons had eight exercise cards and LTR code blocks |
-| Basic accessibility DOM checks | Chromium DevTools Protocol on all 11 routes | Exactly one visible `<h1>` per route; `dir="rtl"`; no visible unnamed buttons or links; no unlabeled visible inputs or textareas |
+| Route smoke test | Headless Chromium against home, curriculum, lab, progress, about, the two authored books, the data-model, dataclass, generator, decorator, and context-manager lessons, and an unknown route (13 routes) | Every route rendered one visible `<h1>` and the expected Persian document title; the unknown route rendered the Persian not-found page |
+| Real runtime exercises | Chromium UI, fill the generator pipeline, decorator `count_calls`, and context-manager `combine_files` exercises with their reference solutions, then click **اجرای بررسی‌ها** | Pyodide passed all three; each showed **پاس‌شده**, and the generator lesson showed `۱ از ۸` exercises passed |
+| RTL keyboard navigation | Chromium DevTools Protocol, focus the first stage tab of the data-model and decorator lessons and dispatch `ArrowLeft` | Focus and `aria-selected` moved to the next stage (`analyze`), and exactly one panel became visible |
+| Responsive overflow | Chromium DevTools Protocol at `390 × 844` for all 13 routes, plus lessons at `1280 × 900` | No horizontal overflow (`scrollWidth` equal to viewport width on mobile); lessons had eight exercise cards and LTR code blocks |
+| Basic accessibility DOM checks | Chromium DevTools Protocol on all 13 routes | Exactly one visible `<h1>` per route; `dir="rtl"`; no visible unnamed buttons or links; no unlabeled visible inputs or textareas |
 
 ### Content correction made during this pass
 

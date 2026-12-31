@@ -1,6 +1,8 @@
 import type { Lesson } from '../../types';
 import { compositionVsInheritanceLesson } from './composition';
+import { contextManagersLesson } from './contextManagers';
 import { designingWithDataclassesLesson } from './dataclasses';
+import { decoratorsLesson } from './decorators';
 import { iteratorsAndGeneratorsLesson } from './generators';
 import { filesAndExceptionsLesson } from './filesAndExceptions';
 import { firstFunctionsLesson } from './firstFunctions';
@@ -21,4 +23,6 @@ export const newLessons: Lesson[] = [
   pythonDataModelLesson,
   designingWithDataclassesLesson,
   iteratorsAndGeneratorsLesson,
+  decoratorsLesson,
+  contextManagersLesson,
 ];

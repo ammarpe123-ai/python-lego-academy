@@ -80,10 +80,10 @@ describe('curriculum integrity', () => {
     }
   });
 
-  it('publishes nineteen complete lessons and one hundred twenty-four exercises', () => {
-    expect(TOTAL_AUTHORED_LESSONS).toBe(19);
-    expect(lessons).toHaveLength(19);
-    expect(TOTAL_EXERCISES).toBe(124);
+  it('publishes twenty-one complete lessons and one hundred forty exercises', () => {
+    expect(TOTAL_AUTHORED_LESSONS).toBe(21);
+    expect(lessons).toHaveLength(21);
+    expect(TOTAL_EXERCISES).toBe(140);
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'running-python-and-first-steps',
       'what-a-program-is',
@@ -104,6 +104,8 @@ describe('curriculum integrity', () => {
       'python-data-model',
       'designing-with-dataclasses',
       'iterators-and-generators',
+      'decorators',
+      'context-managers',
     ]);
   });
 

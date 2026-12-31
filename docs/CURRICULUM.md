@@ -1,6 +1,8 @@
 # Curriculum map
 
-The roadmap has twelve books across seven levels. Books 1-3 are complete in content in this release; Book 4 starts with one complete Level 3 lesson. Together they publish nineteen complete lessons and one hundred twenty-four graded exercises. The other eight books have real chapter outlines but no lesson content yet; Book 4's remaining chapters are also outlined only.
+> The long-term planning reference is [`CURRICULUM_MASTER_ROADMAP.md`](CURRICULUM_MASTER_ROADMAP.md). A title in that roadmap is not an authored lesson and does not imply integration into the site; authored counts below come only from lessons actually wired into the curriculum.
+
+The roadmap has twelve books across seven levels. Books 1-3 are complete in content in this release; Book 4 starts with three complete Level 3 lessons. Together they publish twenty-one complete lessons and one hundred forty graded exercises. The other eight books have real chapter outlines but no lesson content yet; Book 4's remaining chapters are also outlined only.
 
 Status meanings:
 
@@ -12,7 +14,7 @@ Status meanings:
 | 1 | Programming Foundations | Level 0: First Steps | 4 | 7 | Authored |
 | 2 | Python Core | Level 1: Core Python | 4 | 7 | Authored |
 | 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 4 | Authored |
-| 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 1 | Authored (partial) |
+| 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 3 | Authored (partial) |
 | 5 | Algorithms & Data Structures | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 6 | Professional Software Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
 | 7 | Backend Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
@@ -35,7 +37,7 @@ Status meanings:
 | 3. Reusable Steps | First Functions: Name a Job |
 | 4. Trustworthy Programs | Reading Errors and Debugging |
 
-Every lesson has five to seven graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
+Every lesson has eight graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
 
 ## Book 2: Python Core
 
@@ -50,13 +52,13 @@ Every lesson has five to seven graded exercises: concept checks, a predict-outpu
 | 3. Files and Failures | Files and Exceptions |
 | 4. Testing Your Work | Testing Your Work with assert |
 
-Every lesson has five to seven graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
+Every lesson has eight graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
 
 ## Books 4-12: chapter outlines
 
 These outlines are commitments about sequence, not claims of finished lessons.
 
-### Book 3: Object-Oriented Python (partial)
+### Book 3: Object-Oriented Python (complete in content)
 
 All four Level 2 lessons are authored and tested. They are written directly in Persian and cover classes, instances, `self`, `__init__`, instance state, invariants, composition, delegation, dependency injection, inheritance, `super()`, the Python data model, dunder methods, iteration, equality and hashing, dataclasses, validation, frozen value objects, and real assertion-based exercises:
 
@@ -67,10 +69,10 @@ All four Level 2 lessons are authored and tested. They are written directly in P
 
 ### Book 4: Advanced Python (partial)
 
-The first lesson, **Generators: Produce Data on Demand**, is authored and tested in Persian. It covers `yield`, lazy evaluation, generator pipelines, `itertools`, and resource cleanup. The remaining chapters are outlines:
+The first three lessons are authored and tested in Persian. **Generators** covers `yield`, lazy evaluation, pipelines, `itertools`, and resource cleanup. **Decorators** covers higher-order functions, closures, `functools.wraps`, parameterized decorators, and design limits. **Context Managers** covers `__enter__`/`__exit__`, `contextlib`, exception suppression, and `ExitStack`. The remaining chapters are outlines:
 
-1. Iterators and Generators — first lesson authored
-2. Decorators and Context Managers
+1. Iterators and Generators — authored
+2. Decorators and Context Managers — both lessons authored
 3. Typing and Protocols
 4. Concurrency and Async I/O
 5. Metaprogramming and Performance
