@@ -1,6 +1,6 @@
 # Curriculum map
 
-The roadmap has twelve books across seven levels. Books 1 and 2 are complete in this release; Book 3 starts with one complete Level 2 lesson. Together they publish fifteen complete lessons and ninety-two graded exercises. The other nine books have real chapter outlines but no lesson content yet; Book 3's remaining chapters are also outlined only.
+The roadmap has twelve books across seven levels. Books 1 and 2 are complete in this release; Book 3 starts with two complete Level 2 lessons. Together they publish sixteen complete lessons and one hundred graded exercises. The other nine books have real chapter outlines but no lesson content yet; Book 3's remaining chapters are also outlined only.
 
 Status meanings:
 
@@ -11,7 +11,7 @@ Status meanings:
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | Programming Foundations | Level 0: First Steps | 4 | 7 | Authored |
 | 2 | Python Core | Level 1: Core Python | 4 | 7 | Authored |
-| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 1 | Authored (partial) |
+| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 2 | Authored (partial) |
 | 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 5 | Algorithms & Data Structures | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 6 | Professional Software Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
@@ -58,10 +58,10 @@ These outlines are commitments about sequence, not claims of finished lessons.
 
 ### Book 3: Object-Oriented Python (partial)
 
-The first lesson, **Objects: State and Behavior**, is authored and tested. It is written directly in Persian and covers classes, instances, `self`, `__init__`, instance state, invariants, and real assertion-based exercises. The remaining chapters are outlines:
+The first two lessons, **Objects: State and Behavior** and **Composition and Inheritance**, are authored and tested. They are written directly in Persian and cover classes, instances, `self`, `__init__`, instance state, invariants, composition, delegation, dependency injection, inheritance, `super()`, and real assertion-based exercises. The remaining chapters are outlines:
 
 1. Objects and Classes — first lesson authored
-2. Composition and Inheritance
+2. Composition and Inheritance — second lesson authored
 3. The Python Data Model
 4. Designing with Dataclasses
 

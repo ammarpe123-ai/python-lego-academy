@@ -100,7 +100,7 @@ export const books: Book[] = [
     status: 'authored',
     summary:
       'شیء به‌عنوان بستهٔ وضعیت و رفتار، مدل دادهٔ پایتون، ترکیب، پروتکل‌ها و طراحی عمل‌گرایانهٔ کلاس.',
-    skills: ['کلاس‌ها', 'ترکیب', 'مدل داده', 'پروتکل‌ها', 'دیتاکلاس‌ها'],
+    skills: ['کلاس‌ها', 'ترکیب', 'ارث‌بری', 'مدل داده', 'پروتکل‌ها', 'دیتاکلاس‌ها'],
     chapters: [
       {
         id: 'objects-and-classes',
@@ -114,7 +114,7 @@ export const books: Book[] = [
         number: 2,
         title: 'ترکیب و ارث‌بری',
         summary: 'چه وقت واگذار کنی، چه وقت زیرنوع بسازی و چه وقت ارث‌بری ابزار اشتباه است.',
-        lessonIds: [],
+        lessonIds: ['composition-vs-inheritance'],
       },
       {
         id: 'python-data-model',

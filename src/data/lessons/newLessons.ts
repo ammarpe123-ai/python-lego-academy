@@ -1,4 +1,5 @@
 import type { Lesson } from '../../types';
+import { compositionVsInheritanceLesson } from './composition';
 import { filesAndExceptionsLesson } from './filesAndExceptions';
 import { firstFunctionsLesson } from './firstFunctions';
 import { objectsStateAndBehaviorLesson } from './objectOriented';
@@ -13,4 +14,5 @@ export const newLessons: Lesson[] = [
   filesAndExceptionsLesson,
   testingWithAssertLesson,
   objectsStateAndBehaviorLesson,
+  compositionVsInheritanceLesson,
 ];

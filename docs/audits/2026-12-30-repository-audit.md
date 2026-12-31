@@ -28,20 +28,20 @@ The local checkout and the remote branch were the same commit at the start of th
 | Books in roadmap | 12 | Defined |
 | Levels | 7 | Defined with prerequisites, gates, revision guidance |
 | Books with authored lessons | 3 | Books 1 and 2 complete; Book 3 partial |
-| Authored lessons | 15 | 7 Level 0 + 7 Level 1 + 1 Level 2 |
-| Graded exercises | 92 | All authored lessons have five or more |
-| Independent exercises | 15 | At least one per authored lesson |
-| Outline books | 9 | Books 4-12; Book 3 has three remaining outlined chapters |
+| Authored lessons | 16 | 7 Level 0 + 7 Level 1 + 2 Level 2 |
+| Graded exercises | 100 | All authored lessons have five or more |
+| Independent exercises | 17 | At least one per authored lesson |
+| Outline books | 9 | Books 4-12; Book 3 has two remaining outlined chapters |
 
-Exercise types across the 15 authored lessons:
+Exercise types across the 16 authored lessons:
 
 | Type | Count |
 | --- | ---: |
-| `multiple-choice` | 20 |
-| `predict-output` | 15 |
-| `short-answer` | 15 |
-| `code` | 27 |
-| `debug` | 15 |
+| `multiple-choice` | 22 |
+| `predict-output` | 16 |
+| `short-answer` | 17 |
+| `code` | 29 |
+| `debug` | 16 |
 
 Level distribution:
 
@@ -49,7 +49,7 @@ Level distribution:
 | ---: | ---: | ---: | ---: | ---: | --- |
 | 0 | 1 | 1 | 7 | 43 | Persian |
 | 1 | 1 | 1 | 7 | 44 | English |
-| 2 | 1 | 1 (partial) | 1 | 5 | Persian |
+| 2 | 1 | 1 (partial) | 2 | 13 | Persian |
 | 3 | 2 | 0 | 0 | 0 | Outline |
 | 4 | 2 | 0 | 0 | 0 | Outline |
 | 5 | 2 | 0 | 0 | 0 | Outline |
@@ -105,13 +105,13 @@ Implemented page-level behavior includes curriculum filtering, book/chapter view
 
 ### High: Levels 2-6 are mostly roadmap, not curriculum
 
-- Evidence: `src/data/curriculum.ts`; only one of four Level 2 chapters has a lesson. Levels 3-6 have zero authored lessons.
-- Impact: the 12-book map can look more complete than the learning experience is. The UI now labels outlines, but there is no continuous path beyond the first Level 2 lesson.
+- Evidence: `src/data/curriculum.ts`; two of four Level 2 chapters have a lesson. Levels 3-6 have zero authored lessons.
+- Impact: the 12-book map can look more complete than the learning experience is. The UI now labels outlines, but there is no continuous path beyond the first two Level 2 lessons.
 - Recommended solution: complete Level 2 as one coherent unit before starting Level 3. Each lesson must include objectives, prerequisites, explanation, examples, misconceptions, walkthrough, five exercise types, independent practice, and Python-executed checks. Acceptance: four Level 2 chapters with authored lessons, a domain-model capstone, and tests.
 
 ### Medium: two content-authoring mechanisms create drift risk
 
-- Evidence: Level 0 uses English source lessons plus Persian overlay in `src/data/lessons/fa/apply.ts`; the new Level 2 lesson is authored directly in Persian in `src/data/lessons/objectOriented.ts`.
+- Evidence: Level 0 uses English source lessons plus Persian overlay in `src/data/lessons/fa/apply.ts`; the Level 2 lessons are authored directly in Persian in `src/data/lessons/objectOriented.ts` and `src/data/lessons/composition.ts`.
 - Impact: future authors must know which mechanism applies; a changed English source can invalidate a Persian overlay, and block counts must match exactly.
 - Recommended solution: keep the overlay for existing Level 0 content, but make direct Persian authoring the default for all new content. Add a documented content-locale policy and tests that assert each new lesson's language directly. A later migration can remove the overlay if the duplication cost becomes material.
 
@@ -226,7 +226,7 @@ Keep the current static SPA architecture:
 
 ## 7. Milestone result recorded after this audit
 
-The first Level 2 lesson was added as a direct Persian lesson and integrated into Book 3. Current counts after the change are 15 authored lessons and 92 exercises. The rest of this report's roadmap remains open; Level 2 is not complete and no later level is claimed.
+The first two Level 2 lessons were added as direct Persian lessons and integrated into Book 3. Current counts after the change are 16 authored lessons and 100 exercises. The rest of this report's roadmap remains open; Level 2 is not complete and no later level is claimed.
 
 ## 8. Post-audit browser and build verification
 

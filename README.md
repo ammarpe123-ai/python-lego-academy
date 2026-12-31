@@ -13,14 +13,14 @@ This release is an honest initial slice, not a claim that twelve books are finis
 | Area | State |
 | --- | --- |
 | 12-book roadmap | Complete map with chapters and skills |
-| Books with authored lessons | Books 1 and 2 complete; Book 3 starts with one complete lesson |
-| Authored lessons | 15 complete lessons across Levels 0, 1, and the first Level 2 lesson |
-| Graded exercises | 92 exercises with hints, solutions, and explanations |
+| Books with authored lessons | Books 1 and 2 complete; Book 3 starts with two complete lessons |
+| Authored lessons | 16 complete lessons across Levels 0, 1, and the first two Level 2 lessons |
+| Graded exercises | 100 exercises with hints, solutions, and explanations |
 | Browser Python runtime | Pyodide in a Web Worker, pinned to v0.27.7 |
 | Progress | Local-only, per-browser progress with reading/mastery separation |
 | Seven-level map | Levels 0-6 with prerequisites, mastery gates, and revision guidance |
 | Books 4-12 | Chapter outlines only; lessons are clearly marked as planned |
-| Book 3 | First lesson authored; remaining chapters are clearly marked as planned |
+| Book 3 | First two lessons authored; remaining chapters are clearly marked as planned |
 
 Every authored lesson includes objectives, prerequisites, the four-stage learning loop, an analogy, defined key terms, a line-by-line walkthrough, worked examples, common mistakes, a recap, next steps, official references, graded exercises, and beginner/intermediate/advanced perspectives.
 
@@ -136,6 +136,7 @@ The runtime is **not** a security sandbox. WebAssembly isolates Python from the 
 - `src/tests/curriculum.test.ts` checks the 12-book map, seven-level assignments, lesson/chapter links, required teaching fields, exercise structure, official references, prerequisite order, and beginner-content policy.
 - `src/tests/levels.test.ts` checks level availability, prerequisite locking, mastery gates, recommendations, and honest `unavailable` states.
 - `src/tests/assessment.test.ts` checks per-exercise scoring, the 100% mastery gate, type coverage, independent practice, and revision advice.
+- `src/tests/composition.test.ts` checks the Level 2 composition lesson's registration, eight exercises, source tables, references, concept/output grading, hidden inventory edge cases, and RTL/LTR rendering.
 - `src/tests/runtime.test.ts` checks load-once behaviour, queued runs, timeouts, cancellation, initialisation errors, disposal, and traceback cleanup.
 - `src/tests/analytics.test.ts` checks book/skill statistics and that achievements cannot be earned by opening lessons.
 - `src/tests/storage.test.ts` checks safe fallback behaviour and corrupt progress recovery.

@@ -87,12 +87,12 @@ describe('seven-level progression', () => {
     expect(getRecommendedLevel(state)?.level.id).toBe(1);
   });
 
-  it('makes Level 2 available with its first lesson while keeping later levels unavailable', () => {
+  it('makes Level 2 available with its first two lessons while keeping later levels unavailable', () => {
     const progress = getAllLevelProgress(emptyProgress());
     const level2 = progress.find((entry) => entry.level.id === 2);
     expect(level2?.available).toBe(true);
     expect(level2?.status).toBe('locked');
-    expect(level2?.authoredLessons).toBe(1);
+    expect(level2?.authoredLessons).toBe(2);
     expect(level2?.complete).toBe(false);
 
     for (const level of progress.filter((entry) => entry.level.id >= 3)) {
@@ -124,7 +124,10 @@ describe('seven-level progression', () => {
       'reading-errors-and-debugging',
     ]);
     expect(level1).toHaveLength(7);
-    expect(level2.map((lesson) => lesson.id)).toEqual(['objects-state-and-behavior']);
+    expect(level2.map((lesson) => lesson.id)).toEqual([
+      'objects-state-and-behavior',
+      'composition-vs-inheritance',
+    ]);
     expect(level0.length + level1.length + level2.length).toBe(lessons.length);
   });
 });

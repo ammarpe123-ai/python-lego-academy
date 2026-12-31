@@ -127,26 +127,33 @@ describe('Persian Book 1 content', () => {
   });
 });
 
-describe('Persian Level 2 first lesson', () => {
+describe('Persian Level 2 authored lessons', () => {
   const lessons = getLessonsForBook('object-oriented-python');
 
-  it('authors the first Level 2 lesson directly in Persian', () => {
-    expect(lessons).toHaveLength(1);
-    const lesson = lessons[0]!;
-    expect(lesson.id).toBe('objects-state-and-behavior');
-    expect(lesson.contentLocale).toBe('fa');
-    expect(lesson.title).toMatch(PERSIAN);
-    expect(lesson.summary).toMatch(PERSIAN);
-    expect(lesson.objectives.every((objective) => PERSIAN.test(objective))).toBe(true);
-    expect(hasPersianContent(lesson.id)).toBe(false);
+  it('authors the first two Level 2 lessons directly in Persian', () => {
+    expect(lessons.map((lesson) => lesson.id)).toEqual([
+      'objects-state-and-behavior',
+      'composition-vs-inheritance',
+    ]);
+    for (const lesson of lessons) {
+      expect(lesson.contentLocale, lesson.id).toBe('fa');
+      expect(lesson.title, lesson.id).toMatch(PERSIAN);
+      expect(lesson.summary, lesson.id).toMatch(PERSIAN);
+      expect(lesson.objectives.every((objective) => PERSIAN.test(objective)), lesson.id).toBe(true);
+      expect(hasPersianContent(lesson.id), lesson.id).toBe(false);
+    }
   });
 
   it('keeps every Level 2 exercise prompt and explanation Persian', () => {
-    for (const exercise of lessons[0]!.exercises) {
-      expect(exercise.title, exercise.id).toMatch(PERSIAN);
-      expect(exercise.prompt, exercise.id).toMatch(PERSIAN);
-      expect(exercise.explanation, exercise.id).toMatch(PERSIAN);
-      for (const hint of exercise.hints) expect(hint, exercise.id).toMatch(PERSIAN);
+    for (const lesson of lessons) {
+      for (const exercise of lesson.exercises) {
+        expect(exercise.title, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        expect(exercise.prompt, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        expect(exercise.explanation, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        for (const hint of exercise.hints) {
+          expect(hint, `${lesson.id}/${exercise.id}`).toMatch(PERSIAN);
+        }
+      }
     }
   });
 });

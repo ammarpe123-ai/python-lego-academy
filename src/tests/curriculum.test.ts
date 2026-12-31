@@ -79,10 +79,10 @@ describe('curriculum integrity', () => {
     }
   });
 
-  it('publishes fifteen complete lessons and ninety-two exercises', () => {
-    expect(TOTAL_AUTHORED_LESSONS).toBe(15);
-    expect(lessons).toHaveLength(15);
-    expect(TOTAL_EXERCISES).toBe(92);
+  it('publishes sixteen complete lessons and one hundred exercises', () => {
+    expect(TOTAL_AUTHORED_LESSONS).toBe(16);
+    expect(lessons).toHaveLength(16);
+    expect(TOTAL_EXERCISES).toBe(100);
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'running-python-and-first-steps',
       'what-a-program-is',
@@ -99,6 +99,7 @@ describe('curriculum integrity', () => {
       'files-and-exceptions',
       'testing-with-assert',
       'objects-state-and-behavior',
+      'composition-vs-inheritance',
     ]);
   });
 
