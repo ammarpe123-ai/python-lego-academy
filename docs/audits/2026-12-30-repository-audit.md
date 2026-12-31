@@ -1,6 +1,6 @@
 # Repository audit, architecture decision, and Level 2 milestone
 
-Date: 2026-12-31 · Branch: `feature/level0-curriculum-runtime-repair` · Audited commit: `1cfb9001afde576589fff6693f2a044c74ac62ec`
+Date: 2026-12-30 · Branch: `feature/level0-curriculum-runtime-repair` · Audited commit: `1cfb9001afde576589fff6693f2a044c74ac62ec`
 
 This report is based on the actual checkout at the pushed commit, the GitHub branch and pull-request state, and commands run in this environment. It is not based on README claims alone.
 
