@@ -4,7 +4,7 @@ This document exists so the product does not overstate what it is. It is part of
 
 ## Curriculum coverage
 
-- **Two books are complete and two Level 2 lessons are authored; this is not a complete textbook set.** Books 1 and 2 contain fourteen complete lessons; Book 3 contains two complete Level 2 lessons. Together they publish sixteen lessons and one hundred graded exercises. Level 0 contains the absolute-beginner path; Level 1 contains core Python; Level 2 has begun with objects, composition, and inheritance. Levels 3-6 remain chapter outlines with stated mastery gates, and Books 4-12 are chapter outlines only.
+- **Three books are complete in content and one Level 3 lesson is authored; this is not a complete textbook set.** Books 1-3 contain eighteen complete lessons; Book 4 contains one complete Level 3 lesson. Together they publish nineteen lessons and one hundred twenty-four graded exercises. Level 0 contains the absolute-beginner path; Level 1 contains core Python; Level 2 is complete in content with objects, composition, inheritance, the data model, and dataclasses; Level 3 has begun with generators. The rest of Level 3 and Levels 4-6 remain chapter outlines with stated mastery gates, and Books 5-12 are chapter outlines only.
 - **No certificate, accreditation, or credential** is offered. Progress is local and informal.
 - **Lesson depth varies by topic.** Each lesson includes the required teaching structure, but a twenty-five-minute lesson cannot replace a textbook or supervised practice.
 - **The curriculum is a sequence, not a guarantee of job readiness.** Later books need substantial authoring and review.
@@ -28,7 +28,7 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 - **Client-side execution is not a security sandbox.** WebAssembly isolates Python from the host operating system, but learner code runs in the browser under the page origin. It can use whatever browser and JavaScript interfaces Pyodide exposes.
 - **Do not run untrusted code.** The lab is for learning, not for safely executing code from strangers.
 - **There is no server execution.** No code is uploaded. This reduces server-side risk but does not make arbitrary code safe in the browser.
-- **Hidden exercise tests are shipped to the client.** A determined learner can inspect the bundle and find them. This is a learning tool, not an exam proctoring system.
+- **Hidden exercise tests are shipped to the client.** A determined learner can inspect the bundle and find them. Visible acceptance tests are shown in lesson prose; evaluator assertions, including edge cases, are kept out of the rendered UI but are not secret from a determined learner. Mastery is therefore client-side evidence, not a proctored exam. A trusted evaluator would require server-side grading, which this static app does not have.
 - **No authentication or authorisation.** There are no accounts, roles, or protected resources.
 - **No analytics or tracking.** Progress stays in `localStorage`.
 
@@ -70,7 +70,7 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 
 ## Known product gaps
 
-- Only sixteen lessons exist: seven in Level 0, seven in Level 1, and two in Level 2. Levels 2-6 need substantially more authored lessons, exercises, and tests.
+- Only nineteen lessons exist: seven in Level 0, seven in Level 1, four in Level 2, and one in Level 3. Levels 3-6 need substantially more authored lessons, exercises, and tests.
 - No search, bookmarks, notes, or spaced repetition.
 - No export/import of progress.
 - No lesson-level discussion, hints analytics, or teacher dashboard.

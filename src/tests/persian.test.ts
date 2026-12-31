@@ -117,12 +117,13 @@ describe('Persian Book 1 content', () => {
     }
   });
 
-  it('ships twelve books with three books containing authored lessons', () => {
+  it('ships twelve books with four books containing authored lessons', () => {
     expect(books).toHaveLength(12);
     expect(books.filter((candidate) => candidate.status === 'authored').map((candidate) => candidate.id)).toEqual([
       'programming-foundations',
       'python-core',
       'object-oriented-python',
+      'advanced-python',
     ]);
   });
 });
@@ -130,10 +131,12 @@ describe('Persian Book 1 content', () => {
 describe('Persian Level 2 authored lessons', () => {
   const lessons = getLessonsForBook('object-oriented-python');
 
-  it('authors the first two Level 2 lessons directly in Persian', () => {
+  it('authors all four Level 2 lessons directly in Persian', () => {
     expect(lessons.map((lesson) => lesson.id)).toEqual([
       'objects-state-and-behavior',
       'composition-vs-inheritance',
+      'python-data-model',
+      'designing-with-dataclasses',
     ]);
     for (const lesson of lessons) {
       expect(lesson.contentLocale, lesson.id).toBe('fa');

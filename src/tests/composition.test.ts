@@ -65,6 +65,8 @@ describe('composition-vs-inheritance lesson', () => {
     expect(getLessonsForBook('object-oriented-python').map((item) => item.id)).toEqual([
       'objects-state-and-behavior',
       'composition-vs-inheritance',
+      'python-data-model',
+      'designing-with-dataclasses',
     ]);
     expect(getLessonsForChapter('composition-and-inheritance').map((item) => item.id)).toEqual([
       'composition-vs-inheritance',

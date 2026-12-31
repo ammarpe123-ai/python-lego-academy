@@ -87,15 +87,21 @@ describe('seven-level progression', () => {
     expect(getRecommendedLevel(state)?.level.id).toBe(1);
   });
 
-  it('makes Level 2 available with its first two lessons while keeping later levels unavailable', () => {
+  it('makes Level 2 and Level 3 content discoverable while keeping their gates honest', () => {
     const progress = getAllLevelProgress(emptyProgress());
     const level2 = progress.find((entry) => entry.level.id === 2);
     expect(level2?.available).toBe(true);
     expect(level2?.status).toBe('locked');
-    expect(level2?.authoredLessons).toBe(2);
+    expect(level2?.authoredLessons).toBe(4);
     expect(level2?.complete).toBe(false);
 
-    for (const level of progress.filter((entry) => entry.level.id >= 3)) {
+    const level3 = progress.find((entry) => entry.level.id === 3);
+    expect(level3?.available).toBe(true);
+    expect(level3?.status).toBe('locked');
+    expect(level3?.authoredLessons).toBe(1);
+    expect(level3?.complete).toBe(false);
+
+    for (const level of progress.filter((entry) => entry.level.id >= 4)) {
       expect(level.available).toBe(false);
       expect(level.status).toBe('unavailable');
       expect(level.authoredLessons).toBe(0);
@@ -127,7 +133,11 @@ describe('seven-level progression', () => {
     expect(level2.map((lesson) => lesson.id)).toEqual([
       'objects-state-and-behavior',
       'composition-vs-inheritance',
+      'python-data-model',
+      'designing-with-dataclasses',
     ]);
-    expect(level0.length + level1.length + level2.length).toBe(lessons.length);
+    expect(level0.length + level1.length + level2.length + getLessonsForLevel(3).length).toBe(
+      lessons.length,
+    );
   });
 });

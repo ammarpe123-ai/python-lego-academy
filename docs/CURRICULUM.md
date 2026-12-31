@@ -1,6 +1,6 @@
 # Curriculum map
 
-The roadmap has twelve books across seven levels. Books 1 and 2 are complete in this release; Book 3 starts with two complete Level 2 lessons. Together they publish sixteen complete lessons and one hundred graded exercises. The other nine books have real chapter outlines but no lesson content yet; Book 3's remaining chapters are also outlined only.
+The roadmap has twelve books across seven levels. Books 1-3 are complete in content in this release; Book 4 starts with one complete Level 3 lesson. Together they publish nineteen complete lessons and one hundred twenty-four graded exercises. The other eight books have real chapter outlines but no lesson content yet; Book 4's remaining chapters are also outlined only.
 
 Status meanings:
 
@@ -11,8 +11,8 @@ Status meanings:
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | Programming Foundations | Level 0: First Steps | 4 | 7 | Authored |
 | 2 | Python Core | Level 1: Core Python | 4 | 7 | Authored |
-| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 2 | Authored (partial) |
-| 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
+| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 4 | Authored |
+| 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 1 | Authored (partial) |
 | 5 | Algorithms & Data Structures | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
 | 6 | Professional Software Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
 | 7 | Backend Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
@@ -58,16 +58,18 @@ These outlines are commitments about sequence, not claims of finished lessons.
 
 ### Book 3: Object-Oriented Python (partial)
 
-The first two lessons, **Objects: State and Behavior** and **Composition and Inheritance**, are authored and tested. They are written directly in Persian and cover classes, instances, `self`, `__init__`, instance state, invariants, composition, delegation, dependency injection, inheritance, `super()`, and real assertion-based exercises. The remaining chapters are outlines:
+All four Level 2 lessons are authored and tested. They are written directly in Persian and cover classes, instances, `self`, `__init__`, instance state, invariants, composition, delegation, dependency injection, inheritance, `super()`, the Python data model, dunder methods, iteration, equality and hashing, dataclasses, validation, frozen value objects, and real assertion-based exercises:
 
-1. Objects and Classes — first lesson authored
-2. Composition and Inheritance — second lesson authored
-3. The Python Data Model
-4. Designing with Dataclasses
+1. Objects and Classes — authored
+2. Composition and Inheritance — authored
+3. The Python Data Model — authored
+4. Designing with Dataclasses — authored
 
-### Book 4: Advanced Python
+### Book 4: Advanced Python (partial)
 
-1. Iterators and Generators
+The first lesson, **Generators: Produce Data on Demand**, is authored and tested in Persian. It covers `yield`, lazy evaluation, generator pipelines, `itertools`, and resource cleanup. The remaining chapters are outlines:
+
+1. Iterators and Generators — first lesson authored
 2. Decorators and Context Managers
 3. Typing and Protocols
 4. Concurrency and Async I/O

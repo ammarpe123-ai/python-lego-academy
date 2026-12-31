@@ -33,6 +33,7 @@ export function Curriculum() {
     (lesson) => lesson.contentLocale === 'fa',
   ).length;
   const levelTwoLessons = getLessonsForBook('object-oriented-python').length;
+  const levelThreeLessons = getLessonsForBook('advanced-python').length;
 
   return (
     <div className="page">
@@ -43,7 +44,7 @@ export function Curriculum() {
           <p className="page-lede">
             مسیر از سطح ۰ برای کسی شروع می‌شود که هرگز یک خط کد ننوشته است. هر سطح پیش‌نیاز،
             دروازهٔ تسلط و روش مرور خودش را اعلام می‌کند. برچسب‌ها صادقانه‌اند: سطح‌های ۰ و ۱
-            کامل‌اند، سطح ۲ با دو درس نخست آغاز شده و در مجموع {faNum(TOTAL_AUTHORED_LESSONS)} درس
+            کامل‌اند، سطح ۲ کامل شده و سطح ۳ با نخستین درس آغاز شده است؛ در مجموع {faNum(TOTAL_AUTHORED_LESSONS)} درس
             منتشر شده است.
           </p>
           <dl className="summary-stats summary-stats-four">
@@ -67,7 +68,7 @@ export function Curriculum() {
           <p className="muted-small">
             متن فارسی کتاب ۱ کامل است ({faNum(persianBookLessons)} درس). محتوای کتاب ۲ فعلاً
             انگلیسی است و در صفحهٔ درس با برچسب «انگلیسی» و جهت خواندن <bdi>LTR</bdi> نمایش داده
-            می‌شود. دو درس نخست سطح ۲ ({faNum(levelTwoLessons)} درس) فارسی و بخشی از کتاب ۳ هستند.
+            می‌شود. چهار درس سطح ۲ ({faNum(levelTwoLessons)} درس) فارسی و کتاب ۳ را کامل می‌کنند؛ نخستین درس سطح ۳ ({faNum(levelThreeLessons)} درس) نیز فارسی است.
           </p>
         </div>
       </header>

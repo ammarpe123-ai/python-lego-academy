@@ -1,8 +1,11 @@
 import type { Lesson } from '../../types';
 import { compositionVsInheritanceLesson } from './composition';
+import { designingWithDataclassesLesson } from './dataclasses';
+import { iteratorsAndGeneratorsLesson } from './generators';
 import { filesAndExceptionsLesson } from './filesAndExceptions';
 import { firstFunctionsLesson } from './firstFunctions';
 import { objectsStateAndBehaviorLesson } from './objectOriented';
+import { pythonDataModelLesson } from './pythonDataModel';
 import { runningPythonLesson } from './runningPython';
 import { stringsInDepthLesson } from './stringsInDepth';
 import { testingWithAssertLesson } from './testingWithAssert';
@@ -15,4 +18,7 @@ export const newLessons: Lesson[] = [
   testingWithAssertLesson,
   objectsStateAndBehaviorLesson,
   compositionVsInheritanceLesson,
+  pythonDataModelLesson,
+  designingWithDataclassesLesson,
+  iteratorsAndGeneratorsLesson,
 ];

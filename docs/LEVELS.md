@@ -6,8 +6,8 @@ The curriculum is a sequence, not a pile of books. Each level states what it ass
 | --- | --- | --- | --- | --- |
 | 0 | First Steps | None | Programming Foundations | 7 complete lessons |
 | 1 | Core Python | Level 0 | Python Core | 7 complete lessons |
-| 2 | Objects and Data Modelling | Level 1 | Object-Oriented Python | 2 complete lessons |
-| 3 | Advanced Python and Algorithms | Level 2 | Advanced Python, Algorithms & Data Structures | Outline only |
+| 2 | Objects and Data Modelling | Level 1 | Object-Oriented Python | 4 complete lessons |
+| 3 | Advanced Python and Algorithms | Level 2 | Advanced Python, Algorithms & Data Structures | 1 complete lesson |
 | 4 | Professional and Backend Engineering | Level 3 | Professional Software Engineering, Backend Engineering | Outline only |
 | 5 | Data and Machine Learning Engineering | Level 4 | Data Engineering, Machine Learning | Outline only |
 | 6 | AI, Deep Learning and Senior Practice | Level 5 | Deep Learning, AI Engineering, Senior Engineering Laboratory | Outline only |
@@ -46,16 +46,28 @@ Assumes Level 0. Extends the core language with collections, modules, files, exc
 
 Gate: master every authored Level 1 lesson by passing every exercise in all seven lessons. Reading progress is tracked separately.
 
-## Level 2: Objects and Data Modelling (started)
+## Level 2: Objects and Data Modelling
 
-Assumes Level 1. The first two complete lessons are authored directly in Persian.
+Assumes Level 1. All four lessons are authored directly in Persian.
 
 | # | Lesson | Focus | Exercises |
 | --- | --- | --- | --- |
 | 1 | Objects: State and Behavior | Classes, instances, `self`, `__init__`, instance state, invariants | 5 |
 | 2 | Composition and Inheritance | Composition, delegation, dependency injection, inheritance, `super()` | 8 |
+| 3 | The Python Data Model | `__str__`, `__repr__`, `__len__`, `__bool__`, iteration, equality, hashing, operators, context managers | 8 |
+| 4 | Designing with Dataclasses | `default_factory`, `__post_init__`, `InitVar`, frozen values, field policy, domain boundaries | 8 |
 
-Gate: design and implement a small domain model with invariants and passing tests. In this release, only the first two lessons are written; completing them is the first step toward the Level 2 gate, not completion of the whole level.
+Gate: design and implement a small domain model with invariants and passing tests. The four authored lessons are the complete content for this level; mastery still requires passing every exercise and the capstone work described in the gate.
+
+## Level 3: Advanced Python and Algorithms (started)
+
+Assumes Level 2. The first lesson in Book 4 is authored directly in Persian; the remaining chapters are outlines.
+
+| # | Lesson | Focus | Exercises |
+| --- | --- | --- | --- |
+| 1 | Generators: Produce Data on Demand | `yield`, lazy evaluation, pipelines, `itertools`, resource cleanup | 8 |
+
+Gate: build and test a small generator-based data pipeline and a bounded chunking tool. In this release, only the first lesson is written; completing it is the first step toward the Level 3 gate, not completion of the whole level.
 
 ## Exercise model
 
@@ -63,11 +75,11 @@ Every authored lesson contains multiple-choice, predict-output, short-answer, co
 
 ## What is not authored
 
-Level 2 has two complete lessons and two chapter outlines. Levels 3-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels outlined chapters as planned and unavailable levels as unavailable rather than implying content exists.
+Level 2 has four complete lessons. Level 3 has one complete lesson and the rest of its chapters are outlines. Levels 4-6 have book and chapter outlines, stated goals, mastery gates, and revision guidance. They have no published lessons, exercises, or assessments. The UI labels outlined chapters as planned and unavailable levels as unavailable rather than implying content exists.
 
 ## Next authoring priorities
 
-1. Level 2: complete the Python data model, dataclasses, and a tested domain-model capstone.
-2. Level 1 revision: translate the seven English lessons into Persian and add focused practice for f-string formatting and exception chaining.
-3. Level 3: iterators, generators, decorators, context managers, typing, and complexity.
+1. Level 1 revision: translate the seven English lessons into Persian and add focused practice for f-string formatting and exception chaining.
+2. Level 3: complete decorators, context managers, typing, protocols, concurrency, and complexity.
+3. Add a tested domain-model capstone that crosses the four Level 2 chapters.
 4. Cross-level capstone checkpoints with written design review.
