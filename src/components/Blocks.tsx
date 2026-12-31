@@ -1,11 +1,30 @@
 import type { Block } from '../types';
+import { faNum } from '../i18n/fa';
+
+const LATIN_RUN = /([A-Za-z0-9][\x21-\x7E]*(?:[ \t]+[\x21-\x7E]+)*)/g;
+
+export function BidiText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(LATIN_RUN).map((part, index) =>
+        index % 2 === 1 ? <bdi key={index}>{part}</bdi> : part,
+      )}
+    </>
+  );
+}
 
 export function InlineText({ text }: { text: string }) {
   const parts = text.split('`');
   return (
     <>
       {parts.map((part, index) =>
-        index % 2 === 1 ? <code key={index}>{part}</code> : <span key={index}>{part}</span>,
+        index % 2 === 1 ? (
+          <code key={index} dir="ltr" lang="en">
+            {part}
+          </code>
+        ) : (
+          <BidiText key={index} text={part} />
+        ),
       )}
     </>
   );
@@ -15,7 +34,7 @@ function CodeBlock({ code, caption }: { code: string; caption?: string }) {
   return (
     <figure className="code-block">
       {caption && <figcaption>{caption}</figcaption>}
-      <pre>
+      <pre dir="ltr" lang="en" tabIndex={0}>
         <code>{code}</code>
       </pre>
     </figure>
@@ -25,8 +44,8 @@ function CodeBlock({ code, caption }: { code: string; caption?: string }) {
 function OutputBlock({ text, caption }: { text: string; caption?: string }) {
   return (
     <figure className="output-block">
-      <figcaption>{caption ?? 'Output'}</figcaption>
-      <pre>
+      <figcaption>{caption ?? 'خروجی'}</figcaption>
+      <pre dir="ltr" lang="en" tabIndex={0}>
         <code>{text}</code>
       </pre>
     </figure>
@@ -42,7 +61,11 @@ export function BlockView({ block }: { block: Block }) {
         </p>
       );
     case 'h':
-      return <h3>{block.text}</h3>;
+      return (
+        <h3>
+          <InlineText text={block.text} />
+        </h3>
+      );
     case 'list': {
       const Tag = block.ordered ? 'ol' : 'ul';
       return (
@@ -62,7 +85,9 @@ export function BlockView({ block }: { block: Block }) {
     case 'callout':
       return (
         <aside className={`callout callout-${block.tone}`}>
-          <strong>{block.title}</strong>
+          <strong>
+            <InlineText text={block.title} />
+          </strong>
           <p>
             <InlineText text={block.text} />
           </p>
@@ -70,13 +95,13 @@ export function BlockView({ block }: { block: Block }) {
       );
     case 'table':
       return (
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="جدول درس" tabIndex={0}>
           <table>
             <thead>
               <tr>
                 {block.headers.map((header) => (
                   <th key={header} scope="col">
-                    {header}
+                    <InlineText text={header} />
                   </th>
                 ))}
               </tr>
@@ -101,10 +126,12 @@ export function BlockView({ block }: { block: Block }) {
           {block.items.map((item, index) => (
             <li key={index}>
               <span className="step-number" aria-hidden="true">
-                {index + 1}
+                {faNum(index + 1)}
               </span>
               <span>
-                <strong>{item.title}</strong>
+                <strong>
+                  <InlineText text={item.title} />
+                </strong>
                 <span className="step-text">
                   <InlineText text={item.text} />
                 </span>
@@ -118,9 +145,9 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, locale = 'fa' }: { blocks: Block[]; locale?: 'fa' | 'en' }) {
   return (
-    <div className="prose">
+    <div className={`prose prose-${locale}`} lang={locale} dir={locale === 'en' ? 'ltr' : 'rtl'}>
       {blocks.map((block, index) => (
         <BlockView block={block} key={index} />
       ))}

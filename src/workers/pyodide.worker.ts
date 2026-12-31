@@ -1,5 +1,7 @@
 /// <reference lib="webworker" />
 
+import { cleanTraceback } from '../lib/traceback';
+
 const PYODIDE_VERSION = '0.27.7';
 const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
@@ -24,6 +26,7 @@ type OutgoingMessage =
       stdout: string;
       stderr: string;
       error?: string;
+      result?: string;
       durationMs: number;
     };
 
@@ -58,11 +61,38 @@ async function init(): Promise<void> {
   } catch (error) {
     post({
       type: 'init-error',
-      error: `Could not load the Python runtime. ${errorMessage(error)}`,
+      error: `بارگذاری محیط اجرای پایتون ممکن نشد. ${errorMessage(error)}`,
     });
   } finally {
     loading = false;
   }
+}
+
+/**
+ * Runs the learner's source in a fresh namespace. The last expression value is
+ * returned so the lab behaves a little like a REPL. input() is blocked with a
+ * clear message instead of blocking the worker until the timeout fires.
+ */
+function buildProgram(code: string): string {
+  return [
+    `_pb_source = ${JSON.stringify(code)}`,
+    '_pb_globals = {"__name__": "__main__"}',
+    'import ast as _pb_ast',
+    'import builtins as _pb_builtins',
+    'def _pb_blocked_input(*args, **kwargs):',
+    '    raise RuntimeError("input() در این آزمایشگاه مرورگری در دسترس نیست. مقدارها را داخل خود برنامه بگذارید.")',
+    '_pb_builtins.input = _pb_blocked_input',
+    '_pb_tree = _pb_ast.parse(_pb_source, "<your code>", "exec")',
+    '_pb_value = None',
+    'if _pb_tree.body and isinstance(_pb_tree.body[-1], _pb_ast.Expr):',
+    '    _pb_last = _pb_tree.body.pop()',
+    '    exec(compile(_pb_tree, "<your code>", "exec"), _pb_globals)',
+    '    _pb_value = eval(compile(_pb_ast.Expression(_pb_last.value), "<your code>", "eval"), _pb_globals)',
+    'else:',
+    '    exec(compile(_pb_tree, "<your code>", "exec"), _pb_globals)',
+    'repr(_pb_value) if _pb_value is not None else None',
+    '',
+  ].join('\n');
 }
 
 async function run(id: number, code: string): Promise<void> {
@@ -73,7 +103,7 @@ async function run(id: number, code: string): Promise<void> {
       ok: false,
       stdout: '',
       stderr: '',
-      error: 'The Python runtime is not loaded.',
+      error: 'محیط اجرای پایتون بارگذاری نشده است.',
       durationMs: 0,
     });
     return;
@@ -95,13 +125,14 @@ async function run(id: number, code: string): Promise<void> {
       },
     });
 
-    await pyodide.runPythonAsync(code);
+    const value = await pyodide.runPythonAsync(buildProgram(code));
     post({
       type: 'run-result',
       id,
       ok: true,
       stdout,
       stderr,
+      result: typeof value === 'string' ? value : undefined,
       durationMs: Math.round(performance.now() - start),
     });
   } catch (error) {
@@ -111,7 +142,7 @@ async function run(id: number, code: string): Promise<void> {
       ok: false,
       stdout,
       stderr,
-      error: errorMessage(error),
+      error: cleanTraceback(errorMessage(error)),
       durationMs: Math.round(performance.now() - start),
     });
   }

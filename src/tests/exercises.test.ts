@@ -7,6 +7,7 @@ import {
   checkMultipleChoice,
   checkPredictOutput,
   checkShortAnswer,
+  compareOutput,
   normaliseOutput,
   normaliseShortAnswer,
   parseValidationResult,
@@ -79,6 +80,17 @@ describe('exercise validation', () => {
 
   it('normalises short answers case-insensitively', () => {
     expect(normaliseShortAnswer('  Not Found. ')).toBe('not found');
+    expect(normaliseShortAnswer('`sort()`')).toBe('sort()');
+    expect(normaliseShortAnswer('"SyntaxError"')).toBe('syntaxerror');
+  });
+
+  it('normalises Persian digits, ZWNJ, Arabic letters and trailing punctuation', () => {
+    expect(normaliseShortAnswer(' ۴۲ ')).toBe('42');
+    expect(normaliseShortAnswer('می‌شود')).toBe('می شود');
+    expect(normaliseShortAnswer('علي')).toBe('علی');
+    expect(normaliseShortAnswer('کد؟')).toBe('کد');
+    expect(normaliseShortAnswer('\u200f۴۲\u200f')).toBe('42');
+    expect(normaliseShortAnswer('مدرسة')).toBe('مدرسه');
   });
 
   it('checks multiple choice by index', () => {
@@ -97,6 +109,20 @@ describe('exercise validation', () => {
     expect(checkShortAnswer(short, 'none')).toBe(true);
     expect(checkShortAnswer(short, 'None.')).toBe(true);
     expect(checkShortAnswer(short, 'null')).toBe(false);
+  });
+
+  it('compares predictions line by line and reports the first difference', () => {
+    const match = compareOutput('a\nb\n', 'a\nb');
+    expect(match.match).toBe(true);
+    expect(match.firstDifference).toBeUndefined();
+
+    const mismatch = compareOutput('a\nB', 'a\nb');
+    expect(mismatch.match).toBe(false);
+    expect(mismatch.firstDifference).toEqual({ line: 2, predicted: 'B', actual: 'b' });
+
+    const missingLine = compareOutput('a', 'a\nb');
+    expect(missingLine.match).toBe(false);
+    expect(missingLine.firstDifference).toEqual({ line: 2, predicted: '', actual: 'b' });
   });
 
   it('builds a validation program with a unique token and JSON-safe code', () => {
@@ -138,7 +164,7 @@ describe('exercise validation', () => {
     );
     expect(outcome.passed).toBe(false);
     expect(outcome.outputMatched).toBe(false);
-    expect(outcome.message).toContain('Output does not match');
+    expect(outcome.message).toContain('خروجی هنوز');
   });
 
   it('fails a code exercise when assertions fail', () => {
@@ -151,6 +177,25 @@ describe('exercise validation', () => {
     expect(outcome.testsPassed).toBe(false);
   });
 
+  it('reports a syntax error before an output mismatch', () => {
+    const outcome = checkCodeExercise(
+      codeExercise,
+      result({
+        stdout: '',
+        stderr: 'Traceback (most recent call last):\nSyntaxError: unterminated string literal',
+      }),
+      't',
+    );
+    expect(outcome.passed).toBe(false);
+    expect(outcome.message).toContain('خطای نحوی');
+  });
+
+  it('fails clearly when hidden checks never return a marker', () => {
+    const outcome = checkCodeExercise(codeExercise, result({ stdout: 'hi' }), 't');
+    expect(outcome.passed).toBe(false);
+    expect(outcome.message).toContain('کامل نشدند');
+  });
+
   it('fails a timed-out run with a clear message', () => {
     const outcome = checkCodeExercise(
       codeExercise,
@@ -158,7 +203,7 @@ describe('exercise validation', () => {
       't',
     );
     expect(outcome.passed).toBe(false);
-    expect(outcome.message).toContain('timed out');
+    expect(outcome.message).toContain('زمان اجرا');
   });
 
   it('fails a run with a runtime error', () => {

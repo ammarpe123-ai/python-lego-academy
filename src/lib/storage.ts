@@ -17,7 +17,7 @@ export interface StorageDetection {
  */
 export function detectStorage(): StorageDetection {
   if (typeof window === 'undefined') {
-    return { storage: null, available: false, reason: 'No browser window is available.' };
+    return { storage: null, available: false, reason: 'پنجرهٔ مرورگر در دسترس نیست.' };
   }
 
   try {
@@ -32,8 +32,8 @@ export function detectStorage(): StorageDetection {
       available: false,
       reason:
         error instanceof Error
-          ? `Browser storage is unavailable: ${error.message}`
-          : 'Browser storage is unavailable.',
+          ? `ذخیره‌سازی مرورگر در دسترس نیست: ${error.message}`
+          : 'ذخیره‌سازی مرورگر در دسترس نیست.',
     };
   }
 }

@@ -1,146 +1,182 @@
 import { Link } from 'react-router-dom';
+import { books } from '../data/curriculum';
 import { TOTAL_AUTHORED_LESSONS, TOTAL_EXERCISES } from '../data/lessons';
+import { faNum } from '../i18n/fa';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const REPO = 'https://github.com/ammarpe123-ai/python-lego-academy';
 
 export function About() {
+  useDocumentTitle('دربارهٔ پروژه');
+  const authoredBooks = books.filter((book) => book.status === 'authored');
   return (
     <div className="page">
       <header className="page-header">
         <div className="container narrow">
-          <span className="eyebrow">About the project</span>
-          <h1>Build Your Mind. Brick by Brick.</h1>
+          <span className="eyebrow">دربارهٔ پروژه</span>
+          <h1>ذهنت را بساز. آجر به آجر.</h1>
           <p className="page-lede">
-            PYTHON BRICKS is an independent, static educational platform for learning Python from
-            first principles to senior engineering practice. It runs entirely in the browser: no
-            backend, no account, and no tracking.
+            پایتون بریکس یک پلتفرم آموزشی مستقل و ایستا برای یادگیری پایتون است. نقشهٔ راه آن از
+            اصول اولیه تا تمرین مهندسی ارشد ادامه دارد، اما محتوای نوشته‌شدهٔ این نسخه سطح‌های ۰ و
+            ۱ و ۲ را کامل و سطح ۲ را با چهار درس کامل پوشش می‌دهد؛ سطح ۳ با پنج درس مولدها، دکوراتورها، مدیران زمینه، تایپ/پروتکل و هم‌زمانی/async آغاز شده است. همه‌چیز در مرورگر اجرا می‌شود: بدون
+            بک‌اند، بدون حساب کاربری و بدون ردیابی.
           </p>
         </div>
       </header>
 
       <section className="section">
         <div className="container narrow prose">
-          <h2>What is actually built</h2>
+          <h2>چه چیزی واقعاً ساخته شده است</h2>
           <p>
-            This release contains a complete 12-book curriculum map, {TOTAL_AUTHORED_LESSONS} fully
-            authored lessons across Books 1 and 2, {TOTAL_EXERCISES} graded exercises, a browser
-            Python lab, local progress tracking, a skill map, and achievements. The other ten books
-            have real chapter outlines but no lesson content. The interface labels that difference
-            everywhere instead of implying that the whole roadmap is finished.
+            این نسخه شامل نقشهٔ کامل ۱۲ کتابی، {faNum(TOTAL_AUTHORED_LESSONS)} درس نوشته‌شده در{' '}
+            {faNum(authoredBooks.length)} کتاب، {faNum(TOTAL_EXERCISES)} تمرین نمره‌دار، آزمایشگاه
+            پایتون در مرورگر، پیگیری پیشرفت محلی، نقشهٔ مهارت و دستاوردهاست. درس‌ها در هفت سطح با
+            پیش‌نیازها و دروازه‌های تسلط صریح سازمان یافته‌اند. سطح‌های ۰، ۱ و ۲ کامل‌اند و سطح ۳ با
+            پنج درس آغاز شده است؛ کتاب‌های باقی‌مانده فصل‌بندی واقعی اما بدون محتوای درس‌اند.
+            رابط کاربری این تفاوت را همه‌جا برچسب می‌زند، به جای این‌که القا کند کل نقشه کامل شده است.
           </p>
           <p>
-            Every authored lesson follows the same loop: Understand, Analyze, Build, Verify. Lessons
-            include objectives, worked examples, common errors, exercises, a summary, and beginner,
-            intermediate, and advanced perspectives. Exercises include concept checks, output
-            prediction, short answers, code writing, and debugging. Code is checked by executing
-            real assertions in Pyodide, not by comparing strings.
+            کتاب ۱ (سطح ۰) متن کامل فارسی دارد. کتاب ۲ (سطح ۱) در این نسخه متن انگلیسی دارد و در
+            صفحهٔ درس با برچسب «محتوای انگلیسی»، توضیح صریح و جهت خواندن چپ‌به‌راست ارائه می‌شود.
+            ترجمهٔ فارسی کتاب ۲ کار باقی‌ماندهٔ اعلام‌شده است. چهار درس سطح ۲ مستقیماً فارسی
+            نوشته شده‌اند و کتاب ۳ را کامل می‌کنند. پنج درس سطح ۳ (مولدها، دکوراتورها، مدیران زمینه، تایپ/پروتکل و هم‌زمانی/async) هم مستقیماً فارسی
+            نوشته شده‌اند؛ فصل آخر کتاب ۴ هنوز نوشته نشده است.
           </p>
-
-          <h2>Architecture in one paragraph</h2>
           <p>
-            The site is a Vite + React + TypeScript single-page application with hash routing, which
-            keeps GitHub Pages deep links working without server rewrites. Lesson and curriculum
-            content are typed data modules, so the content layer is testable and separate from the
-            UI. Pyodide is loaded on demand from a pinned CDN version into a dedicated Web Worker;
-            the main thread never blocks on Python execution. Progress is stored in localStorage
-            behind a safe wrapper that falls back to in-memory storage when the browser denies
-            access. Vitest covers progress rules, exercise validation, curriculum integrity, and
-            storage failure behaviour.
+            هر درس نوشته‌شده از یک چرخهٔ ثابت پیروی می‌کند: فهمیدن، تحلیل، ساختن و اثبات. درس‌ها
+            شامل اهداف، تشبیه روزمره، واژه‌های تعریف‌شده، راهنمای خط‌به‌خط، مثال حل‌شده، اشتباه‌های
+            رایج، جمع‌بندی، گام‌های بعدی، منابع رسمی و سه زاویهٔ دید مقدماتی، میانی و پیشرفته‌اند.
+            تمرین‌ها شامل بررسی مفهوم با بازخورد سوءتفاهم، پیش‌بینی خروجی با اجرای واقعی، پاسخ
+            کوتاه، کدنویسی، تعمیر اشکال و تمرین مستقل‌اند. تمرین‌های کدنویسی و اشکال‌زدایی با
+            اجرای ادعاهای واقعی در Pyodide بررسی می‌شوند، نه با مقایسهٔ رشته؛ تمرین‌های مفهومی با
+            گزینه‌ها و پاسخ کوتاه سنجیده می‌شوند.
           </p>
 
-          <h2>Honest limitations</h2>
+          <h2>معماری در یک بند</h2>
+          <p>
+            سایت یک برنامهٔ تک‌صفحه‌ای Vite + React + TypeScript با مسیریابی هش است تا پیوندهای عمیق
+            GitHub Pages بدون بازنویسی سرور کار کنند. محتوای درس و برنامهٔ درسی ماژول‌های دادهٔ
+            تایپ‌شده‌اند، بنابراین لایهٔ محتوا آزمون‌پذیر و جدا از رابط کاربری است. Pyodide هنگام
+            نیاز از یک نسخهٔ پین‌شدهٔ CDN در یک Web Worker اختصاصی بارگذاری می‌شود؛ رشتهٔ اصلی هرگز
+            برای اجرای پایتون متوقف نمی‌شود. پیشرفت در localStorage پشت یک لایهٔ تحمل‌خطا ذخیره می‌شود
+            که در صورت رد شدن دسترسی به مرورگر، به حافظهٔ درون‌زبانه برمی‌گردد. Vitest قواعد
+            پیشرفت، اعتبارسنجی تمرین، یکپارچگی برنامهٔ درسی، دروازه‌های سطح، امتیاز ارزیابی، چرخهٔ
+            عمر محیط اجرا، رفتار خطای ذخیره‌سازی و پوشش ترجمه را پوشش می‌دهد.
+          </p>
+
+          <h2>محدودیت‌های صادقانه</h2>
           <ul>
             <li>
-              <strong>Ten of twelve books are outlines.</strong> No lessons, exercises, or mastery
-              exist for them yet. The curriculum map is a roadmap, not a claim of completion.
+              <strong>هشت کتاب از دوازده کتاب فقط فصل‌بندی دارند.</strong> کتاب ۳ چهار درس کامل دارد؛ کتاب ۴ پنج درس نخست را دارد و فصل آخر آن هنوز درس،
+              تمرین یا تسلطی ندارد. نقشهٔ برنامهٔ
+              درسی یک نقشهٔ راه است، نه ادعای تکمیل.
             </li>
             <li>
-              <strong>Client-side Python is not a security sandbox.</strong> Pyodide runs CPython
-              compiled to WebAssembly inside your browser, but the page still executes untrusted
-              code under its own origin. Do not run code you do not trust, and do not treat this as
-              a safe environment for adversarial code.
+              <strong>ترجمهٔ فارسی کتاب ۲ کامل نیست.</strong> هفت درس سطح ۱ فعلاً انگلیسی‌اند. این
+              وضعیت در فهرست درس‌ها و صفحهٔ درس صریح اعلام می‌شود و متن انگلیسی با نشانه‌گذاری زبان
+              و جهت درست نمایش داده می‌شود.
             </li>
             <li>
-              <strong>Package support is limited.</strong> The standard library is available. Some
-              third-party packages can be installed in Pyodide, but the lab does not preload them.
-              Network access from Python depends on browser and CORS policy and is not guaranteed.
+              <strong>پایتون سمت مرورگر جعبهٔ شنی امنیتی نیست.</strong> Pyodide یک CPython کامپایل‌شده
+              به WebAssembly داخل مرورگر توست، اما صفحه همچنان کد نامطمئن را زیر مبدأ خودش اجرا
+              می‌کند. کدی را که به آن اعتماد نداری اجرا نکن و این محیط را برای کد خصمانه امن ندان.
             </li>
             <li>
-              <strong>Resource limits are real.</strong> Long computations can exhaust browser
-              memory. The lab stops execution after 15 seconds, which also catches accidental
-              infinite loops.
+              <strong>پشتیبانی بسته محدود است.</strong> کتابخانهٔ استاندارد در دسترس است. بعضی
+              بسته‌های شخص ثالث را می‌توان در Pyodide نصب کرد، اما آزمایشگاه آن‌ها را پیش‌بارگذاری
+              نمی‌کند. دسترسی شبکه از داخل پایتون به سیاست مرورگر و CORS بستگی دارد و تضمینی نیست.
             </li>
             <li>
-              <strong>Progress is local and fragile.</strong> Clearing browser data deletes it. If
-              storage is blocked or full, the app keeps working in memory and tells you that progress
-              will not persist.
+              <strong>محدودیت منابع واقعی است.</strong> محاسبه‌های طولانی می‌توانند حافظهٔ مرورگر را
+              تمام کنند. اجرا پس از ۱۵ ثانیه متوقف می‌شود؛ این حلقه‌های بی‌پایان تصادفی را هم می‌گیرد.
             </li>
             <li>
-              <strong>Offline use is not guaranteed.</strong> The app shell is static, but the Python
-              runtime is downloaded from a CDN on first use. A future release could bundle or cache
-              it.
+              <strong>پیشرفت محلی و شکننده است.</strong> پاک کردن دادهٔ مرورگر آن را حذف می‌کند. اگر
+              ذخیره‌سازی مسدود یا پر باشد، برنامه در حافظه ادامه می‌دهد و به تو می‌گوید که پیشرفت
+              پایدار نخواهد ماند.
             </li>
             <li>
-              <strong>Accessibility is an ongoing requirement.</strong> The interface uses semantic
-              HTML, keyboard-operable tabs, visible focus styles, reduced-motion support, and
-              labelled controls. It has not yet been audited against every WCAG 2.2 criterion by a
-              third party.
+              <strong>استفادهٔ آفلاین تضمینی نیست.</strong> پوستهٔ برنامه ایستاست، اما محیط پایتون
+              در اولین استفاده از CDN دانلود می‌شود و فونت فارسی نیز از CDN می‌آید. در نبود شبکه،
+              فونت جایگزین سیستمی استفاده می‌شود و اجرای پایتون تا رفع مشکل در دسترس نیست.
+            </li>
+            <li>
+              <strong>دسترس‌پذیری یک نیاز پیوسته است.</strong> رابط از HTML معنایی، تب‌های
+              کیبوردپذیر، سبک تمرکز دیدنی، پشتیبانی کاهش حرکت و کنترل‌های برچسب‌دار استفاده می‌کند.
+              بازبینی دستی مرورگر در این نسخه انجام شده است، اما بازبینی مستقل در برابر همهٔ
+              معیارهای WCAG 2.2 و آزمایش دستگاه فیزیکی هنوز انجام نشده است.
             </li>
           </ul>
 
-          <h2>Sources and licensing</h2>
+          <h2>منابع و پروانه</h2>
           <p>
-            Explanations are original. Technical claims are grounded in official primary sources:
-            the Python documentation and PEP index, Pyodide documentation, Vite and React
-            documentation, MDN, and the official documentation for the libraries referenced in the
-            curriculum. The full source list and licence status are recorded in the repository.
+            توضیح‌ها اصل‌اند. ادعاهای فنی بر منابع اولیهٔ رسمی تکیه دارند: مستندات پایتون و فهرست
+            PEP، مستندات Pyodide، Vite و React، MDN و مستندات رسمی کتابخانه‌های نام‌برده‌شده در
+            برنامهٔ درسی. فهرست کامل منابع و وضعیت پروانه در مخزن ثبت شده است.
           </p>
           <ul className="link-list">
             <li>
-              <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">
+              <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer" dir="ltr" lang="en">
                 SOURCES.md
               </a>{' '}
-              — title, URL, and attribution status for each reference.
+              — عنوان، نشانی و وضعیت انتساب هر منبع.
             </li>
             <li>
-              <a href={`${REPO}/blob/main/CONTENT_LICENSES.md`} target="_blank" rel="noreferrer">
+              <a
+                href={`${REPO}/blob/main/CONTENT_LICENSES.md`}
+                target="_blank"
+                rel="noreferrer"
+                dir="ltr"
+                lang="en"
+              >
                 CONTENT_LICENSES.md
               </a>{' '}
-              — content and code licences.
+              — پروانهٔ محتوا و کد.
             </li>
             <li>
-              <a href={`${REPO}/blob/main/ARCHITECTURE.md`} target="_blank" rel="noreferrer">
+              <a
+                href={`${REPO}/blob/main/ARCHITECTURE.md`}
+                target="_blank"
+                rel="noreferrer"
+                dir="ltr"
+                lang="en"
+              >
                 ARCHITECTURE.md
               </a>{' '}
-              — design decisions and trade-offs.
+              — تصمیم‌های طراحی و بده‌بستان‌ها.
             </li>
             <li>
-              <a href={`${REPO}/blob/main/docs/LIMITATIONS.md`} target="_blank" rel="noreferrer">
+              <a
+                href={`${REPO}/blob/main/docs/LIMITATIONS.md`}
+                target="_blank"
+                rel="noreferrer"
+                dir="ltr"
+                lang="en"
+              >
                 docs/LIMITATIONS.md
               </a>{' '}
-              — runtime, storage, and content limits.
+              — محدودیت‌های محیط اجرا، ذخیره‌سازی و محتوا.
             </li>
           </ul>
 
-          <h2>Independence</h2>
+          <h2>استقلال</h2>
           <p>
-            This project is not affiliated with, endorsed by, or sponsored by the LEGO Group. It
-            uses no LEGO marks, minifigures, set designs, or trade dress. The modular brick visual
-            language is an original design metaphor for building understanding. Python is a
-            trademark of the Python Software Foundation.
+            این پروژه وابسته به گروه LEGO نیست، تأیید یا حمایت نشده است و از هیچ نشان، مینی‌فیگور،
+            طرح مجموعه یا ظاهر تجاری LEGO استفاده نمی‌کند. زبان بصری آجرهای ماژولار یک استعارهٔ طراحی
+            اصل برای ساختن فهم است. پایتون نشان تجاری بنیاد نرم‌افزار پایتون است.
           </p>
 
           <p>
-            Content is licensed under CC BY 4.0. Source code is MIT licensed. See the repository for
-            the exact terms.
+            محتوا با پروانهٔ CC BY 4.0 منتشر شده است. کد منبع با پروانهٔ MIT است. شرایط دقیق در مخزن
+            آمده است.
           </p>
 
           <div className="button-row">
             <Link className="button button-primary" to="/curriculum">
-              Explore the curriculum
+              کاوش در برنامهٔ درسی
             </Link>
             <Link className="button button-secondary" to="/lab">
-              Open the lab
+              باز کردن آزمایشگاه
             </Link>
           </div>
         </div>

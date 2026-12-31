@@ -20,5 +20,6 @@ export function usePythonRuntime() {
     ensure: pythonRuntime.ensure,
     run: pythonRuntime.run,
     retry: pythonRuntime.retry,
+    cancel: pythonRuntime.cancel,
   };
 }

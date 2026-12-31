@@ -1,11 +1,11 @@
-import type { Lesson } from '../../types';
+import type { LessonCore } from '../../types';
 
-export const foundationsLessons: Lesson[] = [
+export const foundationsLessons: LessonCore[] = [
   {
     id: 'what-a-program-is',
     bookId: 'programming-foundations',
     chapterId: 'thinking-in-programs',
-    number: 1,
+    number: 2,
     title: 'What a Program Really Is',
     summary:
       'A program is ordered instructions over data. Learn to see the state, the expressions, and the side effects instead of a wall of text.',
@@ -17,7 +17,7 @@ export const foundationsLessons: Lesson[] = [
       'Separate expressions from statements and identify side effects.',
       'Predict the output of sequential Python code.',
     ],
-    prerequisites: [],
+    prerequisites: ['running-python-and-first-steps'],
     skills: ['Program execution', 'State', 'Tracing'],
     stages: {
       understand: [
@@ -29,7 +29,7 @@ export const foundationsLessons: Lesson[] = [
         {
           kind: 'p',
           text:
-            'Inside CPython, your source text is compiled to bytecode and then executed by a virtual machine. That detail matters later for performance and debugging. For now it gives you the right mental model: the computer follows exact instructions, not your intentions.',
+            'The computer does not guess what you meant. It follows the exact instructions you wrote, in order. If an instruction is impossible, the program stops and reports the problem instead of inventing a result.',
         },
         {
           kind: 'code',
@@ -185,23 +185,23 @@ print(f"Total: {total:.2f}")`,
       {
         id: 'wap-mc-1',
         type: 'multiple-choice',
-        title: 'What does CPython do with source code?',
-        prompt: 'Which description best matches how CPython runs a .py file?',
-        options: [
-          'It sends each line to a remote server for execution.',
-          'It compiles source to bytecode, then executes the bytecode in a virtual machine.',
-          'It converts the file directly into machine code and runs it without an interpreter.',
-          'It stores the text and only reads it when print is called.',
+        title: 'Which expression produces a value?',
+        prompt: 'Which item is an expression that evaluates to a value other than None?',
+        options: ['print(total)', 'total = 5', '4 * 3', 'if total > 0:'],
+        correctIndex: 2,
+        optionExplanations: [
+          'print(total) is a function call expression, but it performs an action and evaluates to None.',
+          'An assignment is a statement. It changes state but is not itself a value.',
+          '4 * 3 is evaluated to 12, so it is an expression with a useful value.',
+          'An if statement chooses a path; it is not an expression.',
         ],
-        correctIndex: 1,
         hints: [
-          'Think about what happens before the first line runs: syntax errors are reported even if the failing line is never reached.',
-          'The interpreter does not execute your raw text character by character.',
+          'An expression can be placed on the right side of an assignment.',
+          'A function call can be an expression even when its result is None; the question asks for a non-None value.',
         ],
-        solution:
-          'CPython compiles the source to bytecode and executes that bytecode in its virtual machine. Syntax errors are detected during compilation.',
+        solution: '4 * 3',
         explanation:
-          'Compilation happens first, which is why a syntax error stops the whole file before any output appears. Runtime errors happen later, only when the failing statement executes.',
+          'An expression is evaluated to a value. 4 * 3 evaluates to 12. Assignment and if are statements. print(total) is a call expression, but its value is None, so it is not the expression asked for here.',
       },
       {
         id: 'wap-predict-1',
@@ -256,7 +256,7 @@ print(f"Bricks: {bricks}")`,
     id: 'algorithms-precise-steps',
     bookId: 'programming-foundations',
     chapterId: 'thinking-in-programs',
-    number: 2,
+    number: 3,
     title: 'Algorithms: Precise Steps',
     summary:
       'An algorithm is a procedure precise enough for a machine and clear enough for a human. Learn to remove ambiguity and test edge cases before writing code.',
@@ -424,6 +424,12 @@ print(find_max([3, 9, 2, 9]))`,
           '"Add up the numbers until it looks about right" fails which algorithmic property most directly?',
         options: ['Input', 'Output', 'Precision', 'Effectiveness'],
         correctIndex: 2,
+        optionExplanations: [
+          'The procedure receives numbers, so its input is stated.',
+          'It promises a sum, so the output is stated.',
+          'A stopping rule of "looks about right" has no single mechanical interpretation, so precision is missing.',
+          'Adding numbers is an effective step; the problem is the vague stopping condition.',
+        ],
         hints: ['The procedure has inputs and produces a sum.', 'The phrase "looks about right" is the clue.'],
         solution:
           'It fails precision. "Looks about right" has no single mechanical interpretation, so two people could stop at different points.',
@@ -490,7 +496,7 @@ assert count_above([-1, 0, 1], -2) == 3`,
     id: 'values-types-and-names',
     bookId: 'programming-foundations',
     chapterId: 'data-and-decisions',
-    number: 3,
+    number: 4,
     title: 'Values, Types, and Names',
     summary:
       'Names are labels attached to objects. Types define which operations make sense. Identity and equality are different questions. Get these right and Python stops surprising you.',
@@ -667,6 +673,12 @@ print(f"Age: {age} years")`,
           'is and == always produce the same result for numbers and strings.',
         ],
         correctIndex: 1,
+        optionExplanations: [
+          'A name has no fixed type; it is a reference that can be rebound.',
+          'Types belong to objects, and a name can point to a different type later.',
+          'Python does not silently convert strings to numbers in arithmetic.',
+          'is checks identity, while == checks value equality; they answer different questions.',
+        ],
         hints: ['Think about rebinding value from 42 to "forty-two".', 'Dynamic typing is about objects and runtime checks.'],
         solution:
           'Types belong to objects. Names are references that can be rebound to different objects, including objects of different types.',
@@ -738,7 +750,7 @@ for bad in ["0", "-3", "abc", ""]:
     id: 'control-flow',
     bookId: 'programming-foundations',
     chapterId: 'data-and-decisions',
-    number: 4,
+    number: 5,
     title: 'Control Flow: Decisions and Loops',
     summary:
       'Programs become useful when they choose and repeat. Learn conditionals, iteration, truthiness, and the loop invariants that keep repetition correct.',
@@ -943,6 +955,12 @@ for value in [-2, 0, 5, 12]:
           'Python raises an error because the branches overlap.',
         ],
         correctIndex: 2,
+        optionExplanations: [
+          'Only one branch of an if/elif chain runs; the last result does not win.',
+          'The >= 90 branch is never reached because the earlier condition already matched.',
+          'The >= 70 branch matches first, so the elif is skipped even though 95 also satisfies >= 90.',
+          'Overlapping conditions are legal; they are a logic problem, not a Python error.',
+        ],
         hints: ['Python evaluates elif only when the previous condition was false.', '95 satisfies >= 70.'],
         solution:
           'The >= 70 branch is true, so it runs. The elif is skipped entirely, even though 95 also satisfies >= 90.',
@@ -1014,7 +1032,7 @@ assert fizzbuzz_value(30) == "FizzBuzz"`,
     id: 'reading-errors-and-debugging',
     bookId: 'programming-foundations',
     chapterId: 'trustworthy-programs',
-    number: 5,
+    number: 7,
     title: 'Reading Errors and Debugging',
     summary:
       'A traceback is evidence, not an insult. Learn to read it from the bottom up, reproduce failures, shrink the problem, and test a hypothesis instead of guessing.',
@@ -1026,7 +1044,7 @@ assert fizzbuzz_value(30) == "FizzBuzz"`,
       'Apply a reproduce, minimize, hypothesize, test, fix workflow.',
       'Write a function that fails with a clear, intentional error.',
     ],
-    prerequisites: ['control-flow'],
+    prerequisites: ['first-functions'],
     skills: ['Debugging', 'Exceptions', 'Tracebacks', 'Defensive design'],
     stages: {
       understand: [
@@ -1211,6 +1229,12 @@ except ValueError as error:
           'The line number of the file, because line numbers are always exact.',
         ],
         correctIndex: 2,
+        optionExplanations: [
+          'The first line only says that a traceback follows; it does not name the failure.',
+          'The middle frames add context, but the diagnosis is at the end.',
+          'The final line names the exception type and message, so it is the fastest starting point.',
+          'Line numbers are useful, but they are not always exact after generated or transformed code.',
+        ],
         hints: ['The message tells you what went wrong.', 'Then walk upward to see where it happened.'],
         solution:
           'Start at the bottom with the exception type and message, then walk upward through the call path to find the line you control.',

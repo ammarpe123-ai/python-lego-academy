@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CodeExample as CodeExampleType } from '../types';
 import { usePythonRuntime } from '../lib/usePythonRuntime';
+import { InlineText } from './Blocks';
 
 export function RuntimeChip({
   status,
@@ -10,19 +11,19 @@ export function RuntimeChip({
   onRetry?: () => void;
 }) {
   const labels = {
-    idle: 'Python idle',
-    loading: 'Loading Python…',
-    ready: 'Python ready',
-    error: 'Python failed',
+    idle: 'پایتون در انتظار',
+    loading: 'در حال بارگذاری پایتون…',
+    ready: 'پایتون آماده',
+    error: 'بارگذاری پایتون ناموفق',
   } as const;
 
   return (
-    <span className={`runtime-chip runtime-${status}`}>
+    <span className={`runtime-chip runtime-${status}`} role="status" aria-live="polite">
       <span className="runtime-dot" aria-hidden="true" />
       {labels[status]}
       {status === 'error' && onRetry && (
         <button type="button" className="text-button" onClick={onRetry}>
-          Retry
+          تلاش دوباره
         </button>
       )}
     </span>
@@ -34,8 +35,10 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
   const [stdout, setStdout] = useState('');
   const [stderr, setStderr] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const [result, setResult] = useState<string | undefined>();
   const [running, setRunning] = useState(false);
-  const { status, error: runtimeError, run, retry } = usePythonRuntime();
+  const [hasRun, setHasRun] = useState(false);
+  const { status, error: runtimeError, run, retry, cancel } = usePythonRuntime();
 
   async function handleRun() {
     if (running) return;
@@ -43,13 +46,16 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
     setStdout('');
     setStderr('');
     setError(undefined);
+    setResult(undefined);
+    setHasRun(true);
     try {
-      const result = await run(code, 15_000);
-      setStdout(result.stdout);
-      setStderr(result.stderr);
-      setError(result.error);
+      const outcome = await run(code, 15_000);
+      setStdout(outcome.stdout);
+      setStderr(outcome.stderr);
+      setResult(outcome.result);
+      setError(outcome.error);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'The Python runtime failed unexpectedly.');
+      setError(caught instanceof Error ? caught.message : 'اجرای پایتون به‌طور غیرمنتظره شکست خورد.');
     } finally {
       setRunning(false);
     }
@@ -59,18 +65,24 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
     <section className="example-card" aria-label={example.title}>
       <header className="example-header">
         <div>
-          <h4>{example.title}</h4>
-          {example.description && <p>{example.description}</p>}
+          <h4 dir="auto">{example.title}</h4>
+          {example.description && (
+            <p dir="auto">
+              <InlineText text={example.description} />
+            </p>
+          )}
         </div>
         <RuntimeChip status={status} onRetry={retry} />
       </header>
 
       {example.editable ? (
         <label className="editor-label">
-          <span className="sr-only">{example.title} code</span>
+          <span className="sr-only">کد مثال {example.title}</span>
           <textarea
             className="code-editor"
             value={code}
+            dir="ltr"
+            lang="en"
             onChange={(event) => setCode(event.target.value)}
             onKeyDown={(event) => {
               if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
@@ -82,10 +94,11 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
             autoCapitalize="off"
             autoCorrect="off"
             rows={Math.min(18, Math.max(6, code.split('\n').length + 1))}
+            aria-busy={running}
           />
         </label>
       ) : (
-        <pre className="code-block-static">
+        <pre className="code-block-static" dir="ltr" lang="en" tabIndex={0}>
           <code>{code}</code>
         </pre>
       )}
@@ -97,8 +110,13 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
           onClick={() => void handleRun()}
           disabled={running}
         >
-          {running ? 'Running…' : 'Run code'}
+          {running ? 'در حال اجرا…' : 'اجرای کد'}
         </button>
+        {running && (
+          <button type="button" className="button button-ghost" onClick={() => cancel()}>
+            توقف اجرا
+          </button>
+        )}
         <button
           type="button"
           className="button button-ghost"
@@ -107,43 +125,64 @@ export function CodeExample({ example }: { example: CodeExampleType }) {
             setStdout('');
             setStderr('');
             setError(undefined);
+            setResult(undefined);
+            setHasRun(false);
           }}
         >
-          Reset
+          بازنشانی
         </button>
-        <span className="keyboard-hint">Ctrl / ⌘ + Enter to run</span>
+        <span className="keyboard-hint">برای اجرا: <span dir="ltr">Ctrl / ⌘ + Enter</span></span>
       </div>
 
       {runtimeError && status === 'error' && (
-        <p className="inline-error" role="alert">
+        <p className="inline-error" role="alert" dir="auto">
           {runtimeError}
         </p>
       )}
 
       <div className="console" aria-live="polite">
         <div className="console-header">
-          <span>Output</span>
-          {error && <span className="console-error-label">Error</span>}
+          <span>خروجی</span>
+          {error && <span className="console-error-label">خطا</span>}
         </div>
-        <pre className="console-body">
-          {stdout || (running ? 'Loading Python and running…' : 'Run the example to see output.')}
+        <pre className="console-body" dir="auto" tabIndex={0}>
+          {running
+            ? 'در حال بارگذاری پایتون و اجرا…'
+            : stdout || (hasRun ? '(برنامه چیزی چاپ نکرد.)' : 'برای دیدن خروجی، مثال را اجرا کن.')}
         </pre>
         {stderr && (
           <>
-            <div className="console-header console-header-sub">Standard error</div>
-            <pre className="console-body console-stderr">{stderr}</pre>
+            <div className="console-header console-header-sub">خروجی خطای استاندارد</div>
+            <pre className="console-body console-stderr" dir="auto">
+              {stderr}
+            </pre>
           </>
         )}
-        {error && <pre className="console-body console-stderr">{error}</pre>}
+        {error && (
+          <pre className="console-body console-stderr" dir="auto">
+            {error}
+          </pre>
+        )}
+        {result && (
+          <pre className="console-body console-expression" dir="auto">
+            مقدار: {result}
+          </pre>
+        )}
       </div>
 
       {example.expectedOutput && (
         <details className="expected-output">
-          <summary>Show expected output</summary>
-          <pre>
+          <summary>نمایش خروجی مورد انتظار</summary>
+          <pre dir="ltr" lang="en">
             <code>{example.expectedOutput}</code>
           </pre>
         </details>
+      )}
+
+      {!running && status === 'ready' && (
+        <p className="muted-small">
+          پایتون در مرورگر تو اجرا می‌شود؛ هیچ کدی به سرور فرستاده نمی‌شود.
+        </p>
       )}
     </section>
   );

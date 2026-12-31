@@ -6,7 +6,10 @@ export interface RunResult {
   stderr: string;
   error?: string;
   durationMs: number;
+  /** The last expression value, when the program ended with one. */
+  result?: string;
   timedOut?: boolean;
+  cancelled?: boolean;
 }
 
 type Listener = (status: RuntimeStatus, error?: string) => void;
@@ -27,13 +30,14 @@ type WorkerMessage =
       stdout: string;
       stderr: string;
       error?: string;
+      result?: string;
       durationMs: number;
     };
 
 const LOAD_TIMEOUT_MS = 90_000;
 const DEFAULT_RUN_TIMEOUT_MS = 15_000;
 
-class PythonRuntime {
+export class PythonRuntime {
   private worker: Worker | null = null;
   private status: RuntimeStatus = 'idle';
   private lastError: string | undefined;
@@ -45,6 +49,8 @@ class PythonRuntime {
   private loadTimer: ReturnType<typeof setTimeout> | null = null;
   private sequence = 0;
   private runChain: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly createWorkerInstance: () => Worker = defaultWorkerFactory) {}
 
   getStatus = (): RuntimeStatus => this.status;
 
@@ -76,14 +82,12 @@ class PythonRuntime {
   }
 
   private createWorker(): void {
-    this.worker = new Worker(new URL('../workers/pyodide.worker.ts', import.meta.url), {
-      type: 'module',
-    });
+    this.worker = this.createWorkerInstance();
     this.worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
       this.handleMessage(event.data);
     };
     this.worker.onerror = (event: ErrorEvent) => {
-      const message = event.message || 'The Python worker crashed.';
+      const message = event.message || 'worker پایتون از کار افتاد.';
       this.setStatus('error', message);
       this.rejectReady(new Error(message));
       this.failPending(message);
@@ -116,7 +120,7 @@ class PythonRuntime {
     resolve?.();
   }
 
-  private failPending(message: string): void {
+  private failPending(message: string, cancelled = false): void {
     for (const [id, pending] of this.pending) {
       clearTimeout(pending.timer);
       this.pending.delete(id);
@@ -126,6 +130,7 @@ class PythonRuntime {
         stderr: '',
         error: message,
         durationMs: 0,
+        cancelled,
       });
     }
   }
@@ -156,6 +161,7 @@ class PythonRuntime {
         stdout: message.stdout,
         stderr: message.stderr,
         error: message.error,
+        result: message.result,
         durationMs: message.durationMs,
       });
     }
@@ -165,7 +171,7 @@ class PythonRuntime {
     if (this.status === 'ready') return;
     if (this.readyPromise) return this.readyPromise;
     if (this.status === 'error') {
-      throw new Error(this.lastError ?? 'The Python runtime failed to load.');
+      throw new Error(this.lastError ?? 'محیط اجرای پایتون بارگذاری نشد.');
     }
 
     if (!this.worker) this.createWorker();
@@ -178,7 +184,7 @@ class PythonRuntime {
 
     this.loadTimer = setTimeout(() => {
       const message =
-        'Loading Python timed out. Check your network connection, then retry the runtime.';
+        'بارگذاری پایتون بیش از حد طول کشید. اتصال شبکه را بررسی کن و دوباره تلاش کن.';
       this.setStatus('error', message);
       this.rejectReady(new Error(message));
       this.terminateWorker();
@@ -202,7 +208,7 @@ class PythonRuntime {
         ok: false,
         stdout: '',
         stderr: '',
-        error: error instanceof Error ? error.message : 'The Python runtime is unavailable.',
+        error: error instanceof Error ? error.message : 'محیط اجرای پایتون در دسترس نیست.',
         durationMs: 0,
       };
     }
@@ -213,7 +219,7 @@ class PythonRuntime {
         ok: false,
         stdout: '',
         stderr: '',
-        error: 'The Python runtime is unavailable.',
+        error: 'محیط اجرای پایتون در دسترس نیست.',
         durationMs: 0,
       };
     }
@@ -223,7 +229,7 @@ class PythonRuntime {
     return new Promise<RunResult>((resolve) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        const message = `Execution stopped after ${Math.round(timeoutMs / 1000)} seconds. Check for an infinite loop or a blocking input() call.`;
+        const message = `اجرا پس از ${Math.round(timeoutMs / 1000)} ثانیه متوقف شد. حلقهٔ بی‌پایان یا محاسبهٔ بسیار طولانی را بررسی کن.`;
         this.hardReset(message);
         resolve({
           ok: false,
@@ -240,8 +246,19 @@ class PythonRuntime {
     });
   };
 
+  /** Stops the current run, or a load that has not produced a run yet. */
+  cancel = (message = 'اجرا متوقف شد.'): boolean => {
+    if (this.pending.size === 0 && this.status !== 'loading') return false;
+    this.clearLoadTimer();
+    this.terminateWorker();
+    this.rejectReady(new Error(message));
+    this.failPending(message, true);
+    this.setStatus('idle');
+    return true;
+  };
+
   retry = async (): Promise<void> => {
-    this.hardReset('Runtime restarted.');
+    this.hardReset('محیط اجرا دوباره راه‌اندازی شد.');
     try {
       await this.ensure();
     } catch {
@@ -260,10 +277,18 @@ class PythonRuntime {
   dispose = (): void => {
     this.clearLoadTimer();
     this.terminateWorker();
-    this.failPending('The Python runtime was disposed.');
+    this.rejectReady(new Error('محیط اجرای پایتون آزاد شد.'));
+    this.failPending('محیط اجرای پایتون آزاد شد.');
     this.listeners.clear();
-    this.setStatus('idle');
+    this.status = 'idle';
+    this.lastError = undefined;
   };
+}
+
+export function defaultWorkerFactory(): Worker {
+  return new Worker(new URL('../workers/pyodide.worker.ts', import.meta.url), {
+    type: 'module',
+  });
 }
 
 export const pythonRuntime = new PythonRuntime();

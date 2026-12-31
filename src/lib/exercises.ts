@@ -11,9 +11,58 @@ export function normaliseOutput(text: string): string {
     .replace(/\n+$/, '');
 }
 
+const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
 export function normaliseShortAnswer(text: string): string {
-  const collapsed = text.toLowerCase().replace(/\s+/g, ' ').trim();
-  return collapsed.replace(/[.!?]+$/g, '').trim();
+  const trimmed = text
+    .trim()
+    .replace(/^`+(.*)`+$/s, '$1')
+    .replace(/^["'](.*)["']$/s, '$1')
+    .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/ة/g, 'ه')
+    .replace(/[\u200c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ')
+    .replace(/[\u064B-\u0652\u0640]/g, '');
+  const collapsed = trimmed.toLowerCase().replace(/\s+/g, ' ').trim();
+  return collapsed.replace(/[.!?؟؛]+$/g, '').trim();
+}
+
+export interface OutputComparison {
+  match: boolean;
+  predicted: string;
+  actual: string;
+  firstDifference?: { line: number; predicted: string; actual: string };
+}
+
+/** Compares a learner prediction with the real program output, line by line. */
+export function compareOutput(predicted: string, actual: string): OutputComparison {
+  const normalisedPrediction = normaliseOutput(predicted);
+  const normalisedActual = normaliseOutput(actual);
+  const predictionLines = normalisedPrediction.split('\n');
+  const actualLines = normalisedActual.split('\n');
+  const length = Math.max(predictionLines.length, actualLines.length);
+
+  for (let index = 0; index < length; index += 1) {
+    const predictionLine = predictionLines[index] ?? '';
+    const actualLine = actualLines[index] ?? '';
+    if (predictionLine !== actualLine) {
+      return {
+        match: false,
+        predicted: normalisedPrediction,
+        actual: normalisedActual,
+        firstDifference: { line: index + 1, predicted: predictionLine, actual: actualLine },
+      };
+    }
+  }
+
+  return {
+    match: normalisedPrediction === normalisedActual,
+    predicted: normalisedPrediction,
+    actual: normalisedActual,
+  };
 }
 
 export function checkMultipleChoice(exercise: Extract<Exercise, { type: 'multiple-choice' }>, index: number): boolean {
@@ -103,7 +152,7 @@ export function checkCodeExercise(
   if (result.timedOut) {
     return {
       passed: false,
-      message: 'Execution timed out. Check for an infinite loop or a call to input().',
+      message: 'زمان اجرا تمام شد. حلقهٔ بی‌پایان یا محاسبهٔ بسیار طولانی را بررسی کن.',
       result,
     };
   }
@@ -123,23 +172,19 @@ export function checkCodeExercise(
     outputMatched !== false;
 
   if (passed) {
-    return { passed: true, message: 'All checks passed.', result, outputMatched, testsPassed: testsPassed ?? undefined };
-  }
-
-  if (!result.ok) {
     return {
-      passed: false,
-      message: result.error || 'The program stopped with an error.',
+      passed: true,
+      message: 'همهٔ بررسی‌ها پاس شدند.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
     };
   }
 
-  if (outputMatched === false) {
+  if (!result.ok) {
     return {
       passed: false,
-      message: 'Output does not match the expected output yet.',
+      message: result.error || 'برنامه با خطا متوقف شد.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
@@ -150,16 +195,36 @@ export function checkCodeExercise(
   if (/SyntaxError|IndentationError/.test(trace)) {
     return {
       passed: false,
-      message: 'The code has a syntax error. Read the traceback below.',
+      message: 'کد خطای نحوی دارد. ردپای خطا را پایین بخوان.',
       result,
       outputMatched,
       testsPassed: testsPassed ?? undefined,
     };
   }
 
+  if (outputMatched === false) {
+    return {
+      passed: false,
+      message: 'خروجی هنوز با خروجی مورد انتظار یکی نیست.',
+      result,
+      outputMatched,
+      testsPassed: testsPassed ?? undefined,
+    };
+  }
+
+  if (testsPassed === null && exercise.tests.trim().length > 0) {
+    return {
+      passed: false,
+      message: 'بررسی‌های پنهان کامل نشدند. خروجی را پایین بخوان.',
+      result,
+      outputMatched,
+      testsPassed: undefined,
+    };
+  }
+
   return {
     passed: false,
-    message: 'One or more assertions failed. Read the traceback below.',
+    message: 'یک یا چند ادعا شکست خوردند. ردپای خطا را پایین بخوان.',
     result,
     outputMatched,
     testsPassed: testsPassed ?? undefined,

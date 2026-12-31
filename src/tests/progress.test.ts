@@ -30,6 +30,16 @@ function makeLesson(exerciseCount = 2): Lesson {
     objectives: [],
     prerequisites: [],
     skills: ['Testing'],
+    analogy: 'A familiar comparison for the test lesson.',
+    keyTerms: [{ term: 'Term', definition: 'A definition used by the test.' }],
+    walkthrough: {
+      description: 'A walkthrough used by the test.',
+      lines: [{ code: 'x = 1', explanation: 'Bind x to one.' }],
+    },
+    commonMistakes: [{ mistake: 'A mistake.', fix: 'A fix.' }],
+    recap: ['A recap line.'],
+    nextSteps: ['A next step.'],
+    references: [{ title: 'Python docs', url: 'https://docs.python.org/3/' }],
     stages: { understand: [], analyze: [], build: [], verify: [] },
     perspectives: { beginner: '', intermediate: '', advanced: '' },
     examples: [],
@@ -253,7 +263,7 @@ describe('progress engine', () => {
     storage.setItem(PROGRESS_KEY, '{not json');
     const result = loadProgress(storage, NOW);
     expect(result.recovered).toBe(true);
-    expect(result.error).toContain('Could not read saved progress');
+    expect(result.error).toContain('خواندن پیشرفت ذخیره‌شده ممکن نشد');
     expect(result.state.lessons).toEqual({});
   });
 
@@ -262,7 +272,7 @@ describe('progress engine', () => {
     storage.setItem(PROGRESS_KEY, '[]');
     const result = loadProgress(storage, NOW);
     expect(result.recovered).toBe(true);
-    expect(result.error).toContain('not a valid object');
+    expect(result.error).toContain('شیء معتبری نبود');
     expect(result.state.lessons).toEqual({});
   });
 
@@ -276,6 +286,6 @@ describe('progress engine', () => {
     };
     const result = saveProgress(emptyProgress(NOW), failing);
     expect(result.ok).toBe(false);
-    expect(result.error).toContain('tab only');
+    expect(result.error).toContain('این زبانه');
   });
 });

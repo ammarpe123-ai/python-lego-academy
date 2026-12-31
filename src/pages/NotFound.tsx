@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function NotFound() {
+  useDocumentTitle('صفحه پیدا نشد');
   return (
     <div className="page">
       <div className="container narrow not-found">
-        <span className="eyebrow">404</span>
-        <h1>This brick is not in the wall.</h1>
+        <span className="eyebrow">۴۰۴</span>
+        <h1>این آجر در دیوار نیست.</h1>
         <p>
-          The page or lesson you requested does not exist. It may have been renamed, or the link
-          may be incomplete.
+          صفحه یا درسی که خواستی وجود ندارد. ممکن است نامش عوض شده باشد یا پیوند ناقص باشد.
         </p>
         <div className="button-row">
           <Link className="button button-primary" to="/curriculum">
-            Browse the curriculum
+            دیدن برنامهٔ درسی
           </Link>
           <Link className="button button-secondary" to="/">
-            Return home
+            بازگشت به خانه
           </Link>
         </div>
       </div>

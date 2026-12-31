@@ -1,4 +1,7 @@
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lessons } from '../data/lessons';
 import { normaliseOutput } from '../lib/exercises';
@@ -11,6 +14,7 @@ interface PythonCase {
 }
 
 const cases: PythonCase[] = [];
+const starterCases: PythonCase[] = [];
 
 for (const lesson of lessons) {
   for (const example of lesson.examples) {
@@ -26,6 +30,12 @@ for (const lesson of lessons) {
       cases.push({
         label: `${lesson.id}/exercise/${exercise.id}/solution`,
         code: exercise.solution,
+        tests: exercise.tests,
+        expectedOutput: exercise.expectedOutput,
+      });
+      starterCases.push({
+        label: `${lesson.id}/exercise/${exercise.id}/starter`,
+        code: exercise.starterCode,
         tests: exercise.tests,
         expectedOutput: exercise.expectedOutput,
       });
@@ -81,33 +91,49 @@ for case in cases:
 print(json.dumps(results))
 `;
 
+interface PythonResult {
+  label: string;
+  ok: boolean;
+  error: string;
+  stdout: string;
+}
+
+function runPythonCases(input: PythonCase[]): PythonResult[] {
+  const workingDirectory = mkdtempSync(join(tmpdir(), 'python-bricks-content-'));
+  const run = spawnSync('python3', ['-c', harness], {
+    input: JSON.stringify(input),
+    encoding: 'utf8',
+    timeout: 60_000,
+    cwd: workingDirectory,
+  });
+  rmSync(workingDirectory, { recursive: true, force: true });
+
+  expect(run.error, run.error?.message).toBeUndefined();
+  expect(run.status, run.stderr).toBe(0);
+
+  const results = JSON.parse(run.stdout) as PythonResult[];
+  expect(results).toHaveLength(input.length);
+  return results;
+}
+
 describe('authored Python content', () => {
   it('has executable examples and exercise solutions', () => {
     expect(cases.length).toBeGreaterThan(0);
+    expect(starterCases.length).toBeGreaterThan(0);
   });
 
   (hasPython ? it : it.skip)('runs every example and solution with python3', () => {
-    const run = spawnSync('python3', ['-c', harness], {
-      input: JSON.stringify(cases),
-      encoding: 'utf8',
-      timeout: 60_000,
-    });
-
-    expect(run.error, run.error?.message).toBeUndefined();
-    expect(run.status, run.stderr).toBe(0);
-
-    const results = JSON.parse(run.stdout) as Array<{
-      label: string;
-      ok: boolean;
-      error: string;
-      stdout: string;
-    }>;
-
-    expect(results).toHaveLength(cases.length);
-
-    const failures = results.filter((result) => !result.ok);
+    const failures = runPythonCases(cases).filter((result) => !result.ok);
     expect(
       failures.map((failure) => `${failure.label}\n${failure.error}`).join('\n---\n'),
+    ).toBe('');
+  });
+
+  (hasPython ? it : it.skip)('keeps every code starter failing until it is repaired', () => {
+    const passingStarters = runPythonCases(starterCases).filter((result) => result.ok);
+    expect(
+      passingStarters.map((result) => result.label).join('\n'),
+      'a starter must not pass the hidden checks before the learner changes it',
     ).toBe('');
   });
 

@@ -1,3 +1,5 @@
+import { faNum } from '../i18n/fa';
+
 export function ProgressBar({
   value,
   label,
@@ -17,10 +19,11 @@ export function ProgressBar({
         aria-valuemax={100}
         aria-valuenow={clamped}
         aria-label={label}
+        aria-valuetext={`${faNum(clamped)} درصد`}
       >
         <span className="progress-fill" style={{ width: `${clamped}%` }} />
       </div>
-      <span className="progress-label">{clamped}%</span>
+      <span className="progress-label">{faNum(clamped)}٪</span>
     </div>
   );
 }

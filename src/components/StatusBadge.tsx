@@ -1,36 +1,22 @@
 import type { BookStatus } from '../types';
 import type { LessonStatus } from '../lib/progress';
-
-const lessonLabels: Record<LessonStatus, string> = {
-  'not-started': 'Not started',
-  reading: 'Reading',
-  practiced: 'Practicing',
-  mastered: 'Mastered',
-};
-
-const lessonTones: Record<LessonStatus, string> = {
-  'not-started': 'neutral',
-  reading: 'blue',
-  practiced: 'yellow',
-  mastered: 'green',
-};
+import {
+  BOOK_STATUS_LABELS,
+  BOOK_STATUS_TONES,
+  LESSON_STATUS_LABELS,
+  LESSON_STATUS_TONES,
+} from '../i18n/labels';
 
 export function LessonStatusBadge({ status }: { status: LessonStatus }) {
-  return <span className={`badge badge-${lessonTones[status]}`}>{lessonLabels[status]}</span>;
+  return (
+    <span className={`badge badge-${LESSON_STATUS_TONES[status]}`}>
+      {LESSON_STATUS_LABELS[status]}
+    </span>
+  );
 }
 
-const bookLabels: Record<BookStatus, string> = {
-  authored: 'Lessons available',
-  outline: 'Outlined',
-  planned: 'Planned',
-};
-
-const bookTones: Record<BookStatus, string> = {
-  authored: 'green',
-  outline: 'yellow',
-  planned: 'neutral',
-};
-
 export function BookStatusBadge({ status }: { status: BookStatus }) {
-  return <span className={`badge badge-${bookTones[status]}`}>{bookLabels[status]}</span>;
+  return (
+    <span className={`badge badge-${BOOK_STATUS_TONES[status]}`}>{BOOK_STATUS_LABELS[status]}</span>
+  );
 }

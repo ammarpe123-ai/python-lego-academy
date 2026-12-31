@@ -116,14 +116,14 @@ export function loadProgress(storage: StorageLike, now = new Date().toISOString(
       return {
         state: emptyProgress(now),
         recovered: true,
-        error: 'Saved progress was not a valid object. Starting fresh.',
+        error: 'پیشرفت ذخیره‌شده شیء معتبری نبود. از نو شروع می‌شود.',
       };
     }
     if (parsed.version !== PROGRESS_VERSION) {
       return {
         state: emptyProgress(now),
         recovered: true,
-        error: 'Saved progress used an older format and could not be migrated. Starting fresh.',
+        error: 'پیشرفت ذخیره‌شده قالب قدیمی‌تری داشت و قابل مهاجرت نبود. از نو شروع می‌شود.',
       };
     }
     return { state: sanitiseProgress(parsed, now), recovered: false };
@@ -133,8 +133,8 @@ export function loadProgress(storage: StorageLike, now = new Date().toISOString(
       recovered: true,
       error:
         error instanceof Error
-          ? `Could not read saved progress: ${error.message}`
-          : 'Could not read saved progress.',
+          ? `خواندن پیشرفت ذخیره‌شده ممکن نشد: ${error.message}`
+          : 'خواندن پیشرفت ذخیره‌شده ممکن نشد.',
     };
   }
 }
@@ -151,8 +151,8 @@ export function saveProgress(state: ProgressState, storage: StorageLike): SaveRe
   } catch (error) {
     const message =
       error instanceof Error && error.name === 'QuotaExceededError'
-        ? 'Browser storage is full. Progress is kept for this tab only.'
-        : 'Could not save progress in this browser. Progress is kept for this tab only.';
+        ? 'حافظهٔ مرورگر پر است. پیشرفت فقط برای این زبانه نگه داشته می‌شود.'
+        : 'ذخیرهٔ پیشرفت در این مرورگر ممکن نشد. پیشرفت فقط برای این زبانه نگه داشته می‌شود.';
     return { ok: false, error: message };
   }
 }
@@ -162,7 +162,7 @@ export function clearProgress(storage: StorageLike): SaveResult {
     storage.removeItem(PROGRESS_KEY);
     return { ok: true };
   } catch {
-    return { ok: false, error: 'Could not clear saved progress.' };
+    return { ok: false, error: 'پاک کردن پیشرفت ذخیره‌شده ممکن نشد.' };
   }
 }
 

@@ -58,9 +58,9 @@ The app is a single-page application using `HashRouter`:
 - `Block` is a discriminated union: paragraphs, headings, lists, callouts, code, output, tables, and numbered steps.
 - `Exercise` is a discriminated union: `multiple-choice`, `predict-output`, `short-answer`, `code`, and `debug`.
 
-`src/data/curriculum.ts` is the single source of truth for the roadmap. `src/data/lessons/index.ts` builds the lesson registry and verifies that every published lesson maps to a real book and chapter. Curriculum tests assert the reverse link as well.
+`src/data/curriculum.ts` is the single source of truth for the roadmap, including each book’s `levelId`. `src/data/levels.ts` defines the seven levels, their prerequisites, gates, and revision guidance. `src/data/lessons/index.ts` merges authored lesson bodies with their teaching guides and extra practice, then verifies that every published lesson maps to a real book and chapter. Curriculum tests assert the reverse link as well.
 
-Status is data, not decoration. Books 3-12 are `outline`; the UI labels them as planned and does not invent lesson links.
+Status is data, not decoration. Book 3 now exposes all four authored lessons. Book 4 is `authored` and exposes its first five lessons across four chapters; its final chapter is still labelled as planned. Books 5-12 are `outline`; the UI does not invent lesson links.
 
 ## Learning state machine
 
@@ -195,14 +195,15 @@ There is no hidden event tracking. Opening a lesson cannot earn an achievement.
 
 The test suite has two layers:
 
-1. **Pure logic tests** in Node: progress transitions, exercise validation, curriculum integrity, analytics, and storage failure modes.
+1. **Pure logic tests** in Node: progress transitions, exercise validation, curriculum integrity, seven-level gating, assessment scoring, runtime lifecycle, analytics, and storage failure modes.
 2. **Content execution tests**: every authored example and exercise solution is executed with `python3`, with assertions and expected stdout checked. This catches lesson code that is syntactically valid but wrong.
 
 The Python content suite skips if `python3` is unavailable, so `npm test` still works in a minimal Node-only environment. CI uses `ubuntu-latest`, which provides Python.
 
 ## Trade-offs and future work
 
-- **Content depth over breadth.** Two books with 9 authored lessons are more useful than 12 empty books. Books 3-12 need lesson authoring and tests.
+- **Content depth over breadth.** Three complete books plus the first five Level 3 lessons (23 lessons, 156 exercises) are more useful than 12 empty books. Levels 3-6 still need substantial lesson authoring and tests.
+- **Seven levels are a navigation contract, not a completion claim.** The level map derives availability from authored lessons, so an outlined level cannot appear complete.
 - **Runtime cost.** Pyodide is roughly 10-15 MB on first load. It is loaded lazily and only when a learner runs code. A future release could self-host the runtime for offline use, at the cost of repository size and cache management.
 - **No package installer UI.** The base runtime includes the standard library. Allowing arbitrary package installation would increase load time, failure modes, and security surface. It is deliberately out of scope.
 - **No accounts or sync.** Progress is per browser. Export/import could be added later without a backend.

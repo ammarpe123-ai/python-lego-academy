@@ -1,5 +1,14 @@
 export type Level = 'beginner' | 'intermediate' | 'advanced' | 'expert';
 
+export const LEVEL_BAND_LABELS: Record<Level, string> = {
+  beginner: 'مقدماتی',
+  intermediate: 'میانی',
+  advanced: 'پیشرفته',
+  expert: 'تخصصی',
+};
+
+export type LevelId = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
 export type BookStatus = 'authored' | 'outline' | 'planned';
 
 export type Stage = 'understand' | 'analyze' | 'build' | 'verify';
@@ -8,24 +17,24 @@ export const STAGES: Stage[] = ['understand', 'analyze', 'build', 'verify'];
 
 export const STAGE_META: Record<Stage, { label: string; short: string; description: string }> = {
   understand: {
-    label: 'Understand',
-    short: '01',
-    description: 'Build the mental model before touching syntax.',
+    label: 'فهمیدن',
+    short: '۰۱',
+    description: 'پیش از دست زدن به نحو زبان، مدل ذهنی را بساز.',
   },
   analyze: {
-    label: 'Analyze',
-    short: '02',
-    description: 'Read code closely, predict behaviour, and find weak spots.',
+    label: 'تحلیل',
+    short: '۰۲',
+    description: 'کد را دقیق بخوان، رفتارش را پیش‌بینی کن و نقطه‌های ضعف را پیدا کن.',
   },
   build: {
-    label: 'Build',
-    short: '03',
-    description: 'Write working code with the concept you just learned.',
+    label: 'ساختن',
+    short: '۰۳',
+    description: 'با مفهومی که تازه یاد گرفتی، کد کارکننده بنویس.',
   },
   verify: {
-    label: 'Verify',
-    short: '04',
-    description: 'Prove understanding with graded exercises, not by skimming.',
+    label: 'اثبات',
+    short: '۰۴',
+    description: 'فهم را با تمرین‌های نمره‌دار ثابت کن، نه با رد کردن سریع متن.',
   },
 };
 
@@ -53,10 +62,37 @@ export interface Book {
   title: string;
   tagline: string;
   level: Level;
+  levelId: LevelId;
   status: BookStatus;
   summary: string;
   skills: string[];
   chapters: Chapter[];
+}
+
+export interface KeyTerm {
+  term: string;
+  definition: string;
+}
+
+export interface WalkthroughLine {
+  code: string;
+  explanation: string;
+}
+
+export interface Walkthrough {
+  description: string;
+  lines: WalkthroughLine[];
+}
+
+export interface CommonMistake {
+  mistake: string;
+  fix: string;
+}
+
+export interface Reference {
+  title: string;
+  url: string;
+  note?: string;
 }
 
 export interface CodeExample {
@@ -76,6 +112,8 @@ export interface ExerciseBase {
   hints: string[];
   solution: string;
   explanation: string;
+  /** Independent practice that is not a near-copy of a worked example. */
+  independent?: boolean;
 }
 
 export type ExerciseType =
@@ -90,6 +128,8 @@ export type Exercise =
       type: 'multiple-choice';
       options: string[];
       correctIndex: number;
+      /** One explanation per option, including why each distractor is wrong. */
+      optionExplanations?: string[];
     })
   | (ExerciseBase & {
       type: 'predict-output';
@@ -107,7 +147,19 @@ export type Exercise =
       expectedOutput?: string;
     });
 
-export interface Lesson {
+export interface LessonGuide {
+  /** A familiar, everyday comparison that carries the core idea. */
+  analogy: string;
+  keyTerms: KeyTerm[];
+  /** Every line of a short program, explained in plain language. */
+  walkthrough: Walkthrough;
+  commonMistakes: CommonMistake[];
+  recap: string[];
+  nextSteps: string[];
+  references: Reference[];
+}
+
+export interface LessonCore {
   id: string;
   bookId: string;
   chapterId: string;
@@ -127,4 +179,8 @@ export interface Lesson {
   };
   examples: CodeExample[];
   exercises: Exercise[];
+  /** زبان محتوای درس؛ متن انگلیسی با lang="en" و جهت LTR ارائه می‌شود. */
+  contentLocale?: 'fa' | 'en';
 }
+
+export interface Lesson extends LessonCore, LessonGuide {}

@@ -4,7 +4,7 @@ This document exists so the product does not overstate what it is. It is part of
 
 ## Curriculum coverage
 
-- **Two books contain authored lessons; they are not complete textbooks.** Books 1 and 2 contain nine complete lessons and thirty-six graded exercises. Books 3-12 are chapter outlines only.
+- **Three books are complete in content and five Level 3 lessons are authored; this is not a complete textbook set.** Books 1-3 contain eighteen complete lessons; Book 4 contains five complete Level 3 lessons. Together they publish twenty-three lessons and one hundred fifty-six graded exercises. Level 0 contains the absolute-beginner path; Level 1 contains core Python; Level 2 is complete in content with objects, composition, inheritance, the data model, and dataclasses; Level 3 has begun with generators, decorators, context managers, typing/protocols, and concurrency/async I/O. The rest of Level 3 and Levels 4-6 remain chapter outlines with stated mastery gates, and Books 5-12 are chapter outlines only.
 - **No certificate, accreditation, or credential** is offered. Progress is local and informal.
 - **Lesson depth varies by topic.** Each lesson includes the required teaching structure, but a twenty-five-minute lesson cannot replace a textbook or supervised practice.
 - **The curriculum is a sequence, not a guarantee of job readiness.** Later books need substantial authoring and review.
@@ -15,10 +15,10 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 
 - **First run downloads roughly 10-15 MB** from jsDelivr. Slow networks will see a delay, and the CDN must be reachable.
 - **The base runtime is the Python standard library.** Third-party packages are not preloaded. NumPy, Pandas, FastAPI, scikit-learn, and PyTorch are named in the roadmap but are not available in this lab.
-- **No interactive `input()`.** The lab is not connected to a terminal. Programs must use variables or embedded sample data.
+- **No interactive `input()`.** The lab is not connected to a terminal. `input()` raises a clear error immediately. Programs must use variables or embedded sample data.
 - **No persistent files.** The Pyodide virtual filesystem is in memory. Files disappear when the worker is terminated or the page is closed.
-- **One worker session is reused across lab runs.** Variables can persist between runs until the worker is reset or a timeout occurs. Exercise checks execute learner code in a fresh namespace, so exercise results do not depend on earlier lab state.
-- **Exercise checks time out after 12 seconds; Lab runs after 15 seconds.** A timeout terminates the worker. This stops accidental infinite loops, but also discards the Python session. The next run reloads Pyodide.
+- **Every run starts with a fresh namespace.** Variables do not persist between runs, so a program must define everything it needs. Exercise checks also run in a fresh namespace.
+- **Exercise checks time out after 12 seconds; Lab runs after 15 seconds.** A timeout terminates the worker and the next run reloads Pyodide. The Lab also offers a Cancel run button for tight loops; cancellation discards the session in the same way.
 - **Memory is bounded by the browser tab.** Large allocations can crash or freeze the tab despite the timeout.
 - **No threads or multiprocessing guarantees.** Some CPython features behave differently under WebAssembly. The curriculum does not rely on them.
 - **No package installer.** The lab does not expose a UI for installing packages. Only modules available in the loaded Pyodide distribution can be imported; native extensions that Pyodide does not ship are unavailable.
@@ -28,7 +28,7 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 - **Client-side execution is not a security sandbox.** WebAssembly isolates Python from the host operating system, but learner code runs in the browser under the page origin. It can use whatever browser and JavaScript interfaces Pyodide exposes.
 - **Do not run untrusted code.** The lab is for learning, not for safely executing code from strangers.
 - **There is no server execution.** No code is uploaded. This reduces server-side risk but does not make arbitrary code safe in the browser.
-- **Hidden exercise tests are shipped to the client.** A determined learner can inspect the bundle and find them. This is a learning tool, not an exam proctoring system.
+- **Hidden exercise tests are shipped to the client.** A determined learner can inspect the bundle and find them. Visible acceptance tests are shown in lesson prose; evaluator assertions, including edge cases, are kept out of the rendered UI but are not secret from a determined learner. Mastery is therefore client-side evidence, not a proctored exam. A trusted evaluator would require server-side grading, which this static app does not have.
 - **No authentication or authorisation.** There are no accounts, roles, or protected resources.
 - **No analytics or tracking.** Progress stays in `localStorage`.
 
@@ -70,11 +70,11 @@ The Python Lab and code exercises use Pyodide 0.27.7 inside a Web Worker.
 
 ## Known product gaps
 
-- Only nine lessons exist; Books 3-12 need authored lessons and tests.
+- Only twenty-three lessons exist: seven in Level 0, seven in Level 1, four in Level 2, and five in Level 3. Levels 3-6 need substantially more authored lessons, exercises, and tests.
 - No search, bookmarks, notes, or spaced repetition.
 - No export/import of progress.
 - No lesson-level discussion, hints analytics, or teacher dashboard.
 - No automated visual regression tests.
-- No end-to-end browser test in CI; the Pyodide path is verified manually and through unit tests of the client logic.
+- No end-to-end browser test in CI; the Pyodide path is verified manually in a real browser and through unit tests of the client lifecycle and content. The browser checks are recorded in the pull request, not automated.
 - No syntax highlighting in the editor.
 - No dark/light theme switch; the product is intentionally dark.

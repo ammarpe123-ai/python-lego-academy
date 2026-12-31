@@ -1,6 +1,8 @@
 # Curriculum map
 
-The roadmap has twelve books. Two books contain authored lessons in this release; together they publish nine complete lessons. The other ten have real chapter outlines but no lesson content yet.
+> The long-term planning reference is [`CURRICULUM_MASTER_ROADMAP.md`](CURRICULUM_MASTER_ROADMAP.md). A title in that roadmap is not an authored lesson and does not imply integration into the site; authored counts below come only from lessons actually wired into the curriculum.
+
+The roadmap has twelve books across seven levels. Books 1-3 are complete in content in this release; Book 4 starts with five complete Level 3 lessons. Together they publish twenty-three complete lessons and one hundred fifty-six graded exercises. The other eight books have real chapter outlines but no lesson content yet; Book 4's final chapter is also outlined only.
 
 Status meanings:
 
@@ -9,18 +11,18 @@ Status meanings:
 
 | # | Book | Level | Chapters | Authored lessons | Status |
 | --- | --- | --- | ---: | ---: | --- |
-| 1 | Programming Foundations | Beginner | 3 | 5 | Authored |
-| 2 | Python Core | Beginner | 2 | 4 | Authored |
-| 3 | Object-Oriented Python | Intermediate | 4 | 0 | Outline |
-| 4 | Advanced Python | Advanced | 5 | 0 | Outline |
-| 5 | Algorithms & Data Structures | Intermediate | 5 | 0 | Outline |
-| 6 | Professional Software Engineering | Intermediate | 5 | 0 | Outline |
-| 7 | Backend Engineering | Advanced | 5 | 0 | Outline |
-| 8 | Data Engineering | Advanced | 4 | 0 | Outline |
-| 9 | Machine Learning | Advanced | 4 | 0 | Outline |
-| 10 | Deep Learning | Advanced | 4 | 0 | Outline |
-| 11 | AI Engineering | Advanced | 4 | 0 | Outline |
-| 12 | Senior Engineering Laboratory | Advanced | 4 | 0 | Outline |
+| 1 | Programming Foundations | Level 0: First Steps | 4 | 7 | Authored |
+| 2 | Python Core | Level 1: Core Python | 4 | 7 | Authored |
+| 3 | Object-Oriented Python | Level 2: Objects and Data Modelling | 4 | 4 | Authored |
+| 4 | Advanced Python | Level 3: Advanced Python and Algorithms | 5 | 5 | Authored (partial) |
+| 5 | Algorithms & Data Structures | Level 3: Advanced Python and Algorithms | 5 | 0 | Outline |
+| 6 | Professional Software Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
+| 7 | Backend Engineering | Level 4: Professional and Backend Engineering | 5 | 0 | Outline |
+| 8 | Data Engineering | Level 5: Data and Machine Learning Engineering | 4 | 0 | Outline |
+| 9 | Machine Learning | Level 5: Data and Machine Learning Engineering | 4 | 0 | Outline |
+| 10 | Deep Learning | Level 6: AI, Deep Learning and Senior Practice | 4 | 0 | Outline |
+| 11 | AI Engineering | Level 6: AI, Deep Learning and Senior Practice | 4 | 0 | Outline |
+| 12 | Senior Engineering Laboratory | Level 6: AI, Deep Learning and Senior Practice | 4 | 0 | Outline |
 
 ## Book 1: Programming Foundations
 
@@ -30,11 +32,12 @@ Status meanings:
 
 | Chapter | Lessons |
 | --- | --- |
-| 1. Thinking in Programs | What a Program Really Is; Algorithms: Precise Steps |
+| 1. Thinking in Programs | Run Python and Print Your First Line; What a Program Really Is; Algorithms: Precise Steps |
 | 2. Data and Decisions | Values, Types, and Names; Control Flow: Decisions and Loops |
-| 3. Trustworthy Programs | Reading Errors and Debugging |
+| 3. Reusable Steps | First Functions: Name a Job |
+| 4. Trustworthy Programs | Reading Errors and Debugging |
 
-Every lesson has four graded exercises: a concept check, a predict-output task, a short-answer task, and a code or debugging task.
+Every lesson has eight graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
 
 ## Book 2: Python Core
 
@@ -44,28 +47,34 @@ Every lesson has four graded exercises: a concept check, a predict-output task, 
 
 | Chapter | Lessons |
 | --- | --- |
-| 1. Core Collections | Lists and Tuples; Dictionaries and Sets |
+| 1. Core Collections | Strings in Depth; Lists and Tuples; Dictionaries and Sets |
 | 2. Functions and Modules | Functions as Building Blocks; Modules and the Standard Library |
+| 3. Files and Failures | Files and Exceptions |
+| 4. Testing Your Work | Testing Your Work with assert |
 
-Every lesson has four graded exercises: a concept check, a predict-output task, a short-answer task, and a code task.
+Every lesson has eight graded exercises: concept checks, a predict-output task checked by a real run, a short-answer task, code writing, a debugging repair, and an independent task.
 
-## Books 3-12: chapter outlines
+## Books 4-12: chapter outlines
 
 These outlines are commitments about sequence, not claims of finished lessons.
 
-### Book 3: Object-Oriented Python
+### Book 3: Object-Oriented Python (complete in content)
 
-1. Objects and Classes
-2. Composition and Inheritance
-3. The Python Data Model
-4. Designing with Dataclasses
+All four Level 2 lessons are authored and tested. They are written directly in Persian and cover classes, instances, `self`, `__init__`, instance state, invariants, composition, delegation, dependency injection, inheritance, `super()`, the Python data model, dunder methods, iteration, equality and hashing, dataclasses, validation, frozen value objects, and real assertion-based exercises:
 
-### Book 4: Advanced Python
+1. Objects and Classes — authored
+2. Composition and Inheritance — authored
+3. The Python Data Model — authored
+4. Designing with Dataclasses — authored
 
-1. Iterators and Generators
-2. Decorators and Context Managers
-3. Typing and Protocols
-4. Concurrency and Async I/O
+### Book 4: Advanced Python (partial)
+
+The first five lessons are authored and tested in Persian. **Generators** covers `yield`, lazy evaluation, pipelines, `itertools`, and resource cleanup. **Decorators** covers higher-order functions, closures, `functools.wraps`, parameterized decorators, and design limits. **Context Managers** covers `__enter__`/`__exit__`, `contextlib`, exception suppression, and `ExitStack`. **Typing and Protocols** covers annotations, Generic, Protocol, TypedDict, narrowing, and runtime validation. **Concurrency and Async I/O** covers coroutines, gather, TaskGroup, timeouts, cancellation, semaphores, and thread/process choices. The final chapter remains an outline:
+
+1. Iterators and Generators — authored
+2. Decorators and Context Managers — both lessons authored
+3. Typing and Protocols — authored
+4. Concurrency and Async I/O — authored
 5. Metaprogramming and Performance
 
 ### Book 5: Algorithms & Data Structures
@@ -158,8 +167,11 @@ A new lesson is not ready to publish until it has:
 - at least three objectives and any prerequisites;
 - non-empty content for all four stages;
 - at least one worked example with expected output where output is meaningful;
+- an everyday analogy, at least four defined key terms, and a line-by-line walkthrough;
+- at least two common mistakes with fixes, a recap, next steps, and two official Python references;
 - beginner, intermediate, and advanced perspectives;
-- at least one exercise of each intended type, with hints, a solution, and an explanation;
+- at least one exercise of each type, at least one debugging repair, and at least one independent task, all with hints, a solution, and an explanation;
+- multiple-choice questions with correct option indices and, where provided, feedback for every option;
 - code exercises with executable tests, not source-text matching;
 - a successful run of `npm test`, including the Python content execution suite;
 - correct links from `curriculum.ts` and the lesson registry.

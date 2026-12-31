@@ -1,4 +1,5 @@
 :root {
+  /* ---------- رنگ‌های پایه ---------- */
   --navy-950: #060b14;
   --navy-900: #0b1220;
   --navy-850: #0e1728;
@@ -6,33 +7,116 @@
   --navy-700: #1a2942;
   --navy-600: #243858;
   --python-blue: #3776ab;
-  --python-blue-bright: #4b9fe1;
-  --blue-soft: #8cc6ff;
+  --python-blue-bright: #5aa9e8;
+  --blue-soft: #a6d5ff;
   --brick-yellow: #ffd43b;
   --brick-yellow-deep: #e6b800;
   --brick-yellow-soft: #ffe89a;
-  --text: #e8eefc;
-  --text-soft: #c4d1e8;
-  --muted: #9fb0cc;
-  --muted-strong: #b8c6de;
-  --line: rgba(159, 176, 204, 0.18);
-  --line-strong: rgba(159, 176, 204, 0.32);
-  --success: #43d17a;
-  --success-soft: rgba(67, 209, 122, 0.14);
-  --danger: #ff7a7a;
-  --danger-soft: rgba(255, 122, 122, 0.12);
-  --warning: #ffb84d;
-  --warning-soft: rgba(255, 184, 77, 0.12);
-  --info-soft: rgba(75, 159, 225, 0.12);
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 22px;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono",
-    monospace;
-  --container: 1120px;
+
+  /* ---------- توکن‌های معنایی ---------- */
+  --pb-color-canvas: #080d17;
+  --pb-color-bg: var(--navy-900);
+  --pb-color-surface: #0f1a2c;
+  --pb-color-surface-raised: #142238;
+  --pb-color-surface-sunken: #070d17;
+  --pb-color-border: rgba(166, 190, 224, 0.18);
+  --pb-color-border-strong: rgba(166, 190, 224, 0.34);
+  --pb-color-text: #edf2fd;
+  --pb-color-text-muted: #c2d0e7;
+  --pb-color-text-subtle: #9fb0cc;
+  --pb-color-primary: var(--brick-yellow);
+  --pb-color-primary-strong: #ffdf6e;
+  --pb-color-on-primary: #171103;
+  --pb-color-accent: var(--python-blue-bright);
+  --pb-color-accent-soft: rgba(90, 169, 232, 0.14);
+  --pb-color-success: #4fdd8a;
+  --pb-color-success-soft: rgba(79, 221, 138, 0.14);
+  --pb-color-warning: #ffc266;
+  --pb-color-warning-soft: rgba(255, 194, 102, 0.13);
+  --pb-color-danger: #ff8b8b;
+  --pb-color-danger-soft: rgba(255, 139, 139, 0.12);
+  --pb-color-focus: #ffe27a;
+  --pb-color-selection: #ffd43b;
+  --pb-state-hover: rgba(255, 255, 255, 0.06);
+  --pb-state-active: rgba(255, 212, 59, 0.16);
+  --pb-state-disabled-opacity: 0.55;
+
+  /* ---------- تایپوگرافی ---------- */
+  --pb-font-sans: "Vazirmatn", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, system-ui,
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --pb-font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas,
+    "Liberation Mono", monospace;
+  --pb-text-xs: 0.78rem;
+  --pb-text-sm: 0.88rem;
+  --pb-text-base: 1rem;
+  --pb-text-lg: 1.125rem;
+  --pb-text-xl: 1.3rem;
+  --pb-text-2xl: clamp(1.45rem, 3.2vw, 2.05rem);
+  --pb-text-3xl: clamp(1.95rem, 5vw, 2.85rem);
+  --pb-text-hero: clamp(2.15rem, 6vw, 3.6rem);
+  --pb-leading-tight: 1.35;
+  --pb-leading-normal: 1.75;
+  --pb-leading-relaxed: 1.95;
+  --pb-weight-regular: 400;
+  --pb-weight-medium: 500;
+  --pb-weight-bold: 700;
+  --pb-weight-black: 800;
+
+  /* ---------- فاصله، شعاع، سایه ---------- */
+  --pb-space-1: 4px;
+  --pb-space-2: 8px;
+  --pb-space-3: 12px;
+  --pb-space-4: 16px;
+  --pb-space-5: 20px;
+  --pb-space-6: 24px;
+  --pb-space-7: 32px;
+  --pb-space-8: 40px;
+  --pb-space-9: 48px;
+  --pb-space-10: 64px;
+  --pb-radius-xs: 6px;
+  --pb-radius-sm: 10px;
+  --pb-radius-md: 14px;
+  --pb-radius-lg: 20px;
+  --pb-radius-xl: 28px;
+  --pb-radius-pill: 999px;
+  --pb-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --pb-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --pb-shadow-3: 0 18px 48px rgba(0, 0, 0, 0.36);
+  --pb-shadow-4: 0 30px 80px rgba(0, 0, 0, 0.44);
+  --pb-shadow-focus: 0 0 0 3px var(--pb-color-focus);
+  --pb-duration-fast: 120ms;
+  --pb-duration-normal: 200ms;
+  --pb-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---------- چیدمان ---------- */
+  --pb-container: 1140px;
+  --pb-measure: 68ch;
+  --pb-header-height: 70px;
+  --pb-z-header: 50;
+  --pb-z-menu: 60;
+  --pb-z-skip: 100;
+
+  /* ---------- نام‌های قدیمی برای سازگاری ---------- */
+  --text: var(--pb-color-text);
+  --text-soft: var(--pb-color-text-muted);
+  --muted: var(--pb-color-text-subtle);
+  --muted-strong: #c8d4e8;
+  --line: var(--pb-color-border);
+  --line-strong: var(--pb-color-border-strong);
+  --success: var(--pb-color-success);
+  --success-soft: var(--pb-color-success-soft);
+  --danger: var(--pb-color-danger);
+  --danger-soft: var(--pb-color-danger-soft);
+  --warning: var(--pb-color-warning);
+  --warning-soft: var(--pb-color-warning-soft);
+  --info-soft: var(--pb-color-accent-soft);
+  --radius-sm: var(--pb-radius-sm);
+  --radius: var(--pb-radius-md);
+  --radius-lg: var(--pb-radius-lg);
+  --shadow: var(--pb-shadow-3);
+  --font-sans: var(--pb-font-sans);
+  --font-mono: var(--pb-font-mono);
+  --container: var(--pb-container);
 }
 
 *,
@@ -382,7 +466,7 @@ button {
 
 .button-secondary:hover {
   background: var(--python-blue-bright);
-  color: #fff;
+  color: var(--navy-950);
 }
 
 .button-ghost {
@@ -2013,6 +2097,65 @@ tr:last-child td {
   line-height: 1.6;
 }
 
+.solution-text {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.8;
+}
+
+.option-explanations {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.option-explanations li {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--navy-850);
+}
+
+.option-explanations li.is-correct {
+  border-color: rgba(79, 221, 138, 0.4);
+  background: var(--success-soft);
+}
+
+.option-explanations strong {
+  color: var(--muted-strong);
+}
+
+.option-explanations li.is-correct strong {
+  color: var(--success);
+}
+
+.exercise-prompt code,
+.option code,
+.feedback code,
+.hint-list code,
+.explanation code,
+.compare-result code,
+.solution-text code,
+.option-explanations code,
+.lesson-guide-card code,
+.analogy-card code,
+.perspective-grid code,
+.lesson-summary-card code,
+.assessment-card code,
+.lab-notes code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--navy-850);
+  color: var(--brick-yellow-soft);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
 .explanation {
   margin-top: 12px;
   padding: 12px;
@@ -2530,5 +2673,664 @@ tr:last-child td {
   .exercise-card {
     border-color: #ccc;
     background: #fff;
+  }
+}
+
+/* Level map */
+.level-stack {
+  display: grid;
+  gap: 26px;
+}
+
+.level-block {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(14, 23, 40, 0.55);
+}
+
+.level-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.level-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brick-yellow);
+  color: #171103;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.level-heading h2 {
+  margin-bottom: 6px;
+}
+
+.level-heading p {
+  margin: 0 0 6px;
+  color: var(--text-soft);
+}
+
+.level-heading .level-prereqs,
+.level-heading .level-gate {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.level-status {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.level-status .badge {
+  justify-self: start;
+}
+
+@media (min-width: 760px) {
+  .level-head {
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 0.6fr);
+    align-items: start;
+  }
+}
+
+/* Lesson guide */
+.lesson-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.lesson-guide-card {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(14, 23, 40, 0.6);
+}
+
+.lesson-guide-card h2 {
+  font-size: 1.25rem;
+}
+
+.key-terms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.key-terms > div {
+  padding: 10px 12px;
+  border-left: 3px solid var(--python-blue-bright);
+  background: rgba(75, 159, 225, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+.key-terms dt {
+  font-weight: 700;
+  color: var(--blue-soft);
+}
+
+.key-terms dd {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
+
+.analogy-card {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(255, 212, 59, 0.5);
+  border-radius: var(--radius);
+  background: rgba(255, 212, 59, 0.06);
+}
+
+.analogy-card p {
+  margin: 0;
+  color: var(--brick-yellow-soft);
+}
+
+.walkthrough-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-left: 22px;
+  margin: 0;
+}
+
+.walkthrough-list > li {
+  min-width: 0;
+}
+
+.walkthrough-list pre {
+  max-width: 100%;
+  margin: 0 0 4px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--navy-950);
+  border: 1px solid var(--line);
+}
+
+.walkthrough-list p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.mistake-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.mistake-list li {
+  color: var(--text-soft);
+}
+
+.mistake-fix {
+  display: block;
+  margin-top: 4px;
+  color: var(--success);
+}
+
+.reference-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* Assessment scorecard */
+.assessment-card {
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(11, 18, 32, 0.8);
+}
+
+.assessment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.assessment-head h3 {
+  margin: 0;
+}
+
+.assessment-list {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assessment-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--navy-900);
+  font-size: 0.88rem;
+}
+
+.assessment-item.is-passed {
+  border-color: rgba(67, 209, 122, 0.35);
+}
+
+.assessment-item.is-attempted {
+  border-color: rgba(255, 184, 77, 0.35);
+}
+
+.assessment-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--navy-700);
+  color: var(--muted-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.assessment-title a,
+.assessment-title .link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  cursor: pointer;
+}
+
+.assessment-status {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.assessment-item.is-passed .assessment-status {
+  color: var(--success);
+}
+
+.assessment-item.is-attempted .assessment-status {
+  color: var(--warning);
+}
+
+/* Prediction comparison */
+.prediction-compare {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(14, 23, 40, 0.6);
+}
+
+.prediction-compare h4 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.compare-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.compare-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.compare-result {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.compare-result.is-match {
+  background: var(--success-soft);
+  color: #b6f5cd;
+}
+
+.compare-result.is-different {
+  background: var(--danger-soft);
+  color: #ffc2c2;
+}
+
+.console-expression {
+  color: var(--brick-yellow-soft);
+  border-top: 1px solid var(--line);
+}
+
+.evidence-list {
+  display: grid;
+  gap: 4px;
+  color: var(--text-soft);
+}
+
+@media (min-width: 700px) {
+  .compare-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lesson-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lesson-guide-grid > section:nth-child(2),
+  .lesson-guide-grid > section:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 559px) {
+  .assessment-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .assessment-status {
+    grid-column: 2;
+  }
+}
+
+
+/* ==========================================================================
+   سیستم طراحی فارسی‌محور و راست‌به‌چپ
+   این بخش عمداً در انتهای فایل است تا قواعد قدیمی چپ‌به‌راست را بازنویسی کند.
+   ========================================================================== */
+
+html {
+  direction: rtl;
+  text-align: start;
+}
+
+body {
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(55, 118, 171, 0.24), transparent 65%),
+    radial-gradient(900px 500px at 108% 18%, rgba(255, 212, 59, 0.07), transparent 60%),
+    var(--pb-color-canvas);
+  font-size: 1rem;
+  line-height: var(--pb-leading-relaxed);
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--pb-leading-tight);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: var(--pb-text-hero);
+  font-weight: var(--pb-weight-black);
+}
+
+h2 {
+  font-size: var(--pb-text-2xl);
+  font-weight: var(--pb-weight-bold);
+}
+
+h3 {
+  font-size: var(--pb-text-xl);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+p {
+  max-width: var(--pb-measure);
+}
+
+.prose p,
+.prose li,
+.callout p,
+.lesson-guide-card p {
+  max-width: 72ch;
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--pb-font-mono);
+  font-size: 0.9em;
+  unicode-bidi: isolate;
+}
+
+pre,
+.code-editor,
+.code-block-static,
+.answer-output,
+.terminal-body {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+
+/* خروجی می‌تواند فارسی یا کد باشد؛ جهت را از محتوا بگیر. */
+.console-body {
+  text-align: start;
+  unicode-bidi: plaintext;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+
+pre code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ارقام فارسی در متن‌های عددی هم‌تراز بمانند */
+.hero-stats dd,
+.summary-stats dd,
+.progress-label,
+.stat-denominator,
+.attempt-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- اصلاح ویژگی‌های فیزیکی به منطقی ---------- */
+.skip-link {
+  left: auto;
+  inset-inline-start: 16px;
+}
+
+.primary-nav {
+  left: auto;
+  right: auto;
+  inset-inline: 0;
+}
+
+.prose ul,
+.prose ol,
+.lesson-meta-grid ul,
+.hint-list,
+.lab-notes ul,
+.link-list,
+.walkthrough-list,
+.mistake-list,
+.reference-list {
+  padding-left: 0;
+  padding-inline-start: 1.25em;
+}
+
+.progress-label {
+  text-align: end;
+}
+
+.pager-next {
+  text-align: end;
+}
+
+.stage-tab {
+  text-align: start;
+}
+
+.callout {
+  border-left-width: 1px;
+  border-inline-start-width: 4px;
+}
+
+.callout-info {
+  border-left-color: var(--line-strong);
+  border-inline-start-color: var(--python-blue-bright);
+}
+
+.callout-success {
+  border-left-color: var(--line-strong);
+  border-inline-start-color: var(--success);
+}
+
+.callout-warning {
+  border-left-color: var(--line-strong);
+  border-inline-start-color: var(--warning);
+}
+
+.callout-danger {
+  border-left-color: var(--line-strong);
+  border-inline-start-color: var(--danger);
+}
+
+th,
+td {
+  text-align: start;
+}
+
+.exercise-card {
+  border-left-width: 1px;
+  border-inline-start: 4px solid var(--python-blue);
+}
+
+.explanation {
+  border-left: 0;
+  border-inline-start: 3px solid var(--success);
+  border-radius: var(--pb-radius-sm);
+}
+
+.key-terms > div {
+  border-left: 0;
+  border-inline-start: 3px solid var(--python-blue-bright);
+  border-radius: var(--pb-radius-sm);
+}
+
+.mini-lesson-status {
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+
+/* ---------- جهت حرکت در رابط ---------- */
+.book-row-arrow {
+  transform: scaleX(-1);
+}
+
+.pager-next .pager-direction::before {
+  content: "← ";
+}
+
+.pager-link:not(.pager-next) .pager-direction::before {
+  content: "→ ";
+}
+
+/* ---------- خوانایی و لمس ---------- */
+.button,
+.nav-link,
+.filter-button,
+.stage-tab,
+.text-button {
+  min-height: 44px;
+}
+
+.button {
+  line-height: 1.4;
+}
+
+.logo-title {
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  letter-spacing: 0.02em;
+}
+
+/* متن انگلیسی محتوای ترجمه‌نشده */
+[lang="en"] {
+  text-align: left;
+  margin-inline-end: auto;
+}
+
+.prose[lang="en"] p,
+.prose[lang="en"] li {
+  max-width: 72ch;
+}
+
+/* ---------- بهبود کنتراست و حالت خاموشی ---------- */
+.button:disabled,
+.nav-toggle:disabled {
+  opacity: var(--pb-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--pb-color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --pb-color-text-subtle: #c6d5ec;
+    --pb-color-border: rgba(220, 232, 250, 0.4);
+    --pb-color-border-strong: rgba(230, 240, 255, 0.62);
+  }
+}
+
+@media (max-width: 559px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .container {
+    width: min(var(--pb-container), 100% - 24px);
+  }
+
+  .hero-actions .button,
+  .button-row .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .summary-stats,
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ---------- بارگذاری مسیر ---------- */
+.route-fallback {
+  display: flex;
+  min-height: 50vh;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--pb-color-text-muted);
+  font-weight: 600;
+}
+
+.loading-brick {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--pb-color-primary);
+  animation: brick-breathe 1.1s var(--pb-ease) infinite alternate;
+}
+
+@keyframes brick-breathe {
+  from {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-4px) scale(1);
+    opacity: 1;
   }
 }
