@@ -236,7 +236,7 @@ These checks were run against the actual local checkout after the lesson and cop
 | --- | --- | --- |
 | TypeScript, unit tests, production build | `npm run check` | Typecheck passed; 11 test files and 111 tests passed; Vite build succeeded |
 | GitHub Pages base path | `BASE_PATH=/python-lego-academy/ npm run build` | Build succeeded; emitted asset URLs begin with `/python-lego-academy/` |
-| Route smoke test | Headless Chromium against `/`, `/curriculum`, `/lab`, `/progress`, `/about`, `/books/object-oriented-python`, `/lessons/objects-state-and-behavior`, `/lessons/first-functions`, and an unknown route | Every route rendered one `<main>` and the expected Persian document title; the unknown route rendered the Persian not-found page |
+| Route smoke test | Headless Chromium against `/`, `/curriculum`, `/lab`, `/progress`, `/about`, `/books/object-oriented-python`, `/lessons/objects-state-and-behavior`, `/lessons/first-functions`, and an unknown route | Every route rendered one visible `<h1>` and the expected Persian document title; the unknown route rendered the Persian not-found page |
 | Real runtime example | Chromium UI, then click **اجرای کد** on the new lesson's editable example | Pyodide returned the expected `1` and `11` output |
 | Real runtime exercise check | Chromium DevTools Protocol, fill the BrickStack editor, click **اجرای بررسی‌ها** | The exercise reported **پاس‌شده** and **همهٔ بررسی‌ها پاس شدند**; the empty-color invariant is now part of the executed assertions |
 | RTL keyboard navigation | Chromium DevTools Protocol, focus the first stage tab and dispatch `ArrowLeft` | Focus and `aria-selected` moved to the next stage (`analyze`), and its panel became visible |
