@@ -280,7 +280,8 @@ print(list(combined))
 
 مولدها ممکن است هنگام مصرف خطا بدهند، نه هنگام ساخته‌شدن. این نکته در مدیریت منابع اهمیت دارد. فایل را با `with` باز کن و مصرف generator را داخل همان بلوک انجام بده:
 
-```def read_nonempty_lines(path):
+```python
+def read_nonempty_lines(path):
     with open(path, encoding="utf-8") as file:
         for line in file:
             cleaned = line.strip()
